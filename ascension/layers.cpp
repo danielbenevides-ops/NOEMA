@@ -124,10 +124,18 @@ Batch reuse(const Batch& z,string name,const vector<int>& hit) {
 
 #include "blocks.hpp"
 #include "adaptive.hpp"
+#ifdef NOEMA_NATIVE
+#include "native.hpp"
+#endif
 
 int main(int argc,char** argv) {
     bool adaptiveMode=argc==4 && string(argv[3])=="adaptive";
-    bool benchmark=adaptiveMode || (argc==4 && string(argv[3])=="blocks");
+    bool nativeMode=false,holdout=false;
+#ifdef NOEMA_NATIVE
+    holdout=argc==4 && string(argv[3])=="holdout";
+    nativeMode=holdout || (argc==4 && string(argv[3])=="native");
+#endif
+    bool benchmark=nativeMode || adaptiveMode || (argc==4 && string(argv[3])=="blocks");
     require(argc==3 || benchmark);
     blocks::Stats stats;
     model.open(argv[1],ios::binary);
@@ -165,7 +173,12 @@ int main(int argc,char** argv) {
         auto hit=repeats(z);
         if(benchmark) {
             stats.observe(z);
-            if(l==4 || l==24) {
+            if(holdout ? (l==12 || l==35) : (l==4 || l==24)) {
+#ifdef NOEMA_NATIVE
+                if(holdout) native::bench<4>(argv[2],l,p,z,ids);
+                else if(nativeMode) native::bench<3>(argv[2],l,p,z,ids);
+                else
+#endif
                 if(adaptiveMode) adaptive::bench(argv[2],l,p,z,ids);
                 else blocks::bench(argv[2],l,p,z);
             }
@@ -179,7 +192,7 @@ int main(int argc,char** argv) {
             g[s][j]=g[s][j]/(1+expf(-g[s][j]))*u[s][j];
         add(x,project(g,p+"ffn_down",2048));
     }
-    if(adaptiveMode) return 0;
+    if(nativeMode || adaptiveMode) return 0;
     if(benchmark) {
         cout<<"S,"<<argv[2]<<","<<n<<","<<stats.whole<<","<<stats.partial<<","<<stats.matched<<endl;
         return 0;
