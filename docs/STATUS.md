@@ -11,3 +11,6 @@ VM ARM64 4 OCPU, ~23 GiB RAM. Experimental files under /tmp/noema-meta-f36ii62k,
 - Octahedral connectivity, real hidden-state temporal sparsity, adaptive metacognition, cumulative transfer and full model acceleration remain unproven.
 ## Next steps
 Reproduce raw results, archive source, add independent baselines and CI. Never treat the above as system-wide gains.
+
+## Experimental proposal review — #19
+[Study, limitations and raw results](../research/metacognition19/README.md). Isolated adapter passed 30 tests on ARM64 and x86_64. On 30 synthetic seeds with changing rewards, success was 76.42% vs 66.94% for the frequency baseline. No clear gain under stationary rewards. Only the existing propose function was exercised with simulated batch output. Version 0.36, live inference and subjective awareness remain unverified. No deployment.
