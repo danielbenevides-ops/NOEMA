@@ -1,5 +1,53 @@
 # Research status — 2026-12-17
 
+## Cycle 4 · 17 December 2026 · Transfer audit
+
+**Retain both search controls.** In [runtime PR #10](https://github.com/danielbenevides-ops/NOEMA/blob/06515bc2def9a6a866eb3d76b9472c881039ba93/metacognition/CYCLE4.md)
+each target trained its own restart rule. Across 288 paired trials the
+learned policy and the fixed stagnation rule agreed on 287 binary outcomes.
+The learner lost the remaining pair on square at the higher cap. Single
+search won both square comparisons. Each cell below pools 48 attempts.
+
+| Target mod 256 | Evaluation caps | Single | Fixed restart | Learned |
+|---|---|---|---|---|
+| xy+x+y | 3,712 / 10,880 | 12 / 28 | 14 / 41 | 14 / 41 |
+| (x+y)² | 3,712 / 10,880 | 17 / 39 | 15 / 36 | 15 / 35 |
+| xy XOR (x+y) | 3,712 / 10,880 | 5 / 12 | 8 / 17 | 8 / 17 |
+
+The [checker](status/cycle4/check.py) recomputed all 864 test outcomes
+over every byte pair using the cycle 2 low-byte argument. Of 478 distinct
+target/genome pairs, 157 were exact. The caps count evaluations. The
+32 ms result below cannot be extrapolated to these workloads. Training
+costs are additional. Cross-target reuse of one policy remains untested.
+
+**Neural transfer depends on the task mix.** Recomputing the 20 paired
+seeds from [Ascension PR #13](https://github.com/danielbenevides-ops/NOEMA/blob/a9529a46922360767fdd6de5e1f572ecd6c204af/ascension/TRANSFER.md)
+gave joint search minus fixed of −3.195 percentage points on the primary
+four-task mean (95% interval −4.556 to −1.853). Delayed XOR fell 10.452
+points. Excluding XOR in an exploratory sensitivity check reduced the gap
+to −0.776 [−1.714, +0.171]. Lag 9 gained 4.625 points over fixed but
+only 0.356 over random [−1.116, +1.712]. Preserve the original endpoint.
+These synthetic evaluations refit readouts on new weights. No Qwen inference
+or new network fitting was performed in this audit.
+
+Run from this branch with checkout roots at the two linked revisions.
+
+```sh
+python3 docs/status/cycle4/check.py /path/to/pr10 /path/to/pr13
+lean docs/status/cycle4/Paired.lean
+```
+
+[Raw local results](status/cycle4/results.txt) include five shuffled passes
+per target (seeds 70–74) on AMD EPYC 9V74 x86-64, Python 3.12.16 and NumPy
+2.3.5. Median / worst verification times in ms were 3.499 / 4.578 for
+poly, 3.289 / 3.582 for square and 3.707 / 3.886 for XOR. Timings cover
+the independent interpreter only. Intervals resample 20 paired seeds
+20,000 times with seed 447. No Oracle VM timing was obtained.
+[Paired.lean](status/cycle4/Paired.lean) is an uncompiled draft restricted
+to counting identities over natural numbers. The empirical inputs require
+separate checks. Next test a policy frozen before exposing new targets.
+
+
 ## Cycle 3 · 17 December 2026
 
 **Restarting after stagnation led the tested policies on a single byte
