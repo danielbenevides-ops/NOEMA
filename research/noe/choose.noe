@@ -1,0 +1,24 @@
+sense wins_a = 0
+sense n_a = 0
+sense flag_a = 0
+sense wins_b = 0
+sense n_b = 0
+sense flag_b = 0
+sense wins_c = 0
+sense n_c = 0
+sense flag_c = 0
+derive da = n_a + 2
+derive db = n_b + 2
+derive dc = n_c + 2
+derive a = 20 * (wins_a + 1) - 3 * flag_a * da
+derive b = 20 * (wins_b + 1) - 3 * flag_b * db
+derive c = 20 * (wins_c + 1) - 3 * flag_c * dc
+derive va = 1 if flag_a == 0 else (1 if a >= 10 * da else 0)
+derive vb = 1 if flag_b == 0 else (1 if b >= 10 * db else 0)
+derive vc = 1 if flag_c == 0 else (1 if c >= 10 * dc else 0)
+derive ab = (0 if a * db >= b * da else 1) if va == vb else (0 if va > vb else 1)
+derive v = va if ab == 0 else vb
+derive num = a if ab == 0 else b
+derive den = da if ab == 0 else db
+derive choice = (ab if num * dc >= c * den else 2) if v == vc else (ab if v > vc else 2)
+derive review = flag_a * flag_b * flag_c
