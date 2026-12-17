@@ -9,7 +9,7 @@ uncertain. Keep all three policies as benchmarks. No Genesis defaults changed.
 
 | Policy | Verified hits | Mean generations | Fitness calls | Calls/hit | EPYC hits/s | Oracle N1 hits/s |
 |---|---:|---:|---:|---:|---:|---:|
-| Fixed 48 | 443 (38.46%) | 38.86 | 5161920 | 11652.19 | 43.69 | 55.01 |
+| Fixed 48 | 443 (38.45%) | 38.86 | 5161920 | 11652.19 | 43.69 | 55.01 |
 | Patience 8 | 154 (13.37%) | 10.22 | 1466592 | 9523.32 | 51.40 | 57.63 |
 | Hybrid | 279 (24.22%) | 18.90 | 2585584 | 9267.33 | 54.55 | 62.97 |
 
