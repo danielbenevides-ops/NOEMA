@@ -1,0 +1,5 @@
+'Transfer.optimal' depends on axioms: [propext, Quot.sound]
+'Transfer.locked' depends on axioms: [propext, Quot.sound]
+'Transfer.gap' depends on axioms: [propext, Quot.sound]
+transfer verified
+library verified
