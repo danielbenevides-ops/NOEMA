@@ -1,5 +1,50 @@
 # Research status — 2026-12-17
 
+## Oracle ARM64 follow-up · 17 December 2026
+
+**Genesis counts reproduced on ARM64.** All 14 [raw trials](status/cycle4/oracle.jsonl)
+matched the seed-level initial scores, final scores, held-out hits and
+offspring counts of the [x86 archive](https://github.com/danielbenevides-ops/NOEMA/blob/efc27f145868116d1d1613e4b92d96435fbb079c/reproduce/genesis.jsonl).
+Each trial scored 58,912 offspring and achieved 256/256 on each of five
+held-out evaluations. Repeats reuse the same seeds and examples.
+
+| GCC 15.2 build | Trials | Median summed ms | Worst ms |
+|---|---:|---:|---:|
+| -O3 | 7 | 89.033 | 89.278 |
+| -O3 -march=native | 7 | 84.419 | 85.068 |
+
+Native finished faster in all seven pairs on this VM. These are internal
+program timers. Compilers differ across architectures, so no hardware
+speedup follows. This manual run leaves the earlier Actions failure open.
+
+Reproduce with Python 3.14.4 and g++ on Linux aarch64 from a disposable
+copy of [PR #12 at efc27f1](https://github.com/danielbenevides-ops/NOEMA/tree/efc27f145868116d1d1613e4b92d96435fbb079c).
+The source SHA-256 is in the first JSONL record. The harness shuffles
+the two builds with seed 8 and uses Genesis seeds 1–5.
+Run the second command from this status branch.
+
+```sh
+python3 reproduce/genesis.py > oracle.jsonl
+lean docs/status/cycle4/Paired.lean
+```
+
+[Lean source](status/cycle4/Paired.lean) checked successfully on ARM64.
+Given 112 scored offspring per generation and the observed totals, the
+generation count must be 526. The other two theorems establish paired
+count arithmetic. None certifies the implementation or measurements.
+
+```text
+Lean (version 4.12.0, aarch64-unknown-linux-gnu, commit dc2533473114, Release)
+'NoemaStatus.pairedBalance' depends on axioms: [propext, Quot.sound]
+'NoemaStatus.oneLoss' depends on axioms: [propext, Quot.sound]
+'NoemaStatus.generationCount' depends on axioms: [propext, Quot.sound]
+```
+
+The first script could not write in its default working directory.
+The successful runs used private mktemp directories removed on exit.
+NumPy was unavailable on this VM, so the separate exhaustive transfer
+audit below remains an x86 result.
+
 ## Cycle 4 · 17 December 2026 · Transfer audit
 
 **Retain both search controls.** In [runtime PR #10](https://github.com/danielbenevides-ops/NOEMA/blob/06515bc2def9a6a866eb3d76b9472c881039ba93/metacognition/CYCLE4.md)
@@ -42,10 +87,7 @@ per target (seeds 70–74) on AMD EPYC 9V74 x86-64, Python 3.12.16 and NumPy
 2.3.5. Median / worst verification times in ms were 3.499 / 4.578 for
 poly, 3.289 / 3.582 for square and 3.707 / 3.886 for XOR. Timings cover
 the independent interpreter only. Intervals resample 20 paired seeds
-20,000 times with seed 447. No Oracle VM timing was obtained.
-[Paired.lean](status/cycle4/Paired.lean) is an uncompiled draft restricted
-to counting identities over natural numbers. The empirical inputs require
-separate checks. Next test a policy frozen before exposing new targets.
+20,000 times with seed 447. These verification timings are x86 only. The Oracle follow-up above covers Genesis and Lean. Next test a policy frozen before exposing new targets.
 
 
 ## Cycle 3 · 17 December 2026
