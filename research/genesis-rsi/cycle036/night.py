@@ -34,7 +34,7 @@ def worker(shard: int, run_id: str, deadline: float):
     # Exercise non-aligned batches and indexing before starting the search.
     import numpy as np
     probes = np.random.default_rng(36).integers(256, size=(32, 24), dtype=np.uint8)
-    keys = engine.GRID[::31]
+    keys = engine.GRID[::31].copy()
     expected = np.stack([engine.reference(g, keys, lib) for g in probes])
     if not np.array_equal(evaluate(probes, keys), expected):
         raise RuntimeError("CUDA preflight failed")
@@ -52,7 +52,7 @@ def worker(shard: int, run_id: str, deadline: float):
     pending = []
 
     def checkpoint():
-        record = dict(device=device, shard=shard, started=start, saved=time.time(),
+        record = dict(population=engine.POPULATION, device=device, shard=shard, started=start, saved=time.time(),
                       deadline=deadline, completed=index, solved=solved, rows=pending,
                       stalled=index-last_success >= 140)
         tmp = path/"next.tmp"

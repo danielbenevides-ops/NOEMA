@@ -2,6 +2,14 @@
 
 Preparação para uma execução única, isolada da produção. Nenhum serviço, agendamento ou recurso remoto foi criado nos testes. Não há conexão direta com o processo da VM. Os resultados ficam em um Volume do Modal, sem importar vencedores automaticamente na NOEMA.
 
+## População 10× · perfil atual
+
+O padrão passa de 2.048 a 20.480 candidatos, com 2.560 elites e 17.920 filhos. O limite continua em 96 gerações de 256 exemplos. A primeira geração avalia 5.242.880 pares candidato–exemplo. O campo scored conta avaliações de genomas, incluindo eventuais duplicatas. A parada antecipada reduz o trabalho total. A seção de transferências abaixo descreve o perfil anterior de 2.048.
+
+[Genesis_10x.ipynb](Genesis_10x.ipynb) incorpora o motor e a biblioteca para importação no Kaggle. Selecione GPU e execute todas as células. Requer CuPy compatível, sem Modal. Usa até duas GPUs disponíveis e separa 448 ensaios por dispositivo sem duplicá-los. O prazo de 20 minutos interrompe a busca entre gerações. Salve os arquivos de saída e encerre a sessão. A retomada depende dos checkpoints ainda estarem presentes.
+
+A partir de research/genesis-rsi execute python3 cycle036/make_notebook.py para regenerar o notebook, python3 cycle036/test_notebook.py para simular duas filas em CPU e python3 cycle036/test_scale.py para reproduzir [os registros CPU](scale_cpu.jsonl). No teste x86-64 com semente 40001, os dois perfis resolveram as 14 tarefas. Foram 32.256 e 286.720 avaliações respectivamente, com parada na primeira geração em todas as tarefas no perfil maior. Uma semente não estabelece ganho de capacidade. Nenhum resultado em GPU real foi medido.
+
 ## Hipótese
 
 Avaliar 2.048 genomas × 256 exemplos por lote pode amortizar o custo de transferência. O kernel usa as 12 tabelas do 035. O host escolhe os 256 melhores por erro absoluto, preserva a elite e substitui um byte aleatório por filho. Cada ensaio termina ao zerar o erro de treino ou após 96 gerações. Cada vencedor passa pelos 65.536 pares em CPU e GPU. Divergência aborta a partição. Sucesso requer acerto integral.

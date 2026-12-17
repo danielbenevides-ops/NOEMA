@@ -93,7 +93,10 @@ for task in range(14):
     sizes = []
     args = 40001+task, task, cpu, library, lambda:False, 32, 5
     original = e.evolve(*args)
-    assert original == e.evolve(*args, prepare=prepare)
+    cached = e.evolve(*args, prepare=prepare)
+    assert original.pop("scored") == 32*original["generations"]
+    assert cached.pop("scored") == sum(sizes)
+    assert original == cached
     assert sizes == [32]+[28]*(original["generations"]-1)
 print("PASS fused reduction, both signs, max loss, elite reuse and 14 trajectories")
 

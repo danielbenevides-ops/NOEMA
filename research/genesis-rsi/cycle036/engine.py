@@ -44,6 +44,8 @@ extern "C" __global__ void score256(const unsigned char* dna, const unsigned cha
 }
 """
 
+BASE_POPULATION = 2048
+POPULATION = 10 * BASE_POPULATION
 GRID = np.arange(65536, dtype=np.uint16)
 
 
@@ -114,7 +116,7 @@ def partition(shard, index):
     return index % 14, 40001 + 3*(index//14) + shard
 
 
-def evolve(seed, task, evaluate, library, stop, count=2048, generations=96, prepare=None):
+def evolve(seed, task, evaluate, library, stop, count=POPULATION, generations=96, prepare=None):
     rng = np.random.default_rng(seed)
     keys = rng.integers(0, 65536, 256, dtype=np.uint16)
     goal = targets(task, keys).astype(np.int16)
@@ -146,5 +148,7 @@ def evolve(seed, task, evaluate, library, stop, count=2048, generations=96, prep
     if not np.array_equal(evaluate(winner[None, :], GRID)[0], expected):
         raise RuntimeError("CPU/GPU mismatch")
     correct = int(np.count_nonzero(expected == targets(task, GRID)))
-    return dict(task=task, seed=seed, dna=winner.tobytes().hex(), generations=step+1,
+    return dict(task=task, seed=seed, population=count, elite=elite,
+                scored=count + step*(count-elite if prepare else count),
+                dna=winner.tobytes().hex(), generations=step+1,
                 training_loss=int(loss[order[0]]), correct=correct, solved=correct==65536)
