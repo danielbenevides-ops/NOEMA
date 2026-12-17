@@ -1,0 +1,6 @@
+{"noise": 0, "mode": 0, "clusters": 24.0, "prediction": 0.25219444444444444, "f1": 0.0, "memory": 72.0}
+{"noise": 0, "mode": 1, "clusters": 6.0, "prediction": 1.0, "f1": 1.0, "memory": 18.0}
+{"noise": 0.1, "mode": 0, "clusters": 24.0, "prediction": 0.21466666666666664, "f1": 0.0, "memory": 72.0}
+{"noise": 0.1, "mode": 1, "clusters": 6.16, "prediction": 0.9085972222222222, "f1": 0.9927365728900256, "memory": 18.48}
+{"noise": 0.25, "mode": 0, "clusters": 24.0, "prediction": 0.15706944444444443, "f1": 0.0, "memory": 72.0}
+{"noise": 0.25, "mode": 1, "clusters": 9.15, "prediction": 0.6348194444444445, "f1": 0.8443913912008455, "memory": 27.45}

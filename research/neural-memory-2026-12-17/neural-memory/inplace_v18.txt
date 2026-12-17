@@ -1,0 +1,2 @@
+verified 1000000 updates 142858 migrations sizeof 257
+median_ns 344.538 min 336.962 max 344.808 checksum 21177990

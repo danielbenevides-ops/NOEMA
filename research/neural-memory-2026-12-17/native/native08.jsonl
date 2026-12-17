@@ -1,0 +1,9 @@
+{"noise": 0, "mode": 0, "accuracy": 0.487, "interventions": 0.0, "coverage": 0.0, "selective_error": 0.0, "online_accuracy": 0.487}
+{"noise": 0, "mode": 1, "accuracy": 1.0, "interventions": 32.0, "coverage": 0.90753125, "selective_error": 0.0, "online_accuracy": 0.974625}
+{"noise": 0, "mode": 2, "accuracy": 1.0, "interventions": 3.954, "coverage": 0.9076875, "selective_error": 0.0, "online_accuracy": 0.974625}
+{"noise": 0.1, "mode": 0, "accuracy": 0.487, "interventions": 0.0, "coverage": 0.0, "selective_error": 0.0, "online_accuracy": 0.487}
+{"noise": 0.1, "mode": 1, "accuracy": 0.9965, "interventions": 32.0, "coverage": 0.587859375, "selective_error": 0.0007973845785822502, "online_accuracy": 0.935953125}
+{"noise": 0.1, "mode": 2, "accuracy": 0.9935, "interventions": 13.0415, "coverage": 0.62296875, "selective_error": 0.004665161775771256, "online_accuracy": 0.93490625}
+{"noise": 0.25, "mode": 0, "accuracy": 0.487, "interventions": 0.0, "coverage": 0.0, "selective_error": 0.0, "online_accuracy": 0.487}
+{"noise": 0.25, "mode": 1, "accuracy": 0.935, "interventions": 32.0, "coverage": 0.14240625, "selective_error": 0.0021944261575597983, "online_accuracy": 0.827375}
+{"noise": 0.25, "mode": 2, "accuracy": 0.935, "interventions": 26.875, "coverage": 0.176296875, "selective_error": 0.003722414251528849, "online_accuracy": 0.827375}

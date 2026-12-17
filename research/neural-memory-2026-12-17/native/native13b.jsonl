@@ -1,0 +1,6 @@
+{"noise": 0, "mode": 0, "accuracy": [0.5218333333333334, 0.98325, 0.998], "ops": 666.024, "replayed_candidates": 0.0}
+{"noise": 0, "mode": 1, "accuracy": [0.5218333333333334, 0.98325, 0.998], "ops": 430.641, "replayed_candidates": 0.0}
+{"noise": 0.1, "mode": 0, "accuracy": [0.461, 0.871, 0.9745], "ops": 666.024, "replayed_candidates": 0.0}
+{"noise": 0.1, "mode": 1, "accuracy": [0.461, 0.871, 0.9745], "ops": 445.934, "replayed_candidates": 0.0}
+{"noise": 0.25, "mode": 0, "accuracy": [0.3635, 0.695, 0.873], "ops": 666.056, "replayed_candidates": 0.0}
+{"noise": 0.25, "mode": 1, "accuracy": [0.3635, 0.695, 0.873], "ops": 472.464, "replayed_candidates": 0.0}

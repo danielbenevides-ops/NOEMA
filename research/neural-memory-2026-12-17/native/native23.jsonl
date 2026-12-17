@@ -1,0 +1,11 @@
+{"epoch": 0, "accepted": true, "size": 7, "old": 0.0, "new": 0.0875, "graph": [1, 2, 4, 8, 16, 17, 32]}
+{"epoch": 1, "accepted": true, "size": 8, "old": 0.1, "new": 0.175, "graph": [1, 2, 4, 8, 16, 17, 20, 32]}
+{"epoch": 2, "accepted": true, "size": 9, "old": 0.10833333333333334, "new": 0.20416666666666666, "graph": [1, 2, 4, 5, 8, 16, 17, 20, 32]}
+{"epoch": 3, "accepted": true, "size": 10, "old": 0.2, "new": 0.2833333333333333, "graph": [1, 2, 3, 4, 5, 8, 16, 17, 20, 32]}
+{"epoch": 4, "accepted": true, "size": 11, "old": 0.2791666666666667, "new": 0.36666666666666664, "graph": [1, 2, 3, 4, 5, 6, 8, 16, 17, 20, 32]}
+{"epoch": 5, "accepted": true, "size": 12, "old": 0.2875, "new": 0.35833333333333334, "graph": [1, 2, 3, 4, 5, 6, 8, 16, 17, 20, 32, 48]}
+{"epoch": 6, "accepted": true, "size": 13, "old": 0.4, "new": 0.4625, "graph": [1, 2, 3, 4, 5, 6, 8, 9, 16, 17, 20, 32, 48]}
+{"epoch": 7, "accepted": true, "size": 14, "old": 0.48333333333333334, "new": 0.5375, "graph": [1, 2, 3, 4, 5, 6, 8, 9, 16, 17, 18, 20, 32, 48]}
+{"name": "initial", "size": 6, "accuracy": 0.0, "updates": 144}
+{"name": "evolved", "size": 14, "accuracy": 0.512, "updates": 336}
+{"name": "full", "size": 21, "accuracy": 0.9795, "updates": 504}

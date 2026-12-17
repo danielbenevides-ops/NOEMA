@@ -1,0 +1,3 @@
+# NOEMA research snapshot - 2026-12-17
+Native 0.01-0.26 experimental scripts and aggregate results; neural memory V1-V32; conventional Alpha/Q-learning comparison.
+These are synthetic research prototypes, not a unified AGI or evidence of 10,000x general efficiency. Native experiments use no pretrained weights. Some use conventional search, clustering and statistical inference. Negative results are retained. Run Python scripts individually with Python 3; C++ benchmarks generally require C++17 or newer, with ARM NEON for relevant variants. No binaries, model weights, raw activations, credentials or collaboration databases included.

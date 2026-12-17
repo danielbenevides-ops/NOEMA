@@ -1,0 +1,10 @@
+{"noise": 0, "mode": 0, "coverage": 1.0, "accepted_error": 0.0, "wrong_accepts": 0, "mean_examples": 32.096}
+{"noise": 0, "mode": 1, "coverage": 1.0, "accepted_error": 0.0, "wrong_accepts": 0, "mean_examples": 32.0}
+{"noise": 0.1, "mode": 0, "coverage": 1.0, "accepted_error": 0.0, "wrong_accepts": 0, "mean_examples": 41.92}
+{"noise": 0.1, "mode": 1, "coverage": 0.999, "accepted_error": 0.0, "wrong_accepts": 0, "mean_examples": 52.448}
+{"noise": 0.25, "mode": 0, "coverage": 0.982, "accepted_error": 0.03054989816700611, "wrong_accepts": 30, "mean_examples": 74.624}
+{"noise": 0.25, "mode": 1, "coverage": 0.766, "accepted_error": 0.009138381201044387, "wrong_accepts": 7, "mean_examples": 96.48}
+{"noise": 0.35, "mode": 0, "coverage": 0.675, "accepted_error": 0.3037037037037037, "wrong_accepts": 205, "mean_examples": 103.968}
+{"noise": 0.35, "mode": 1, "coverage": 0.231, "accepted_error": 0.06926406926406926, "wrong_accepts": 16, "mean_examples": 121.536}
+{"noise": 0.5, "mode": 0, "coverage": 0.412, "accepted_error": 0.9878640776699029, "wrong_accepts": 407, "mean_examples": 114.016}
+{"noise": 0.5, "mode": 1, "coverage": 0.022, "accepted_error": 1.0, "wrong_accepts": 22, "mean_examples": 126.944}

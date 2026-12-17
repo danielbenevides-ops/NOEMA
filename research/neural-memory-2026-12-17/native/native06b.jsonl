@@ -1,0 +1,9 @@
+{"noise": 0, "mode": 0, "success": 1.0, "first": 8.325, "ops": 11200.0, "peak": 175.0, "final": 175.0}
+{"noise": 0, "mode": 1, "success": 0.8775, "first": 21.35, "ops": 7946.72, "peak": 124.1675, "final": 124.1675}
+{"noise": 0, "mode": 2, "success": 0.83, "first": 23.8925, "ops": 8063.7, "peak": 58.3, "final": 57.6825}
+{"noise": 0.1, "mode": 0, "success": 1.0, "first": 12.63, "ops": 11200.0, "peak": 175.0, "final": 175.0}
+{"noise": 0.1, "mode": 1, "success": 0.89, "first": 23.265, "ops": 8666.72, "peak": 135.4175, "final": 135.4175}
+{"noise": 0.1, "mode": 2, "success": 0.8375, "first": 26.175, "ops": 9444.45, "peak": 59.0575, "final": 58.15}
+{"noise": 0.25, "mode": 0, "success": 0.8875, "first": 28.8375, "ops": 11200.0, "peak": 175.0, "final": 175.0}
+{"noise": 0.25, "mode": 1, "success": 0.77, "first": 35.1825, "ops": 9815.04, "peak": 153.36, "final": 153.36}
+{"noise": 0.25, "mode": 2, "success": 0.76, "first": 35.5875, "ops": 18928.49, "peak": 60.1975, "final": 58.7475}

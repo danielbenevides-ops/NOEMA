@@ -1,0 +1,9 @@
+{"noise": 0, "mode": 0, "accuracy": [0.5218333333333334, 0.98325, 0.998], "ops": 666.024, "replayed_candidates": 0.0}
+{"noise": 0, "mode": 1, "accuracy": [0.5218333333333334, 0.98325, 0.998], "ops": 1725.545, "replayed_candidates": 318.228}
+{"noise": 0, "mode": 2, "accuracy": [0.5218333333333334, 0.98325, 0.998], "ops": 1659.977, "replayed_candidates": 242.392}
+{"noise": 0.1, "mode": 0, "accuracy": [0.461, 0.871, 0.9745], "ops": 666.024, "replayed_candidates": 0.0}
+{"noise": 0.1, "mode": 1, "accuracy": [0.461, 0.871, 0.9745], "ops": 1725.296, "replayed_candidates": 317.792}
+{"noise": 0.1, "mode": 2, "accuracy": [0.461, 0.871, 0.9745], "ops": 1649.353, "replayed_candidates": 237.757}
+{"noise": 0.25, "mode": 0, "accuracy": [0.3635, 0.695, 0.873], "ops": 666.056, "replayed_candidates": 0.0}
+{"noise": 0.25, "mode": 1, "accuracy": [0.3635, 0.695, 0.873], "ops": 1725.144, "replayed_candidates": 317.373}
+{"noise": 0.25, "mode": 2, "accuracy": [0.3635, 0.695, 0.873], "ops": 1629.488, "replayed_candidates": 230.03}
