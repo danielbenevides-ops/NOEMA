@@ -4,3 +4,4 @@ replica/
 *.sqlite*
 *.bin
 __pycache__/
+shift/
