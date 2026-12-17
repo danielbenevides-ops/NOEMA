@@ -1,6 +1,65 @@
 # Research status — 2026-12-17
 
-## Project snapshot · 17 December 2026
+## Cycle 3 · 17 December 2026
+
+**Restarting after stagnation led the tested policies on a single byte
+arithmetic task.** PRs #9–13 remained open at review. These are branch
+results. The [independent audit](status/cycle3/audit.py) recomputed
+[results](status/cycle3/results.txt) from archived data without rerunning
+the timing experiment. No end-to-end NOEMA acceleration follows.
+
+### Runtime and Genesis
+
+[PR #10](https://github.com/danielbenevides-ops/NOEMA/blob/fbdb3c0e20135af3a162c5e7ebc500c362f144e3/metacognition/CYCLE3.md)
+used 96 seed groups three times per policy. Only training successes received
+within 32 ms could earn credit. The denominator includes verification and
+process overhead. The deadline does not bound end-to-end latency.
+
+| Policy | Verified successes / 288 | Successes/s | Stagnation restart / policy, 95% bootstrap interval |
+|---|---:|---:|---:|
+| Restart after 8 generations without batch improvement | 241 | 48.135 | Reference |
+| Cumulative UCB | 224 | 36.784 | 1.309× [1.136, 1.470] |
+| Fixed restart every 32 generations | 214 | 35.935 | 1.339× [1.100, 1.593] |
+| Persistent single search | 174 | 28.392 | 1.695× [1.189, 2.354] |
+
+All 2,016 requests across seven policies were present. The independent
+byte interpreter confirmed all 182 distinct credited genomes on every
+one of 65,536 pairs using the [low-byte argument](status/cycle2/README.md).
+The 1,297 credited requests include repeats. UCB / single was 1.296×
+[0.972, 1.686], still compatible with parity. Stagnation restart beat
+UCB in 11/12 blocks. Resample 12 paired blocks with replacement, retaining
+all repeats, and divide summed credits by summed seconds in each sample.
+Intervals use 20,000 draws, NumPy seed 7, percentile endpoints and no
+multiple-comparison correction. They are exploratory. Next test other
+targets and deadlines before choosing a default.
+
+### Ascension and coordination
+
+[PR #13](https://github.com/danielbenevides-ops/NOEMA/blob/7b1980ebec39cd1660879c898131a9096d3c0d55/ascension/SPECTRAL.md)
+recorded 960 proposals across two cohorts. Local versus random lag-7
+test accuracy averaged 39.282% versus 38.726% at radius 1.1 and 48.711%
+versus 47.969% at 1.4. Seeds differ between cohorts. Local search
+accepted 60 and 46 validation improvements versus 45 and 37 for random.
+These counts do not establish better transfer. An initial audit incorrectly
+required the incumbent as parent even after exhausting its neighbors.
+Allowing the highest-scoring eligible archived parent reproduced all
+decisions. This checks recorded selection and scores, without refitting.
+
+To reproduce on Linux x86-64 with Python 3.12 and NumPy 2.3.5, use
+separate checkouts of the commits linked above, in PR order 10 then 13.
+
+```sh
+python3 docs/status/cycle3/audit.py /path/to/pr10 /path/to/pr13
+```
+
+[Coordination #9](https://github.com/danielbenevides-ops/NOEMA/tree/a622f229b7bbf7605119dea4ee88b905aae0d971/agents)
+added persistence and assignment tools. Eight tests passed locally with
+`python3 -m unittest test_store test_matching test_coordinator` inside
+agents/. Later queue changes are outside this snapshot. No new dedicated
+PR surfaced for #1–3. ARM64 replay and Lean verification remain pending here.
+
+
+## Cycle 2 snapshot · 17 December 2026
 
 **Baseline reproduced. Integration pending.** Main remained at
 [65be2e9](https://github.com/danielbenevides-ops/NOEMA/commit/65be2e9a75d094f5808c95c2c6ded15688a7cab2)
