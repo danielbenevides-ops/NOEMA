@@ -39,3 +39,11 @@ theorem bootstrapThreshold (votes : Nat) :
   omega
 #print axioms bootstrapThreshold
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem regretBalance (both keepOnly resetOnly : Nat) :
+    (both + resetOnly : Int) - (both + keepOnly : Int) =
+    (resetOnly : Int) - keepOnly := by
+  omega
+#print axioms regretBalance
+end Noema.Runtime

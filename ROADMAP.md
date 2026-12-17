@@ -23,3 +23,6 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 
 - [x] Evaluate [cross-objective transfer with abstention](metacognition/CYCLE7.md).
 - [ ] Compare fallback strategies on fresh targets and assess calibration.
+
+- [x] Test [paired first-decision learning](metacognition/CYCLE8.md) on new functions.
+- [ ] Collect more discordant training pairs and test later interventions separately.

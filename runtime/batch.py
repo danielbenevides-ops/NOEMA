@@ -52,6 +52,13 @@ TARGETS = {
 }
 
 
+HELD_OUT = {
+    "difference": ("(x-y)*(x-y)", "x*x+y*y-2*x*y"),
+    "product": ("x*y-x", "x*(y-1)"),
+    "mixed": ("(x^y)+x", "x+(y^x)"),
+}
+
+
 def build_pool(directory, target="poly"):
     raw = (ROOT / "genesis/genesis.cpp").read_bytes()
     if hashlib.sha256(raw).hexdigest() != DIGEST:
@@ -60,7 +67,7 @@ def build_pool(directory, target="poly"):
     prefix, body = source.split("int main(){for(int seed=1;seed<=5;seed++){")
     init, mutations = body.split("for(int gen=0;gen<2000&&p[0].score<512;gen++){")
     program = prefix + START + init + LOOP + mutations.split("}int correct=0;")[0] + END
-    objective, check = TARGETS[target]
+    objective, check = (TARGETS if target in TARGETS else HELD_OUT)[target]
     program = program.replace("x*y+x+y", objective)
     oracle = (ROOT / "runtime/oracle.cpp").read_text().replace("(x+1)*(y+1)-1", check)
     paths = []

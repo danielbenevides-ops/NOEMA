@@ -32,3 +32,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Cycle 6](../metacognition/CYCLE6.md) on Oracle ARM64: partial planning 40/96, previous 33, single 35, stale8 40. Lean tailIndex passed. Retain stale8 as control.
 
 [Cycle 7](../metacognition/CYCLE7.md) on Oracle ARM64. Guarded transfer 63/144, pooled 64, target trained 65, fixed 63, single 53. No benefit from the uncertainty fallback observed.
+
+[Cycle 8](../metacognition/CYCLE8.md) on ARM64. First-decision error learning tied stale8 at 79/144 on new functions. Reset-first scored 80. No promotion.
