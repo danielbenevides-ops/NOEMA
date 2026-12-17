@@ -1,7 +1,7 @@
 """Compare two native Genesis archives, excluding timing from equality."""
 import json
 import statistics
-import sys
+import argparse
 from pathlib import Path
 
 from reproduce.genesis import parse
@@ -34,11 +34,13 @@ def read(path, arch):
     return meta["compiler"], reference, times
 
 
-def compare(x86, arm):
+def compare(x86, arm, *, descriptive=False):
     left, right = read(x86, "x86_64"), read(arm, "aarch64")
-    if left[:2] != right[:2]:
+    if left[1] != right[1] or (left[0] != right[0] and not descriptive):
         raise ValueError(f"Compiler or seed mismatch: {left[:2]} vs {right[:2]}")
-    print("Matched compiler, source and per-seed results across 28 runs.")
+    if left[0] != right[0]:
+        print(f"Different compilers: {left[0]} vs {right[0]}. Host timings only.")
+    print("Matched source and per-seed results across 28 runs.")
     print("| Host | Build | Median ms | Worst ms |")
     print("|---|---|---:|---:|")
     for host, data in [("x86-64", left), ("ARM64", right)]:
@@ -47,4 +49,9 @@ def compare(x86, arm):
 
 
 if __name__ == "__main__":
-    compare(*sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("x86")
+    parser.add_argument("arm")
+    parser.add_argument("--descriptive", action="store_true",
+                        help="Allow different compilers for descriptive host timings only")
+    compare(**vars(parser.parse_args()))
