@@ -70,9 +70,9 @@ cmp /tmp/noema-bytes5.jsonl ascension/bytes.jsonl
 reproduced byte-for-byte. Validation and test counts follow 3,5,7,9,XOR.
 Logs give code, radius pair and validation utility (−1 for rejection).
 
-Guard.lean is an **uncompiled draft**. Run Lean 4.12 on it and inspect
-the printed axioms before certification. With equal sequence lengths,
+Guard.lean passed [ARM verification](ARM.md) with Lean 4.12. See
+the printed axioms in lean-vm.txt. With equal sequence lengths,
 one percentage point permits floor(n/100) lost correct predictions pooled
-across the two seeds, i.e. 20 for both 2042 and 2038 targets. The draft
+across the two seeds, i.e. 20 for both 2042 and 2038 targets. The proof
 addresses integer counts and fallback only. It does not verify Python
 floating-point execution or guarantee transfer.

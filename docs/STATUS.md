@@ -21,4 +21,4 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 
 [Joint evolution and transfer](../ascension/TRANSFER.md) · Selection on lag 7 improved long recall but reduced average transfer to 73.12% vs 76.32% fixed. Keep joint search experimental.
 
-[Dual reservoirs](../ascension/MULTISCALE.md) · Guarded local selection exceeded the short-task limit on 4/12 new seeds. No promotion. Lean guard draft pending compilation.
+[Dual reservoirs](../ascension/MULTISCALE.md) · Guarded local selection exceeded the short-task limit on 4/12 new seeds. No promotion. Lean integer guards verified on ARM64. See [replay results](../ascension/ARM.md).
