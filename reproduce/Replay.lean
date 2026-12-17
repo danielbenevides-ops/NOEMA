@@ -85,3 +85,18 @@ theorem cappedScoreCalls (g cap : Nat) :
 #print axioms extensionCriterion
 #print axioms cappedScoreCalls
 end Replay
+
+namespace Replay
+
+-- A strict improvement on the deadline resets the counter before testing.
+def stalled (p last current : Nat) (improved : Bool) : Prop :=
+  current - (if improved then current else last) ≥ p
+
+theorem patienceBoundary (p last current : Nat) (hp : 0 < p) :
+    (¬ stalled p last current true) ∧
+    (stalled p last current false ↔ last + p ≤ current) := by
+  simp [stalled]
+  omega
+
+#print axioms patienceBoundary
+end Replay
