@@ -87,6 +87,13 @@ PERCEPTION = {
 }
 
 
+RESERVED = {
+    "less": ("x*y-y", "(x-1)*y"),
+    "toggle": ("(x+y)^y", "y^(y+x)"),
+    "cross": ("x*x+x*y+y", "x*(x+y)+y"),
+}
+
+
 def build_pool(directory, target="poly", *, telemetry=False):
     raw = (ROOT / "genesis/genesis.cpp").read_bytes()
     if hashlib.sha256(raw).hexdigest() != DIGEST:
@@ -95,7 +102,7 @@ def build_pool(directory, target="poly", *, telemetry=False):
     prefix, body = source.split("int main(){for(int seed=1;seed<=5;seed++){")
     init, mutations = body.split("for(int gen=0;gen<2000&&p[0].score<512;gen++){")
     program = prefix + START + init + LOOP + mutations.split("}int correct=0;")[0] + END
-    objective, check = {**TARGETS, **HELD_OUT, **NOVEL, **STRESS, **TRANSFER, **PERCEPTION}[target]
+    objective, check = {**TARGETS, **HELD_OUT, **NOVEL, **STRESS, **TRANSFER, **PERCEPTION, **RESERVED}[target]
     program = program.replace("x*y+x+y", objective)
     if telemetry:
         extra = (ROOT / "runtime/metrics.inc").read_text()

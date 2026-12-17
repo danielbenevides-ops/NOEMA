@@ -86,3 +86,10 @@ theorem splitCeiling (a b c d : Nat) :
   omega
 #print axioms splitCeiling
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem avoidableFailure (chosen other : Nat) (a : chosen ≤ 1) (b : other ≤ 1) :
+    chosen < other ↔ chosen = 0 ∧ other = 1 := by
+  omega
+#print axioms avoidableFailure
+end Noema.Runtime

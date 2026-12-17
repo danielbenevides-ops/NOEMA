@@ -38,3 +38,6 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 
 - [x] Test [population telemetry and state refinement](metacognition/CYCLE12.md).
 - [ ] Collect baseline errors separately from representative evaluation trials.
+
+- [x] Test [online generation of correctable failures](metacognition/CYCLE13.md).
+- [ ] Vary intervention timing on development seeds with a separate test panel.
