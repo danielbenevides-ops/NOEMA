@@ -35,7 +35,19 @@ def parse(raw):
     return scores, sum(times)
 
 
-def main():
+def main(*, measure_load=False):
+    metadata = {}
+    if measure_load:
+        import os
+        import resource
+        import time
+
+        affinity = sorted(os.sched_getaffinity(0))
+        if len(affinity) != 1:
+            raise ValueError("Pin this process to one logical CPU")
+        metadata.update(cpu=affinity[0], load1=os.getloadavg()[0],
+                        target=subprocess.check_output(["g++", "-dumpmachine"], text=True).strip())
+
     variants = {"baseline": ["-O3"], "native": ["-O3", "-march=native"]}
     rng = random.Random(8)
     totals = {name: [] for name in variants}
@@ -43,14 +55,23 @@ def main():
     print(json.dumps(dict(sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
                           platform=platform.platform(), python=platform.python_version(),
                           compiler=subprocess.check_output(["g++", "--version"], text=True).splitlines()[0],
-                          flags=variants, order_seed=8)))
+                          flags=variants, order_seed=8, **metadata)))
     with tempfile.TemporaryDirectory() as tmp:
         for name, flags in variants.items():
             subprocess.run(["g++", *flags, SOURCE, "-o", Path(tmp, name)], check=True, timeout=60)
         for trial in range(7):
             for name in rng.sample(list(variants), 2):
+                metrics = {}
+                if measure_load:
+                    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+                    start = time.perf_counter()
                 raw = subprocess.check_output([Path(tmp, name)], text=True, timeout=30)
-                print(json.dumps(dict(trial=trial, variant=name, raw=raw)), flush=True)
+                if measure_load:
+                    wall = time.perf_counter() - start
+                    after = resource.getrusage(resource.RUSAGE_CHILDREN)
+                    cpu = (after.ru_utime - before.ru_utime) + (after.ru_stime - before.ru_stime)
+                    metrics.update(wall_s=wall, cpu_s=cpu, involuntary=after.ru_nivcsw - before.ru_nivcsw)
+                print(json.dumps(dict(trial=trial, variant=name, raw=raw, **metrics)), flush=True)
                 scores, elapsed = parse(raw)
                 if reference is None:
                     reference = scores

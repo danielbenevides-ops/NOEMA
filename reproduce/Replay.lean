@@ -25,3 +25,15 @@ theorem historicalTotal :
 #print axioms historicalTotal
 
 end Replay
+
+namespace Replay
+
+-- Model the negated loop guard at normal termination.
+theorem imperfectExhaustsBudget (g score : Nat) (bound : g ≤ 2000)
+    (stop : ¬ (g < 2000 ∧ score < 512)) (imperfect : score < 512) :
+    evaluated g = 224000 := by
+  unfold evaluated
+  omega
+
+#print axioms imperfectExhaustsBudget
+end Replay
