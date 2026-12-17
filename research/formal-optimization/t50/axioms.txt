@@ -1,0 +1,50 @@
+'Noema50.split' depends on axioms: [propext, Quot.sound]
+'Noema50.chunks' depends on axioms: [propext, Quot.sound]
+'Noema50.fuse' does not depend on any axioms
+'Noema50.block' depends on axioms: [propext, Quot.sound]
+'Noema50.replaceWord' depends on axioms: [propext, Quot.sound]
+'Noema50.syncPost' does not depend on any axioms
+'Noema50.syncPre' does not depend on any axioms
+'Noema50.cut' depends on axioms: [propext, Quot.sound]
+'Noema50.internalCut' depends on axioms: [propext, Quot.sound]
+'Noema50.reset' depends on axioms: [propext, Quot.sound]
+'Noema50.backAppend' does not depend on any axioms
+'Noema50.reverseRun' depends on axioms: [propext]
+'Noema50.suffixStop' depends on axioms: [Quot.sound]
+'Noema50.stopSound' depends on axioms: [Quot.sound]
+'Noema50.pipeline' depends on axioms: [propext, Quot.sound]
+'Noema50.injComp' does not depend on any axioms
+'Noema50.injRun' depends on axioms: [propext]
+'Noema50.noSync' does not depend on any axioms
+'Noema50.noCut' depends on axioms: [propext]
+'Noema50.essential' does not depend on any axioms
+'Noema50.after' does not depend on any axioms
+'Noema50.before' does not depend on any axioms
+'Noema50.chain' does not depend on any axioms
+'Noema50.erase' does not depend on any axioms
+'Noema50.localReplace' depends on axioms: [propext, Quot.sound]
+'Noema50.cancel' does not depend on any axioms
+'Noema50.absorb' does not depend on any axioms
+'Noema50.idem' does not depend on any axioms
+'Noema50.swap' does not depend on any axioms
+'Noema50.braid' does not depend on any axioms
+'Noema50.move' depends on axioms: [propext]
+'Noema50.distant' depends on axioms: [propext, Quot.sound]
+'Noema50.hoist' depends on axioms: [propext, Quot.sound]
+'Noema50.parallel' depends on axioms: [propext, Quot.sound]
+'Noema50.fixed' depends on axioms: [propext]
+'Noema50.simulate' depends on axioms: [propext]
+'Noema50.quotientState' depends on axioms: [propext]
+'Noema50.decode' depends on axioms: [propext]
+'Noema50.observable' depends on axioms: [propext]
+'Noema50.liftSync' depends on axioms: [propext]
+'Noema50.invariant' depends on axioms: [propext]
+'Noema50.restrictCut' depends on axioms: [propext, Quot.sound]
+'Noema50.guard' depends on axioms: [propext, Quot.sound]
+'Noema50.prune' depends on axioms: [propext, Quot.sound]
+'Noema50.witness' does not depend on any axioms
+'Noema50.breakEven' depends on axioms: [propext, Quot.sound]
+'Noema50.target' depends on axioms: [propext, Quot.sound]
+'Noema50.serialBarrier' depends on axioms: [propext, Quot.sound]
+'Noema50.onePass' depends on axioms: [propext, Quot.sound]
+'Noema50.visits' depends on axioms: [propext, Quot.sound]
