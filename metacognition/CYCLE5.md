@@ -28,3 +28,21 @@ for t in poly square xor; do
 done
 lean runtime/Budget.lean
 ```
+
+## Oracle ARM64 follow-up
+
+Supersedes the earlier pending checks. Linux aarch64, Python 3.14.4, g++ 15.2.0 -O3, nice 10. Little-endian ARM64 now selects AUDIT_ARCH_AARCH64 with unchanged syscall list. A getpid probe after confine terminated with SIGSYS. All 19 local x86 tests passed again.
+
+[Raw data](arm.csv) use polynomial Genesis, 16 paired seeds 100000+128i per cap. Shuffle six jobs per seed with RNG 910+i. Exhaustive oracle required. Second run matched all recorded fields except ns. Shared process startup excluded. Worst request 29.165 ms. Small sample, no superiority claim.
+
+| Cap | Single | stale8 | Horizon |
+|---|---:|---:|---:|
+| 3712 | 5 | 6 | 5 |
+| 10880 | 9 | 11 | 11 |
+
+```sh
+python3 -m metacognition.arm fit | nice -n 10 python3 -m metacognition.arm
+/opt/noema/lean/bin/lean runtime/Budget.lean
+```
+
+Lean 4.12.0 exited 0 without sorry. Over natural numbers fits bounds full batches including reset, partialFits bounds truncated batches and decreases proves strict budget descent. All three report propext and Quot.sound. Only fits also reports Classical.choice. Implementation correspondence and policy optimality remain outside the proof.

@@ -26,3 +26,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 
 ## Front 5 · finite horizon
 [Cycle 5](../metacognition/CYCLE5.md) achieved 125/288 vs 131 stale8 and 132 one step. Local only. Lean draft unverified.
+
+[Oracle follow-up](../metacognition/CYCLE5.md#oracle-arm64-follow-up) validated three Lean budget lemmas and two matching 96-request ARM64 runs excluding timing.

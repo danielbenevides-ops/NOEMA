@@ -1,4 +1,4 @@
-// Linux x86-64 only. Install before initializing the Genesis population.
+// Linux x86-64 and little-endian AArch64.
 #include <linux/audit.h>
 #include <linux/filter.h>
 #include <linux/seccomp.h>
@@ -9,6 +9,13 @@
 #include <cstddef>
 
 static void confine() {
+#if defined(__aarch64__) && defined(__AARCH64EL__)
+    constexpr auto worker_arch = AUDIT_ARCH_AARCH64;
+#elif defined(__x86_64__)
+    constexpr auto worker_arch = AUDIT_ARCH_X86_64;
+#else
+#error Unsupported worker architecture
+#endif
     const rlimit cpu{2, 2}, memory{128 << 20, 128 << 20}, zero{0, 0};
     if (setrlimit(RLIMIT_CPU, &cpu) || setrlimit(RLIMIT_AS, &memory) ||
         setrlimit(RLIMIT_CORE, &zero)) _exit(90);
@@ -16,7 +23,7 @@ static void confine() {
                  BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW)
     sock_filter filter[] = {
         BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, arch)),
-        BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AUDIT_ARCH_X86_64, 1, 0),
+        BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, worker_arch, 1, 0),
         BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),
         BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, nr)),
         ALLOW(read), ALLOW(write), ALLOW(exit), ALLOW(exit_group),
