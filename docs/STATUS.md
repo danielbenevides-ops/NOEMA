@@ -33,3 +33,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Adaptive prefill](../ascension/ADAPTIVE.md) · Row-first projections won 67/70 paired trials against per-token GGML. Guarded reuse added no consistent advantage outside one repetitive case. Native batched comparison remains open.
 
 [Native batch comparison](../ascension/NATIVE.md) · On held-out prefixes the selector won 72/100 vs single-thread GGML but median paired ratio was only 1.0127. Two-token median favored GGML. Keep experimental.
+
+[Clocked and delayed hierarchy](../ascension/CLOCK.md) · Local delayed search averaged 81.64% long recall with 75% recurrent MACs. Double bypass scored 88.69% with one short regression. Explicit history reached 100%. No promotion.
