@@ -24,6 +24,8 @@ def parse(raw):
         seconds = float(match[6])
         if not (seed == len(scores) + 1 and start <= end <= 512 and hits <= 256
                 and count <= 224000 and count % 112 == 0
+                and (count == 0) == (start == 512)
+                and (end == 512 or count == 224000)
                 and math.isfinite(seconds) and seconds > 0):
             raise ValueError(line)
         scores.append((seed, start, end, hits, count))
