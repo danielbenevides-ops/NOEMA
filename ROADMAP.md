@@ -20,3 +20,6 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 - [x] Evaluate [finite-horizon planning](metacognition/CYCLE5.md).
 - [x] Model [partial batches](metacognition/CYCLE6.md).
 - [x] Verify budget arithmetic in Lean and run paired ARM64 Genesis trials.
+
+- [x] Evaluate [cross-objective transfer with abstention](metacognition/CYCLE7.md).
+- [ ] Compare fallback strategies on fresh targets and assess calibration.

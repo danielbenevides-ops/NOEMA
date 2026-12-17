@@ -32,3 +32,10 @@ theorem tailIndex (left : Nat) (lo : 112 ≤ left) (hi : left < 896) :
   omega
 #print axioms tailIndex
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem bootstrapThreshold (votes : Nat) :
+    26 ≤ votes ↔ 80 * 32 ≤ 100 * votes := by
+  omega
+#print axioms bootstrapThreshold
+end Noema.Runtime

@@ -30,3 +30,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Oracle follow-up](../metacognition/CYCLE5.md#oracle-arm64-follow-up) validated three Lean budget lemmas and two matching 96-request ARM64 runs excluding timing.
 
 [Cycle 6](../metacognition/CYCLE6.md) on Oracle ARM64: partial planning 40/96, previous 33, single 35, stale8 40. Lean tailIndex passed. Retain stale8 as control.
+
+[Cycle 7](../metacognition/CYCLE7.md) on Oracle ARM64. Guarded transfer 63/144, pooled 64, target trained 65, fixed 63, single 53. No benefit from the uncertainty fallback observed.
