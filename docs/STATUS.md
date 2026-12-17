@@ -28,3 +28,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Cycle 5](../metacognition/CYCLE5.md) achieved 125/288 vs 131 stale8 and 132 one step. Local only. Lean draft unverified.
 
 [Oracle follow-up](../metacognition/CYCLE5.md#oracle-arm64-follow-up) validated three Lean budget lemmas and two matching 96-request ARM64 runs excluding timing.
+
+[Cycle 6](../metacognition/CYCLE6.md) on Oracle ARM64: partial planning 40/96, previous 33, single 35, stale8 40. Lean tailIndex passed. Retain stale8 as control.

@@ -29,14 +29,19 @@ def transitions(rows):
     return counts
 
 
-def planner(counts):
+def planner(counts, tails=None):
     @lru_cache(None)
     def value(state, budget):
         if state == "hit":
             return 1.0
-        if state == "fail" or budget < 896:
+        if state == "fail" or budget < 112:
             return 0.0
+        if budget < 896:
+            if tails is None:
+                return 0.0
+            return tails.get(state, tails["new"])[budget // 112]
         keep, reset = options(state, budget)
+        # Full batch values already include any partial final generation group.
         return max(keep, reset)
 
     @lru_cache(None)

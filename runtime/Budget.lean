@@ -24,3 +24,11 @@ theorem decreases (left : Nat) (r : Bool) (h : cost r ≤ left) :
 #print axioms partialFits
 #print axioms decreases
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem tailIndex (left : Nat) (lo : 112 ≤ left) (hi : left < 896) :
+    1 ≤ left / 112 ∧ left / 112 < 8 ∧
+    112 * (left / 112) ≤ left ∧ left < 112 * (left / 112 + 1) := by
+  omega
+#print axioms tailIndex
+end Noema.Runtime
