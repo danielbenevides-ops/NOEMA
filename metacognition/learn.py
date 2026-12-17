@@ -38,7 +38,8 @@ def trial(w, oracle, seed, cap, policy, rule):
     while spent + 112 <= cap:
         reset = state == "new" or (cap - spent >= 1024 and (
             (policy == "stale8" and state.startswith("flat")) or
-            (policy == "learned" and rule.get(state, False))))
+            (policy == "learned" and rule.get(state, False)) or
+            (policy == "horizon" and rule(state, cap - spent))))
         if reset:
             w.reset(seed + starts, deadline)
             spent += 128
