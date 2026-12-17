@@ -38,7 +38,7 @@ def reservoir(seed):
     ])
 
 
-def fit_sequence(embed, recurrent, train, held, offset=1):
+def fit_sequence(embed, recurrent, train, held, offset=1, xor=False):
     """Fit ridge on a separate sequence. Offset is target index minus state index."""
     width = len(recurrent)
     classes = np.eye(len(embed))
@@ -51,7 +51,10 @@ def fit_sequence(embed, recurrent, train, held, offset=1):
         for token in tokens[:stop]:
             h = np.tanh(embed[token] + recurrent @ h)
             states.append(h)
-        return np.array(states[start:]), tokens[start+offset:stop+offset]
+        labels = tokens[start+offset:stop+offset]
+        if xor:
+            labels = labels ^ tokens[start:stop]
+        return np.array(states[start:]), labels
 
     x, y = encode(train)
     readout = np.linalg.solve(x.T @ x + np.eye(width), x.T @ classes[y])
