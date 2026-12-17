@@ -1,5 +1,82 @@
 # Research status — 2026-12-17
 
+## Cycle 13 · 17 December 2026 · Reuse across generations
+
+**A per-search cache keyed by the complete pruned plan avoided 199,990
+of 262,656 training loops (76.14%).** Of those hits, 193,003 used an
+entry inserted in an earlier generation. Identical raw genomes accounted
+for just 342 hits in a separate cache of the same capacity. The parent-only
+control saved 142,445 loops on these same seeds. The net difference of
+57,545 saves is not a count of unrelated ancestors or new solutions.
+
+| Task | Parent → plan wall ms | Time saved | CPU ms, parent → plan | Plan hits | Exact finalists |
+|---|---:|---:|---:|---:|---:|
+| Polynomial | 38.524 → 30.888 | 19.82% | 29.741 → 25.453 | 69,061 | 3/12 |
+| Square | 42.509 → 38.377 | 9.72% | 37.790 → 30.861 | 64,187 | 10/12 |
+| Product XOR sum | 38.871 → 33.406 | 14.06% | 34.605 → 28.891 | 66,742 | 1/12 |
+
+Each median covers six blocks of 12 searches per mode and task. The
+plan cache won 16/18 wall and 18/18 CPU comparisons against parent reuse.
+Worst plan wall times were 34.850, 47.638 and 44.890 ms respectively.
+All four modes matched ordered genomes and scores before and after every
+sort in 36 searches. Independent exhaustive checking found 14 exact
+winners and 22 failures. Repeated timings add no new winners. The 62,666
+remaining scoring loops include initial genomes. Do not interpret hits
+as additional evaluated candidates.
+
+### Cache boundary and verification
+
+Start a fresh direct-mapped table of 1,024 slots inside every seed and
+task. Hash 24 bytes with 32-bit FNV-1a. A hit requires a populated slot
+and byte-for-byte key equality. The plan key right-aligns the ordered
+opcode, destination and source triples with 255 padding. Decoded fields
+are at most 7, so padding is unambiguous. The raw control uses the
+original genome bytes. Misses replace the slot after scoring.
+No scores are shared across training samples, objectives or searches.
+
+[Cache.lean](status/cycle13/Cache.lean) compiled on ARM64 Lean 4.12.
+An empty table is valid, storing an evaluated score preserves validity
+and an exact plan hit returns the current fitness under the same examples.
+All three results depend on propext and Quot.sound. They assume abstract
+plan equality and do not verify hashing or native encoding.
+
+**Collision test.** In a disposable harness change the modes to original
+and plans, set the timing block count to zero and replace hash%1024
+with 0. All 36 traces still matched. Removing the slot.key==key check
+in this variant caused the expected divergence at polynomial seed 940001.
+Never accept a hash alone.
+
+### Replay and handoff
+
+[Harness](status/cycle13/live.py) on shared Oracle Linux ARM64, GCC 15.2
+-O3 and Python 3.14.4. Use cycle 12 settings with seeds 940001–940012,
+64 generations, 7,296 population entries per seed, order RNG 1307.
+[Oracle records](status/cycle13/oracle.txt) follow cycle 12 with mode and
+optional earlier-generation hits added to hits rows. Parent reuse has
+no insertion-age measurement. [Independent verifier](status/cycle13/verify.py)
+ran locally. [Report](status/cycle13/report.txt) includes raw-key and
+original baselines, winners and worst times.
+
+```sh
+set -eu
+d=$(mktemp -d)
+python3 docs/status/cycle13/live.py > "$d/oracle.txt"
+python3 docs/status/cycle13/verify.py < "$d/oracle.txt"
+cp docs/status/cycle5/Projection.lean docs/status/cycle6/Program.lean docs/status/cycle8/Dead.lean docs/status/cycle12/Reuse.lean docs/status/cycle13/Cache.lean "$d/"
+cd "$d"
+export LEAN_PATH="$d"
+for unit in Projection Program Dead Reuse Cache; do
+  lean -o "$unit.olean" "$unit.lean"
+done
+```
+
+[Runtime #10](https://github.com/danielbenevides-ops/NOEMA/blob/cea461774f465eae96333c26ea1c1dfc75bc89e3/metacognition/CYCLE14.md)
+reports mixed transfer for a specialist restart policy.
+[Reproduction #12](https://github.com/danielbenevides-ops/NOEMA/blob/3e5198497d758f90b152db5332874ad1b4e6a302/reproduce/MULTITASK.md)
+reports 18 lost successes when omitting diversity despite fewer calls
+per hit. Neither study measures this cache. Next test capacity and
+replacement under equal memory budgets. No deployment.
+
 ## Cycle 12 · 17 December 2026 · Reusing a parent's score
 
 **Exact plan equality avoided 148,097 of 258,048 offspring evaluations
