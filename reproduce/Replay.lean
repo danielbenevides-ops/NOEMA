@@ -37,3 +37,15 @@ theorem imperfectExhaustsBudget (g score : Nat) (bound : g ≤ 2000)
 
 #print axioms imperfectExhaustsBudget
 end Replay
+
+namespace Replay
+
+-- Idealized durations in ticks. Fixed job costs, no overlap penalty.
+theorem twoWorkerBound (a b : Nat) :
+    a + b ≤ 2 * max a b ∧ (a + b = 2 * max a b ↔ a = b) := by
+  cases Nat.le_total a b with
+  | inl h => rw [Nat.max_eq_right h]; omega
+  | inr h => rw [Nat.max_eq_left h]; omega
+
+#print axioms twoWorkerBound
+end Replay
