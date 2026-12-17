@@ -1,5 +1,55 @@
 # Research status — 2026-12-17
 
+## Cycle 5 · 17 December 2026 · Independent ARM64 verification
+
+**All 864 held-out verdicts matched.** The portable C++ interpreter
+checked every byte pair for 478 distinct target/genome pairs from
+[PR #10](https://github.com/danielbenevides-ops/NOEMA/tree/06515bc2def9a6a866eb3d76b9472c881039ba93/metacognition).
+Duplicate verdicts were checked before deduplication. Of the finalists,
+63 polynomial, 67 square and 27 XOR pairs passed all 65,536 inputs.
+This verifies stored outcomes. It does not rerun training or measure
+search throughput.
+
+[Input preparation](status/cycle5/prepare.py) ran locally on the three
+learn_*.csv files. [Verification](status/cycle5/verify.cpp) ran in a
+fresh temporary directory on Oracle Linux aarch64 with GCC 15.2.
+[Raw results](status/cycle5/oracle.txt) give seed, three perfect counts,
+mismatch count and elapsed ns. Across five shuffled passes the median
+was 381.964 ms and the worst 383.175 ms per 31,326,208 input checks.
+Timers exclude compilation, input parsing and shuffling.
+
+[Projection.lean](status/cycle5/Projection.lean) compiled with Lean 4.12.
+Truncating a 32-bit result to eight bits commutes with addition,
+subtraction, multiplication, XOR and AND. Copy is immediate. Induction
+over register updates therefore preserves low bytes. Only the operator
+lemma is machine-checked. Reported dependencies were propext,
+Classical.choice, Lean.ofReduceBool and Quot.sound. The square and
+polynomial references use expansion and (x+1)(y+1)−1 respectively.
+
+[Ascension #13](https://github.com/danielbenevides-ops/NOEMA/tree/935b48a39d939a5d166781543c335f073bd0c0b4/ascension)
+also passed all three Guard.lean checks on ARM64. The fallback theorem
+concerns validation only. Recounting multiscale.jsonl test violations
+on seeds 800–811 gave 4/12 for joint versus 8/12 for joint_free.
+For each round count one violation if 100 × (fixed hits − selected hits)
+exceeds the task length on any of lag 3, lag 5 or XOR (2045, 2043, 2045).
+Worst short-task loss was 2.45 versus 10.87 percentage points.
+These are archived predictions. Keep the fixed reference.
+
+To replay, set STATUS to this checkout, NEURAL to the linked #13 checkout
+and run from the linked #10 root with a fresh temporary output directory.
+
+```sh
+set -eu
+d=$(mktemp -d)
+src="$STATUS/docs/status/cycle5"
+python3 "$src/prepare.py" > "$d/rows"
+sha256sum "$d/rows"
+g++ -std=c++17 -O3 "$src/verify.cpp" -o "$d/verify"
+"$d/verify" < "$d/rows"
+lean "$src/Projection.lean"
+lean "$NEURAL/ascension/Guard.lean"
+```
+
 ## Oracle ARM64 follow-up · 17 December 2026
 
 **Genesis counts reproduced on ARM64.** All 14 [raw trials](status/cycle4/oracle.jsonl)
