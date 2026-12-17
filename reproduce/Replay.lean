@@ -67,3 +67,21 @@ theorem fixedBudget : 24 * 8 * evaluated 96 = 2064384 := by decide
 #print axioms uniqueSlot
 #print axioms fixedBudget
 end Replay
+
+namespace Replay
+
+-- For positive hit denominators, compare cost per hit by cross multiplication.
+theorem extensionCriterion (cost hits extraCost extraHits : Nat) :
+    (cost + extraCost) * hits < cost * (hits + extraHits) ↔
+    extraCost * hits < cost * extraHits := by
+  rw [Nat.add_mul, Nat.mul_add]
+  omega
+
+theorem cappedScoreCalls (g cap : Nat) :
+    128 + evaluated (min g cap) ≤ 128 + evaluated cap := by
+  unfold evaluated
+  exact Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.min_le_right g cap)) _
+
+#print axioms extensionCriterion
+#print axioms cappedScoreCalls
+end Replay
