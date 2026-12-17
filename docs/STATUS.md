@@ -11,3 +11,6 @@ VM ARM64 4 OCPU, ~23 GiB RAM. Experimental files under /tmp/noema-meta-f36ii62k,
 - Octahedral connectivity, real hidden-state temporal sparsity, adaptive metacognition, cumulative transfer and full model acceleration remain unproven.
 ## Next steps
 Reproduce raw results, archive source, add independent baselines and CI. Never treat the above as system-wide gains.
+
+## Front 5 · synthetic scheduling, 2026-12-17
+[Experiment and raw data](../metacognition/README.md) on Linux x86_64, separate from the VM above. Across 64 held-out seeds, UCB1 beat the calibrated fixed arm after a midpoint reversal (355.77 vs 255.94 mean hits per 512 decisions), lost under stable rates (364.59 vs 409.91) and showed little difference under equal rates (255.56 vs 255.30). Five local tests passed including byte-for-byte replay. No real candidate, speedup or general metacognition claim. Worker isolation and CI remain open.
