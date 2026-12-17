@@ -16,3 +16,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Temporal projection experiment](../ascension/EXPERIMENT-4.md) · All 128 reservoir coordinates changed on every held-out transition. Dense BLAS won there. Synthetic sparse gains did not consistently beat the incremental control. Float32 cancellation counterexample recorded. Qwen traces and model quality remain open.
 
 [Octahedral reservoir comparison](../ascension/TOPOLOGY.md) · K₂,₂,₂ lost next-byte accuracy against each matched control in 14 of 20 seeds. Short recall saturated. Longer delays gave mixed results. No topology selected.
+
+[Radius and topology search](../ascension/SPECTRAL.md) · On synthetic lag-7 recall, local evolution beat fixed octahedral wiring on average at both tested search radii. Both paired intervals against random search include zero. No deployment or transfer claim.
