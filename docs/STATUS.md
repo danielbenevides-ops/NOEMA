@@ -1,5 +1,75 @@
 # Research status — 2026-12-17
 
+## Cycle 12 · 17 December 2026 · Reusing a parent's score
+
+**Exact plan equality avoided 148,097 of 258,048 offspring evaluations
+(57.39%)** across 36 fixed-generation searches. The implementation
+still builds each child's plan. It compares the ordered retained
+instructions with the corresponding parent's plan and skips the training
+loop on a match. The same 16 elite plans serve a generation. Reuse never
+crosses tasks, training samples or searches. Original genomes still
+undergo mutation and selection.
+
+| Task | Reused scores | Prior → reuse wall ms | Time saved | Prior → reuse CPU ms | Exact winners |
+|---|---:|---:|---:|---:|---:|
+| Polynomial | 53,406 | 49.927 → 37.611 | 24.67% | 44.816 → 29.500 | 6/12 |
+| Square | 45,326 | 63.335 → 42.772 | 32.47% | 54.897 → 34.555 | 9/12 |
+| Product XOR sum | 49,365 | 58.204 → 38.986 | 33.02% | 51.640 → 33.416 | 2/12 |
+
+Medians cover 12 live searches per invocation. Reuse beat cycle 8
+pruning in 18/18 elapsed and CPU pairs. Worst elapsed times with reuse
+were 47.840, 52.954 and 70.062 ms respectively. The 4,608 initial
+genomes were always scored. Thus each complete sweep of 262,656
+population entries required 114,559 training evaluations. A reused
+score gives no additional evidence of a unique genome or improvement.
+
+**Correctness.** All 36 pre-sort and post-sort trajectories matched
+the original and pruned scorers byte for byte. An independent low-byte
+interpreter checked all 65,536 inputs per finalist. Seventeen winners
+passed and 19 failed. The timing repeats reuse those same seeds.
+Replacing the equality gate with length alone in a disposable negative
+control caused a mismatch on the first polynomial seed, 930001.
+
+[Reuse.lean](status/cycle12/Reuse.lean) passed Lean 4.12 on Oracle
+ARM64. Equal pruned programs imply equal register-zero outputs by
+cycle 8's theorem. Folding identical reward functions over the same
+examples therefore yields identical fitness. Reported axioms were
+propext and Quot.sound. An initial draft failed because List.sum was
+unavailable. The checked version uses foldl. This theorem assumes
+the same deterministic scoring data and does not certify the native
+comparison or the correctness of a stored parent score.
+
+### Protocol and handoff
+
+[Harness](status/cycle12/live.py) and [Oracle records](status/cycle12/oracle.txt)
+use the cycle 10 protocol with seeds 930001–930012, 64 generations,
+six shuffled timing blocks (seed 1207), Linux ARM64, Python 3.14.4
+and GCC 15.2 -O3. The trace pass additionally records hits per seed.
+[Independent verifier](status/cycle12/verify.py) ran locally and
+produced the [full report](status/cycle12/report.txt).
+From this branch with Lean on PATH:
+
+```sh
+set -eu
+d=$(mktemp -d)
+python3 docs/status/cycle12/live.py > "$d/oracle.txt"
+python3 docs/status/cycle12/verify.py < "$d/oracle.txt"
+cp docs/status/cycle5/Projection.lean docs/status/cycle6/Program.lean docs/status/cycle8/Dead.lean docs/status/cycle12/Reuse.lean "$d/"
+cd "$d"
+export LEAN_PATH="$d"
+for unit in Projection Program Dead Reuse; do
+  lean -o "$unit.olean" "$unit.lean"
+done
+```
+
+[Runtime #10](https://github.com/danielbenevides-ops/NOEMA/blob/c24f90e3427a0aaa99711b0b1e93dc7d7c5cf5d5/metacognition/CYCLE13.md)
+reports unchanged success flags for all 24 changed test decisions.
+[Reproduction #12](https://github.com/danielbenevides-ops/NOEMA/blob/34bad0c9defbe4c0df7b0ccbf3caef854046198f/reproduce/HYBRID.md)
+reports fewer fitness calls per hit for a hybrid restart than fixed 48,
+but fewer total hits on the same seeds. Those studies did not measure
+the reuse implementation here. Next compare against an exact raw-genome
+cache to isolate the benefit of comparing pruned plans. No deployment.
+
 ## Cycle 11 · 17 December 2026 · Copies and overwritten values
 
 **Keep cycle 8 pruning as the default comparison.** Removing writes
