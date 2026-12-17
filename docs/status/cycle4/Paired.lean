@@ -14,4 +14,11 @@ theorem oneLoss (both learnedOnly fixedOnly : Nat)
 
 #print axioms pairedBalance
 #print axioms oneLoss
+-- Initial genomes are excluded. Each complete generation scores 112 offspring.
+theorem generationCount (generations : Nat)
+    (h : 112 * generations = 4144 + 17248 + 8512 + 13664 + 15344) :
+    generations = 526 := by
+  omega
+
+#print axioms generationCount
 end NoemaStatus
