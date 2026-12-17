@@ -10,7 +10,7 @@ import numpy as np
 from reproduce.distinct import COMPILER, FLAGS, SHA, generate, schedule
 
 
-def independent(hexcode):
+def independent(hexcode, target=None):
     genome = bytes.fromhex(hexcode)
     if len(genome) != 24:
         raise ValueError("wrong genome size")
@@ -22,7 +22,8 @@ def independent(hexcode):
         op, dst, src = genome[pos:pos+3]
         d = dst % 8
         regs[d] = ops[op % 6](regs[d], regs[src % 8])
-    match = regs[0] == ((x + 1) * (y + 1) - 1)
+    expected = (x + 1) * (y + 1) - 1 if target is None else target(x, y)
+    match = regs[0] == expected
     return int(match[16:32, 16:32].sum()), int(match.sum())
 
 

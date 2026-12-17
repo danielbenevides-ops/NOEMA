@@ -119,3 +119,22 @@ theorem hybridDeadline (gain gap diversity step last : Nat)
 #print axioms hybridLimits
 #print axioms hybridDeadline
 end Replay
+
+namespace Replay
+
+def simplePatience (gain gap : Nat) : Nat :=
+  8 + (if gain ≥ 8 then 8 else 0) + (if gap ≤ 96 then 8 else 0)
+
+theorem diversityBonus (gain gap diversity : Nat) :
+    patience9 gain gap diversity = simplePatience gain gap +
+      (if diversity ≥ 8 then 4 else 0) := by rfl
+
+theorem simpleStopsNoLater (gain gap diversity idle : Nat)
+    (h : idle ≥ patience9 gain gap diversity) :
+    idle ≥ simplePatience gain gap := by
+  rw [diversityBonus] at h
+  omega
+
+#print axioms diversityBonus
+#print axioms simpleStopsNoLater
+end Replay

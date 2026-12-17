@@ -16,15 +16,15 @@ def limit(score, gain, diversity):
     return 8 + 8*(gain >= 8) + 8*(score >= 416) + 4*(diversity >= 8)
 
 
-def hybrid_row(line):
+def hybrid_row(line, *, simple=False, target=None):
     raw, checkpoints = line.split("|")
     fields = raw.split()
-    seed, g, success, changes = verify_fields(raw)
+    seed, g, success, changes = verify_fields(raw, target)
     start, end = map(int, fields[1:3])
     history = {0:start}
     for step, check in zip(range(16, g+int(end<512), 4), checkpoints.split(), strict=True):
         score, gain, diversity = map(int, check.split(","))
-        if not (start <= score <= end and score < 512 and 1 <= diversity <= 16
+        if not (start <= score <= end and score < 512 and (diversity == 0 if simple else 1 <= diversity <= 16)
                 and 0 <= gain <= score-start):
             raise ValueError("checkpoint mismatch")
         for j,value in ((step-16,score-gain),(step,score)):
@@ -47,13 +47,13 @@ def hybrid_row(line):
     return seed,g,success,changes
 
 
-def verify_fields(raw):
+def verify_fields(raw, target=None):
     from reproduce.restart import decode
     from reproduce.check_distinct import independent
     fields = raw.split()
     seed,g,perfect,valid = decode(" ".join(fields[:7]))
     changes = list(map(int,fields[7:]))
-    held, full = independent(fields[6])
+    held, full = independent(fields[6], target)
     if (g>96 or changes != sorted(set(changes)) or any(not 1<=s<=g for s in changes)
             or bool(changes) != (int(fields[2])>int(fields[1]))
             or (perfect and g and changes[-1]!=g)
