@@ -22,7 +22,14 @@ theorem fallback (base cand n : Nat) :
   unfold admissible
   split <;> omega
 
+-- Short recall at lags 3 and 5, then XOR at lag 3.
+theorem jointGuard (b3 b5 bx c3 c5 cx : Nat) :
+    (admissible b3 c3 2042 ∧ admissible b5 c5 2038 ∧ admissible bx cx 2042) ↔
+    (b3 ≤ c3 + 20 ∧ b5 ≤ c5 + 20 ∧ bx ≤ cx + 20) := by
+  rw [short1021, short1019, short1021]
+
 #print axioms short1021
 #print axioms short1019
 #print axioms fallback
+#print axioms jointGuard
 end Ascension
