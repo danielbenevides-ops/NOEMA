@@ -23,3 +23,6 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 
 ## Front 5 · learned restarts, 2026-12-17
 [Cycle 4](../metacognition/CYCLE4.md) yielded 130/288 exact successes for learned decisions, 131 fixed stagnation and 113 single. Single won both square budgets. No promotion. Training separately per target cost 1,330,800 evaluations.
+
+## Front 5 · finite horizon
+[Cycle 5](../metacognition/CYCLE5.md) achieved 125/288 vs 131 stale8 and 132 one step. Local only. Lean draft unverified.

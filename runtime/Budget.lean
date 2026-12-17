@@ -1,0 +1,26 @@
+import Std
+
+namespace Noema.Runtime
+
+-- Integer accounting for a full eight-generation decision.
+def cost (restart : Bool) : Nat :=
+  (if restart then 128 else 0) + 8 * 112
+
+theorem fits (spent cap : Nat) (r : Bool)
+    (h : spent + cost r ≤ cap) :
+    spent + 896 ≤ cap ∧ (r = true → spent + 1024 ≤ cap) := by
+  cases r <;> simp [cost] at * <;> omega
+
+theorem partialFits (spent cap : Nat) (h : spent ≤ cap) :
+    spent + 112 * min 8 ((cap - spent) / 112) ≤ cap := by
+  have hmin := Nat.min_le_right 8 ((cap - spent) / 112)
+  omega
+
+theorem decreases (left : Nat) (r : Bool) (h : cost r ≤ left) :
+    left - cost r < left := by
+  cases r <;> simp [cost] at * <;> omega
+
+#print axioms fits
+#print axioms partialFits
+#print axioms decreases
+end Noema.Runtime

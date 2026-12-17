@@ -17,4 +17,5 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 - [ ] Add CI replay and validate portable worker isolation with whole-trial timeouts.
 - [ ] Validate against real task traces and report independently accepted improvements per resource unit before considering integration.
 - [x] Test [learned restart decisions](metacognition/CYCLE4.md) on three objectives at two evaluation caps.
-- [ ] Evaluate longer-horizon policies conditioned on remaining budget.
+- [x] Evaluate [finite-horizon planning](metacognition/CYCLE5.md).
+- [ ] Model partial batches and verify budget arithmetic in Lean.
