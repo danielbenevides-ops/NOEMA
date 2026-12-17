@@ -20,3 +20,6 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 
 ## Front 5 · persistent Genesis batches, 2026-12-17
 [Cycle 3](../metacognition/CYCLE3.md) measured 48.135 verified successes/s for restarting after an unimproved eight-generation batch vs 28.392 for persistent batched single search (1.695×, paired block bootstrap 95% interval 1.189–2.357). The rule lost two of twelve blocks. 96 seed groups repeated three times on one target, 32 ms search cutoff, lifecycle and exhaustive validation included in elapsed time. Python cross-check agreed on all 182 distinct credited genomes. No system-wide claim, no promotion. Next test transfer across targets and deadlines.
+
+## Front 5 · learned restarts, 2026-12-17
+[Cycle 4](../metacognition/CYCLE4.md) yielded 130/288 exact successes for learned decisions, 131 fixed stagnation and 113 single. Single won both square budgets. No promotion. Training separately per target cost 1,330,800 evaluations.
