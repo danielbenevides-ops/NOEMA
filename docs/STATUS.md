@@ -11,3 +11,5 @@ VM ARM64 4 OCPU, ~23 GiB RAM. Experimental files under /tmp/noema-meta-f36ii62k,
 - Octahedral connectivity, real hidden-state temporal sparsity, adaptive metacognition, cumulative transfer and full model acceleration remain unproven.
 ## Next steps
 Reproduce raw results, archive source, add independent baselines and CI. Never treat the above as system-wide gains.
+## Genesis 036 — offline preparation
+Optional [Modal experiment](../research/genesis-rsi/cycle036/README.md) for three independent T4 workers. CPU differential and mocked launch tests passed. No GPU runs, cloud deployment or performance claims.
