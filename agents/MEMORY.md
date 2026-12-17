@@ -1,0 +1,2 @@
+# Collective memory v0.5
+Content-addressed claims with source, status and dependency IDs. Reports are not automatically verified. Refutation records conservatively invalidate the targeted reproduced claim and its descendants. Status is supplied by reviewers, not inferred. Export is deterministic; persistence/import and authenticated review are future work. No automatic execution.
