@@ -54,3 +54,12 @@ theorem informativePair (a b : Nat) (ha : a ≤ 1) (hb : b ≤ 1) :
   omega
 #print axioms informativePair
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem pairReservation (spent limit keep reset : Nat)
+    (reserve : spent + 16384 ≤ limit)
+    (hk : keep ≤ 8192) (hr : reset ≤ 8192) :
+    spent + keep + reset ≤ limit := by
+  omega
+#print axioms pairReservation
+end Noema.Runtime

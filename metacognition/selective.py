@@ -9,7 +9,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from metacognition.learn import trial
-from runtime.batch import HELD_OUT, TARGETS, Process, Search, build_pool
+from runtime.batch import HELD_OUT, NOVEL, STRESS, TARGETS, Process, Search, build_pool
 
 CAP = 8192
 
@@ -30,7 +30,7 @@ def branch(w, v, seed, depth, reset):
 def collect(task, stream):
     out = csv.writer(stream, lineterminator="\n")
     out.writerow("seed depth state keep reset kc rc".split())
-    base, count = (300000, 36) if task in TARGETS else (400000, 24)
+    base, count = (300000, 36) if task in TARGETS else (600000 if task in STRESS else 500000 if task in NOVEL else 400000, 24)
     with tempfile.TemporaryDirectory() as d:
         paths = build_pool(d, task)
         for i in range(count):

@@ -29,3 +29,6 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 
 - [x] Evaluate [selective acquisition after batches two and three](metacognition/CYCLE9.md).
 - [ ] Vary pilots under equal total evaluation budgets.
+
+- [x] Test [online source selection at equal caps](metacognition/CYCLE10.md).
+- [ ] Compare validation gain per evaluation against disagreement-based selection.
