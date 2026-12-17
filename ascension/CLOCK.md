@@ -94,7 +94,7 @@ nonlinear targets with explicit history and equal-cost controls.
 ## Reproduction and checks
 
 Oracle aarch64 guest, Ubuntu GCC 15.2.0, shared host, single process.
-In a disposable folder with clock.cpp, recall.hpp and Clock.lean run
+In a disposable folder with clock.cpp, clock_model.hpp, recall.hpp and Clock.lean run
 
 ```sh
 g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror clock.cpp -o clock

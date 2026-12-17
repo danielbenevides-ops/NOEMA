@@ -35,3 +35,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Native batch comparison](../ascension/NATIVE.md) · On held-out prefixes the selector won 72/100 vs single-thread GGML but median paired ratio was only 1.0127. Two-token median favored GGML. Keep experimental.
 
 [Clocked and delayed hierarchy](../ascension/CLOCK.md) · Local delayed search averaged 81.64% long recall with 75% recurrent MACs. Double bypass scored 88.69% with one short regression. Explicit history reached 100%. No promotion.
+
+[Temporal interactions](../ascension/INTERACTIONS.md) · Learned products solved four synthetic tasks at lags 11 and 19 after supervised refitting. At lag 27 recall was 49.87% vs 100% for a 96-bit register. No general transfer claim.
