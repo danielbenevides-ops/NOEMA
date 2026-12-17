@@ -1,0 +1,5 @@
+'Neon.decay_exact' depends on axioms: [propext, Quot.sound]
+'Neon.signed_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon.window_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon.cycle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon.inhibition_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
