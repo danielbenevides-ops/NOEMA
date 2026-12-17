@@ -45,7 +45,14 @@ END = """
 """
 
 
-def build_pool(directory):
+TARGETS = {
+    "poly": ("x*y+x+y", "(x+1)*(y+1)-1"),
+    "square": ("(x+y)*(x+y)", "x*x+2*x*y+y*y"),
+    "xor": ("(x*y)^(x+y)", "(x+y)^(y*x)"),
+}
+
+
+def build_pool(directory, target="poly"):
     raw = (ROOT / "genesis/genesis.cpp").read_bytes()
     if hashlib.sha256(raw).hexdigest() != DIGEST:
         raise ValueError("review changed Genesis source before instrumentation")
@@ -53,8 +60,11 @@ def build_pool(directory):
     prefix, body = source.split("int main(){for(int seed=1;seed<=5;seed++){")
     init, mutations = body.split("for(int gen=0;gen<2000&&p[0].score<512;gen++){")
     program = prefix + START + init + LOOP + mutations.split("}int correct=0;")[0] + END
+    objective, check = TARGETS[target]
+    program = program.replace("x*y+x+y", objective)
+    oracle = (ROOT / "runtime/oracle.cpp").read_text().replace("(x+1)*(y+1)-1", check)
     paths = []
-    for name, code in (("search", program), ("verify", (ROOT / "runtime/oracle.cpp").read_text())):
+    for name, code in (("search", program), ("verify", oracle)):
         path = Path(directory) / name
         subprocess.run(["g++", "-std=c++17", "-O3", "-include", str(ROOT / "runtime/limits.h"),
                         "-x", "c++", "-", "-o", str(path)], input=code.encode(),
