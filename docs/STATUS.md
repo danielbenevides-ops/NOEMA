@@ -1,5 +1,71 @@
 # Research status — 2026-12-17
 
+## Cycle 10 · 17 December 2026 · Equal-budget live searches
+
+**Pruning reduced median elapsed time on all three tasks.** The primary
+comparison uses a full predecoded evaluator. Both variants construct a
+temporary plan for every scored genome. Keep original genomes intact.
+The result supports independent review for integration. No production
+change or improvement in solution quality is claimed.
+
+| Target mod 256 | Original ms | Full ms | Pruned ms | Time saved vs full | Exact finalists |
+|---|---:|---:|---:|---:|---:|
+| xy+x+y | 140.293 | 84.345 | 60.312 | 28.49% | 5/12 |
+| (x+y)² | 142.545 | 89.401 | 60.937 | 31.84% | 8/12 |
+| xy XOR (x+y) | 149.901 | 88.904 | 67.977 | 23.54% | 3/12 |
+
+Medians cover 12 searches per timed process. Savings are one minus the
+ratio of medians. Pruning won 17/18 paired elapsed comparisons and 18/18
+CPU comparisons. The wall loss was on XOR. Worst full/pruned times
+in task order were 89.846/81.580, 93.966/68.982 and 95.755/88.161 ms.
+Median CPU reductions were 31.39%, 30.70% and 22.50%.
+
+**Correctness.** The three variants matched byte for byte before and
+after every sort, including initialization, across 36 searches and
+2,304 generations per variant. An independent low-byte interpreter
+checked every final winner on all 65,536 byte pairs, matching all
+held-out counts. Sixteen winners solved the entire domain. Twenty failed.
+The repeated timings add no new winners. These are three workloads
+with fresh seeds, not evidence of learning a transferable policy.
+
+**Protocol.** Seeds 910001–910012 per target. Each search scores
+128 initial genomes plus 64 × 112 offspring = 7,296 evaluations. No
+early stopping even at perfect training score. Linux Oracle ARM64 shared
+guest, unpinned, GCC 15.2 -O3 C++17, Python 3.14.4. Six shuffled blocks
+(order seed 1007) include startup, search, held-out scoring and reporting.
+Compilation, trace comparisons and exhaustive verification are separate.
+Full and pruned reuse the cycle 8 implementation. The [harness](status/cycle10/live.py)
+modifies disposable source copies. Run from the PR root.
+
+```sh
+python3 docs/status/cycle10/live.py > /tmp/noema-live10-$.txt
+python3 docs/status/cycle10/verify.py < /tmp/noema-live10-$.txt
+```
+
+[Oracle records](status/cycle10/oracle.txt) give task, seed, initial
+and final training score, held-out hits, offspring, genome and trace
+digest. Timing rows give task, block, mode, wall ns and CPU µs.
+[Independent verifier](status/cycle10/verify.py) ran locally on the
+archived records. [Report](status/cycle10/report.txt) lists all exact
+counts, medians, worst times and wins. Next test shorter programs and
+vary dependency density to identify where pruning overhead dominates.
+
+### Cross-front verification
+
+Lean 4.12 on Oracle compiled unchanged temporary copies of
+[Budget.lean](https://github.com/danielbenevides-ops/NOEMA/blob/186e0f0c68f4137f1ff2342a4969a2a26d2d6ba6/runtime/Budget.lean)
+and [Adaptive.lean](https://github.com/danielbenevides-ops/NOEMA/blob/6535649b9b4fbe59d1418a51e8d808b8b3f71cfc/ascension/Adaptive.lean).
+Ten runtime results depend on propext and Quot.sound, with Classical.choice
+also used by fits, tailIndex, bootstrapThreshold and informativePair.
+The two Ascension lemmas reported no axioms. They do not certify the C++
+kernels. Recomputing [70 archived comparisons](https://github.com/danielbenevides-ops/NOEMA/blob/6535649b9b4fbe59d1418a51e8d808b8b3f71cfc/ascension/adaptive.csv)
+gave a median mode 0/2 ratio of 1.179 (67 wins for row-first) and 2/3
+of 0.999 (34 wins for guarded reuse). This concerns prefill projections
+only. [Reproduction #12](https://github.com/danielbenevides-ops/NOEMA/blob/3c41e4223b9047703a76a73e93e14079f343a277/reproduce/RESTART.md)
+reports a provisional 48-generation restart cutoff for the polynomial.
+That study optimizes success cost with early stopping. This audit holds
+evaluation counts fixed.
+
 ## Cycle 9 · 17 December 2026 · Live Genesis search
 
 **Pruning cut median wall time by 15.6% against the predecoded control**
