@@ -1,0 +1,35 @@
+NOEMA 0.43 | Computação ARM64 | Ensaio de representação compacta
+A partir deste diretório, reproduzir com os dois train.c vizinhos. O cabeçalho
+temporário contém só os coeficientes fixos de posição e a função de comparação.
+Não acessa pesos aprendidos, dados, matrizes ou checkpoints.
+
+set -e
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+for d in scale39 scale40; do
+    sed -n '/^static const uint8_t weights/,/^}/p' "../$d/train.c" > "$tmp/original.h"
+    sha256sum "$tmp/original.h" | cut -d' ' -f1
+    nice -n 18 gcc -std=c11 -Wall -Wextra -Werror -O3 -I"$tmp" kernel44.c -o "$tmp/check"
+    nice -n 18 "$tmp/check"
+done
+
+Resultado Oracle. Cada SHA-256 identifica o trecho de código original.
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+782975ba045b661a0a112d5eacdf0de104b17fbcb10f0216c569829e7a166f9d
+width=32 sum=168 divisor=166 Kii=1.01090872 cases=17152 reachable=548 mismatches=0 lut_bytes=5120
+3a7d95713f444520ef444570bfafafa67d08fad9a6690989e57a8d3850ff11e2
+width=64 sum=200 divisor=200 Kii=1 cases=25344 reachable=708 mismatches=0 lut_bytes=5120
+O valor depende somente da soma ponderada e do nível de prefixo (0 a 4).
+Enumeramos as 256 máscaras de igualdade do prefixo de oito bytes e uma
+testemunha para cada soma atingível no restante, via programação dinâmica.
+Isso cobre todos os valores atingíveis, sem enumerar todas as strings.
+A comparação usa os bytes do float contra o kernel NEON original sob GCC -O3.
+
+A soma de scale39 é 168, mas o divisor é 166. Preservamos essa diferença
+para manter a equivalência. Testar 168 só em treino independente e pareado.
+Uma matriz uint16 usaria 7.429.652.480 bytes no conjunto dos dois processos,
+mais 10.240 bytes de tabelas, ante 14.859.304.960 bytes em float32.
+É uma projeção de armazenamento. Ainda falta medir o custo da leitura indireta
+por época, validar atualizações e reinício completo em cópia isolada.
+Nenhuma mudança nos treinos. Compilação inicial a 90.000 KiB de limite virtual
+foi insuficiente. Compilação concluída a 200.000 KiB de limite virtual.

@@ -1,0 +1,44 @@
+Microbenchmark sintético NOEMA em ARM64, GCC 15.2.0.
+32 bytes. Medianas CPU e parede em ms, float e LUT: 1.48840 2.34314 1.48997 2.34433. CPU LUT/float 1.574.
+64 bytes. Medianas CPU e parede em ms, float e LUT: 2.33640 3.35764 2.35583 3.35909. CPU LUT/float 1.437.
+A LUT foi mais lenta em todas as 20 comparações de CPU. Resultados dos dois
+vetores idênticos bit a bit por comparação. Uma passagem de aquecimento e dez
+pares por largura, ordem alternada. Mesmo par de vetores atualizado por 96
+linhas em ordem permutada, dois comprimentos de linha nativos. Índices sintéticos
+atingíveis, sem amostras ou pesos reais. A geração da matriz e o preenchimento
+da tabela ficam fora do relógio. Não estima época completa, custo de formar
+matrizes nem pressão de memória/cache em escala real. Não promover por desempenho.
+
+Reprodução (60 MiB virtuais por processo, pilha reduzida e GC do GCC ajustado
+após uma primeira tentativa de compilação sem memória, mesmo limite):
+set -e
+ulimit -s 512
+ulimit -v 61440
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+nice -n 18 gcc --param ggc-min-expand=1 --param ggc-min-heapsize=1024 -std=c11 -O3 -Wall -Wextra -Werror speed44.c -o "$tmp/test"
+nice -n 18 "$tmp/test"
+
+Colunas: par, CPU-float ms, CPU-LUT ms, parede-float ms, parede-LUT ms, soma(A-B).
+width=32 cols=36265 rows=96
+0 1.605360 2.330120 1.606566 2.331208 120832.027866006
+1 1.511240 2.371480 1.514126 2.372289 120832.027866006
+2 1.541200 2.332160 1.542885 2.333329 120832.027866006
+3 1.473040 2.361320 1.475565 2.362649 120832.027866006
+4 1.558400 2.335760 1.559966 2.337049 120832.027866006
+5 1.473600 2.356320 1.474886 2.357609 120832.027866006
+6 1.499640 2.335080 1.501206 2.336089 120832.027866006
+7 1.424480 2.350520 1.426485 2.351609 120832.027866006
+8 1.477160 2.329600 1.478726 2.330728 120832.027866006
+9 1.429120 2.373400 1.430806 2.374449 120832.027866006
+width=64 cols=51561 rows=96
+0 2.424720 3.417520 2.426569 5.155419 179442.700600743
+1 2.191720 3.345600 2.193688 3.346813 179442.700600743
+2 2.560640 3.345160 2.684690 3.347373 179442.700600743
+3 2.348080 3.356520 2.461569 3.357773 179442.700600743
+4 2.324720 3.320720 2.326169 3.323572 179442.700600743
+5 2.177160 3.369400 2.179049 3.371812 179442.700600743
+6 2.411560 3.346640 2.412850 3.348452 179442.700600743
+7 2.271080 3.378200 2.273248 3.379693 179442.700600743
+8 2.384000 3.358760 2.385489 3.360412 179442.700600743
+9 2.148200 3.371800 2.149728 3.373093 179442.700600743

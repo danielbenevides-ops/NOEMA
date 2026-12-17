@@ -1,0 +1,6 @@
+private/
+replica/
+*.db*
+*.sqlite*
+*.bin
+__pycache__/

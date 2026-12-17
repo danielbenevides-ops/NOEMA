@@ -1,0 +1,480 @@
+{
+  "split": "train sorted indices 0,2,4 / dev 1 then 3 then 5",
+  "seed_start": 44001,
+  "paired_seeds": 8,
+  "budget_per_stage": 64,
+  "inputs_sha256": [
+    "367adf37e5f62ca81caf257038d0b9b15e24a432b34d489e204c2b3d103e23d7",
+    "e0872184e6ba648b894478134e0c44b3dfba8abd2987402bd15a45e3c2a13736",
+    "e7f776eb6358fd6b620dbb272c131f7743d10cadb1cffa7e5ab0216d99e1e9df",
+    "c06bae811df07ac3c06f33a53aa916c95c35f7970eacec3e3f326eafb8f2af84",
+    "ad2175105a6017e7499858b6346ea39e1f39ed81072f9ddb50ed8fa0f2b6cda3",
+    "ede475f9a81e25097bb723f973a39e3f64ef00bf6a7c8aea9dacd104fd86a004"
+  ],
+  "stages": [
+    {
+      "cold": {
+        "hits": 14200,
+        "n": 30272,
+        "cpu_ms": 469.852,
+        "wall_ms": 469.98,
+        "reaches": 8,
+        "mean_capped": 16
+      },
+      "reuse": {
+        "hits": 14200,
+        "n": 30272,
+        "cpu_ms": 468.153,
+        "wall_ms": 468.262,
+        "reaches": 8,
+        "mean_capped": 16
+      }
+    },
+    {
+      "cold": {
+        "hits": 14188,
+        "n": 30272,
+        "cpu_ms": 445.763,
+        "wall_ms": 445.864,
+        "reaches": 6,
+        "mean_capped": 30
+      },
+      "reuse": {
+        "hits": 14188,
+        "n": 30272,
+        "cpu_ms": 450.29,
+        "wall_ms": 450.425,
+        "reaches": 6,
+        "mean_capped": 30
+      }
+    },
+    {
+      "cold": {
+        "hits": 14515,
+        "n": 30272,
+        "cpu_ms": 427.061,
+        "wall_ms": 427.15,
+        "reaches": 6,
+        "mean_capped": 38
+      },
+      "reuse": {
+        "hits": 14511,
+        "n": 30272,
+        "cpu_ms": 432.867,
+        "wall_ms": 433.033,
+        "reaches": 7,
+        "mean_capped": 32
+      }
+    }
+  ],
+  "total": {
+    "cold": {
+      "hits": 42903,
+      "n": 90816,
+      "cpu_ms": 1342.676,
+      "wall_ms": 1342.994,
+      "reaches": 20,
+      "mean_capped": 28
+    },
+    "reuse": {
+      "hits": 42899,
+      "n": 90816,
+      "cpu_ms": 1351.31,
+      "wall_ms": 1351.72,
+      "reaches": 21,
+      "mean_capped": 26
+    }
+  },
+  "records": [
+    [
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 61.001,
+          "wall_ms": 61.01
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 60.368,
+          "wall_ms": 60.377
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 61.633,
+          "wall_ms": 61.641
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 62.817,
+          "wall_ms": 62.84
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 56.636,
+          "wall_ms": 56.67
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 57.048,
+          "wall_ms": 57.058
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 57.754,
+          "wall_ms": 57.776
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 57.168,
+          "wall_ms": 57.176
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 56.848,
+          "wall_ms": 56.856
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 57.371,
+          "wall_ms": 57.389
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 58.102,
+          "wall_ms": 58.124
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 57.321,
+          "wall_ms": 57.329
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 58.528,
+          "wall_ms": 58.537
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 59.58,
+          "wall_ms": 59.61
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 57.996,
+          "wall_ms": 58.005
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1775,
+          "first": 16,
+          "cpu_ms": 57.834,
+          "wall_ms": 57.844
+        }
+      }
+    ],
+    [
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1766,
+          "first": null,
+          "cpu_ms": 56.852,
+          "wall_ms": 56.861
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1766,
+          "first": null,
+          "cpu_ms": 57.523,
+          "wall_ms": 57.545
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 54.238,
+          "wall_ms": 54.246
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 54.228,
+          "wall_ms": 54.237
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 55.487,
+          "wall_ms": 55.496
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 56.258,
+          "wall_ms": 56.306
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 54.215,
+          "wall_ms": 54.225
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 54.083,
+          "wall_ms": 54.091
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1766,
+          "first": null,
+          "cpu_ms": 56.789,
+          "wall_ms": 56.799
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1766,
+          "first": null,
+          "cpu_ms": 57.19,
+          "wall_ms": 57.208
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 56.549,
+          "wall_ms": 56.558
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 55.849,
+          "wall_ms": 55.857
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1796,
+          "first": 32,
+          "cpu_ms": 57.745,
+          "wall_ms": 57.785
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1796,
+          "first": 32,
+          "cpu_ms": 59.497,
+          "wall_ms": 59.507
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 54.82,
+          "wall_ms": 54.83
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1772,
+          "first": 16,
+          "cpu_ms": 54.73,
+          "wall_ms": 54.738
+        }
+      }
+    ],
+    [
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1812,
+          "first": 16,
+          "cpu_ms": 52.222,
+          "wall_ms": 52.244
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1812,
+          "first": 16,
+          "cpu_ms": 52.283,
+          "wall_ms": 52.292
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1813,
+          "first": 32,
+          "cpu_ms": 55.679,
+          "wall_ms": 55.689
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1813,
+          "first": 32,
+          "cpu_ms": 55.606,
+          "wall_ms": 55.615
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1812,
+          "first": 32,
+          "cpu_ms": 51.924,
+          "wall_ms": 51.944
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1812,
+          "first": 32,
+          "cpu_ms": 51.098,
+          "wall_ms": 51.108
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1812,
+          "first": 48,
+          "cpu_ms": 53.568,
+          "wall_ms": 53.578
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1812,
+          "first": 48,
+          "cpu_ms": 54.794,
+          "wall_ms": 54.839
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1816,
+          "first": 32,
+          "cpu_ms": 52.685,
+          "wall_ms": 52.696
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1816,
+          "first": 32,
+          "cpu_ms": 53.241,
+          "wall_ms": 53.251
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1819,
+          "first": null,
+          "cpu_ms": 52.751,
+          "wall_ms": 52.761
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1819,
+          "first": null,
+          "cpu_ms": 53.662,
+          "wall_ms": 53.685
+        }
+      },
+      {
+        "reuse": {
+          "n": 3784,
+          "hits": 1815,
+          "first": 16,
+          "cpu_ms": 54.711,
+          "wall_ms": 54.728
+        },
+        "cold": {
+          "n": 3784,
+          "hits": 1819,
+          "first": null,
+          "cpu_ms": 52.901,
+          "wall_ms": 52.922
+        }
+      },
+      {
+        "cold": {
+          "n": 3784,
+          "hits": 1812,
+          "first": 16,
+          "cpu_ms": 55.54,
+          "wall_ms": 55.549
+        },
+        "reuse": {
+          "n": 3784,
+          "hits": 1812,
+          "first": 16,
+          "cpu_ms": 57.263,
+          "wall_ms": 57.282
+        }
+      }
+    ]
+  ]
+}
