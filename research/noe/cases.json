@@ -1,0 +1,597 @@
+{
+  "scope": "Mind construction and all reads; compile_noe IR only, no native execution",
+  "total": 72,
+  "accepted": {
+    "mind": 19,
+    "compiler": 19
+  },
+  "disagreements": [],
+  "cases": [
+    {
+      "name": "op:+",
+      "source": "sense x = 3\nderive y = x + 2",
+      "values": {
+        "x": 3,
+        "y": 5
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "op:-",
+      "source": "sense x = 3\nderive y = x - 2",
+      "values": {
+        "x": 3,
+        "y": 1
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "op:*",
+      "source": "sense x = 3\nderive y = x * 2",
+      "values": {
+        "x": 3,
+        "y": 6
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "op:/",
+      "source": "sense x = 3\nderive y = x / 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op://",
+      "source": "sense x = 3\nderive y = x // 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:%",
+      "source": "sense x = 3\nderive y = x % 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:**",
+      "source": "sense x = 3\nderive y = x ** 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:==",
+      "source": "sense x = 3\nderive y = x == 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:!=",
+      "source": "sense x = 3\nderive y = x != 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:<",
+      "source": "sense x = 3\nderive y = x < 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:<=",
+      "source": "sense x = 3\nderive y = x <= 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:>",
+      "source": "sense x = 3\nderive y = x > 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:>=",
+      "source": "sense x = 3\nderive y = x >= 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:and",
+      "source": "sense x = 3\nderive y = x and 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:or",
+      "source": "sense x = 3\nderive y = x or 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:&",
+      "source": "sense x = 3\nderive y = x & 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:|",
+      "source": "sense x = 3\nderive y = x | 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:^",
+      "source": "sense x = 3\nderive y = x ^ 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:<<",
+      "source": "sense x = 3\nderive y = x << 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "op:>>",
+      "source": "sense x = 3\nderive y = x >> 2",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:-1",
+      "source": "derive y = -1",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:+1",
+      "source": "derive y = +1",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:0-1",
+      "source": "derive y = 0-1",
+      "values": {
+        "y": -1
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "expr:not 1",
+      "source": "derive y = not 1",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:~1",
+      "source": "derive y = ~1",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:(1+2)*3",
+      "source": "derive y = (1+2)*3",
+      "values": {
+        "y": 9
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "expr:True",
+      "source": "derive y = True",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:2.5",
+      "source": "derive y = 2.5",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:'a'",
+      "source": "derive y = 'a'",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:[1]",
+      "source": "derive y = [1]",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:(1,2)",
+      "source": "derive y = (1,2)",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:{1}",
+      "source": "derive y = {1}",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:{1:2}",
+      "source": "derive y = {1:2}",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:[1][0]",
+      "source": "derive y = [1][0]",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:1 if 1 else 0",
+      "source": "derive y = 1 if 1 else 0",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:abs(1)",
+      "source": "derive y = abs(1)",
+      "mind": "parse:ValueError:forward reference",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:(lambda x: 1)(2)",
+      "source": "derive y = (lambda x: 1)(2)",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "expr:9223372036854775808",
+      "source": "derive y = 9223372036854775808",
+      "values": {
+        "y": 9223372036854775808
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "declare:a_1",
+      "source": "sense a_1 = 2",
+      "values": {
+        "a_1": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "read:a_1",
+      "source": "sense a_1 = 2\nderive y = a_1",
+      "values": {
+        "a_1": 2,
+        "y": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "declare:ação",
+      "source": "sense ação = 2",
+      "values": {
+        "ação": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "read:ação",
+      "source": "sense ação = 2\nderive y = ação",
+      "values": {
+        "ação": 2,
+        "y": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "declare:two words",
+      "source": "sense two words = 2",
+      "values": {
+        "two words": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "read:two words",
+      "source": "sense two words = 2\nderive y = two words",
+      "mind": "parse:SyntaxError:invalid syntax (<unknown>, line 1)",
+      "compiler": "SyntaxError"
+    },
+    {
+      "name": "declare:1x",
+      "source": "sense 1x = 2",
+      "values": {
+        "1x": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "read:1x",
+      "source": "sense 1x = 2\nderive y = 1x",
+      "mind": "parse:SyntaxError:invalid decimal literal (<unknown>, line 1)",
+      "compiler": "SyntaxError"
+    },
+    {
+      "name": "declare:if",
+      "source": "sense if = 2",
+      "values": {
+        "if": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "read:if",
+      "source": "sense if = 2\nderive y = if",
+      "mind": "parse:SyntaxError:invalid syntax (<unknown>, line 1)",
+      "compiler": "SyntaxError"
+    },
+    {
+      "name": "declare:x.y",
+      "source": "sense x.y = 2",
+      "values": {
+        "x.y": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "read:x.y",
+      "source": "sense x.y = 2\nderive y = x.y",
+      "mind": "parse:ValueError:forward reference",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "declare:",
+      "source": "sense  = 2",
+      "values": {
+        "": 2
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "read:",
+      "source": "sense  = 2\nderive y = ",
+      "mind": "parse:SyntaxError:invalid syntax (<unknown>, line 0)",
+      "compiler": "SyntaxError"
+    },
+    {
+      "name": "sense_negative",
+      "source": "sense x = -1",
+      "mind": "parse:ValueError:integer sense",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "sense_expression",
+      "source": "sense x = 1+1",
+      "mind": "parse:ValueError:integer sense",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "sense_reference",
+      "source": "sense x = 1\nsense y = x",
+      "mind": "parse:ValueError:integer sense",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "duplicate",
+      "source": "sense x = 1\nderive x = 2",
+      "mind": "parse:ValueError:duplicate",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "missing",
+      "source": "derive y = x",
+      "mind": "parse:ValueError:forward reference",
+      "compiler": "KeyError"
+    },
+    {
+      "name": "forward",
+      "source": "derive y = x\nsense x = 1",
+      "mind": "parse:ValueError:forward reference",
+      "compiler": "KeyError"
+    },
+    {
+      "name": "self",
+      "source": "derive x = x+1",
+      "mind": "parse:ValueError:forward reference",
+      "compiler": "KeyError"
+    },
+    {
+      "name": "cycle",
+      "source": "derive x = y\nderive y = x",
+      "mind": "parse:ValueError:forward reference",
+      "compiler": "KeyError"
+    },
+    {
+      "name": "repeat",
+      "source": "sense x = 2\nderive y = x+x",
+      "values": {
+        "x": 2,
+        "y": 4
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "if",
+      "source": "if x = 1",
+      "mind": "parse:ValueError:if",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "while",
+      "source": "while x = 1",
+      "mind": "parse:ValueError:while",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "for",
+      "source": "for x = 1",
+      "mind": "parse:ValueError:for",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "function",
+      "source": "def f = 1",
+      "mind": "parse:ValueError:def",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "known_call",
+      "source": "sense f = 1\nderive y = f(2)",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "known_attribute",
+      "source": "sense x = 1\nderive y = x.a",
+      "mind": "get:ValueError:unsupported expression",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "update_statement",
+      "source": "sense x = 1\nupdate x = 2",
+      "mind": "parse:ValueError:duplicate",
+      "compiler": "AssertionError"
+    },
+    {
+      "name": "comment",
+      "source": "# comment\nsense x = 1",
+      "mind": "parse:ValueError:not enough values to unpack (expected 2, got 1)",
+      "compiler": "ValueError"
+    },
+    {
+      "name": "inline_comment",
+      "source": "sense x = 1 # comment",
+      "values": {
+        "x": 1
+      },
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        []
+      ]
+    },
+    {
+      "name": "empty",
+      "source": "",
+      "values": {},
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": []
+    },
+    {
+      "name": "diamond",
+      "source": "sense x = 2\nsense z = 9\nderive a = x+x\nderive b = x*3\nderive c = a+b\nderive d = z+1",
+      "values": {
+        "x": 2,
+        "z": 9,
+        "a": 4,
+        "b": 6,
+        "c": 10,
+        "d": 10
+      },
+      "reevaluations": 3,
+      "mind": "ok",
+      "compiler": "ok",
+      "deps": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  ]
+}
