@@ -29,3 +29,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Intermediate Qwen replay](../ascension/LAYERS.md) · 36 reconstructed blocks, 14 packed repeats in 504 layer transitions, all in a repetitive control. Final relative L2 error reached 4.75% vs the server. Two abstract cache lemmas compiled. No deployment.
 
 [Packed block experiment](../ascension/BLOCKS.md) · Partial caching increased median paired time by 20.2% on no-hit prompts. Only a repeated token produced hits. Keep full GGML projections. Lean verified fixed-order substitution.
+
+[Adaptive prefill](../ascension/ADAPTIVE.md) · Row-first projections won 67/70 paired trials against per-token GGML. Guarded reuse added no consistent advantage outside one repetitive case. Native batched comparison remains open.
