@@ -1,5 +1,68 @@
 # Research status — 2026-12-17
 
+## Cycle 7 · 17 December 2026 · Decoding and transfer
+
+**Keep predecoding experimental.** On Oracle ARM64 the CPU median fell
+1.26% in the repeat. The pilot wall median moved in the opposite direction.
+These runs cover exhaustive checking of stored finalists, not evolution.
+
+| Measurement | Inline median / worst ms | Cached median / worst ms | Cached wins |
+|---|---:|---:|---:|
+| Pilot wall | 361.660 / 539.327 | 365.855 / 570.517 | 6/10 |
+| Repeat wall | 355.909 / 358.560 | 351.377 / 356.329 | 11/12 |
+| Repeat CPU | 355.815 / 358.568 | 351.346 / 351.613 | 12/12 |
+
+[Initial code](status/cycle7/pilot.cpp) and [raw pilot](status/cycle7/pilot.txt)
+use shuffled seeds 70–79. [Repeat code](status/cycle7/compare.cpp) and
+[raw repeat](status/cycle7/repeat.txt) use 80–91 with process CPU ticks
+added after the wall ns column (one million ticks/s). Other columns are
+mode, seed, three hit counts and mismatches. Shared VM, GCC 15.2, no
+pinning. Alternate mode order and reuse each permutation. Both use
+32-bit registers. Cached mode computes eight instruction triples once
+per finalist inside the timer. Every pass reproduced 63/67/27 perfect
+finalists across 478 target/genome pairs with zero label mismatches.
+No production changes. Next vary the number of inputs per genome to
+measure whether the setup cost is worthwhile on smaller workloads.
+
+[Genome.lean](status/cycle7/Genome.lean) checked with Lean 4.12 on ARM64.
+A genome has 24 byte values. For slots i from 0 to 7 the decoder reads
+3i, 3i+1 and 3i+2, taking remainders modulo 6, 8 and 8 respectively.
+The bounds are proved. Unfolding the eight steps establishes cacheCorrect
+by definitional equality (propext, Quot.sound). Applying programLow
+gives genomeLow (also Classical.choice and Lean.ofReduceBool).
+Both semantics share the decoder. The proof does not certify the C++
+translation or timing. Reproduce with absolute ROWS from cycle 5.
+
+```sh
+set -eu
+src=$PWD/docs/status
+d=$(mktemp -d)
+cp "$src/cycle5/Projection.lean" "$src/cycle6/Program.lean" "$src/cycle7/Genome.lean" "$d/"
+cd "$d"
+export LEAN_PATH="$d"
+lean -o Projection.olean Projection.lean
+lean -o Program.olean Program.lean
+lean Genome.lean
+for mode in pilot compare; do
+  g++ -std=c++17 -O3 "$src/cycle7/$mode.cpp" -o "$mode"
+  "./$mode" < "$ROWS"
+done
+```
+
+### Independent archive review
+
+- [Runtime #10](https://github.com/danielbenevides-ops/NOEMA/blob/f7a01e903a6c7d6eca0b7b6b8bd4cc6f66f64317/metacognition/CYCLE8.md):
+  the frozen learner matched the stale8 decision flag on all 144 rows
+  across three unseen objectives, including rows without a decision.
+  Summing exact credits gave 23 for squared difference, 35 for xy−x
+  and 21 for (x XOR y)+x. No gain over the simple rule.
+- [Ascension #13](https://github.com/danielbenevides-ops/NOEMA/blob/a9b3e42920d8dd2ec0e659bff0d5a92f021696c7/ascension/qwen.jsonl):
+  counting transitions with at most 128 changed coordinates gave 31/31
+  on repeated-token reconstructed inputs, 0/84 on other inputs and
+  0/115 on final Qwen outputs. The minimum final count was 1,949 of
+  2,048. These archived summaries do not establish intermediate layer
+  sparsity. No model was loaded for this audit.
+
 ## Cycle 6 · 17 December 2026 · Register width and transfer
 
 **Keep the 32-bit evaluator.** On the shared Oracle ARM64 VM, the
