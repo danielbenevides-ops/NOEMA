@@ -1,0 +1,2 @@
+Lean (version 4.12.0, aarch64-unknown-linux-gnu, commit dc2533473114, Release)
+'Ascension.sameReduction' depends on axioms: [propext, Quot.sound]

@@ -122,8 +122,12 @@ Batch reuse(const Batch& z,string name,const vector<int>& hit) {
     return out;
 }
 
+#include "blocks.hpp"
+
 int main(int argc,char** argv) {
-    require(argc==3);
+    bool benchmark=argc==4 && string(argv[3])=="blocks";
+    require(argc==3 || benchmark);
+    blocks::Stats stats;
     model.open(argv[1],ios::binary);
     int count=0; cin>>count;
     require(count>0 && count<1000);
@@ -143,7 +147,7 @@ int main(int argc,char** argv) {
         dequantize_row_q6_K(data,v.data(),2048);
     }
     for(auto& v:ref) for(float& f:v) require(bool(cin>>f));
-    cout<<argv[2]<<","<<n<<",";
+    if(!benchmark) cout<<argv[2]<<","<<n<<",";
     for(int l=0;l<36;l++) {
         string p="blk."+to_string(l)+".";
         add(x,attention(norm(x,p+"attn_norm"),p));
@@ -155,7 +159,10 @@ int main(int argc,char** argv) {
             lo=min(lo,changes); hits+=changes<=128;
         }
         auto hit=repeats(z);
-        cout<<lo<<":"<<hits<<":"<<count_if(hit.begin(),hit.end(),[](int a){return a;})<<";";
+        if(benchmark) {
+            stats.observe(z);
+            if(l==4 || l==24) blocks::bench(argv[2],l,p,z);
+        } else cout<<lo<<":"<<hits<<":"<<count_if(hit.begin(),hit.end(),[](int a){return a;})<<";";
         auto g=project(z,p+"ffn_gate",11008),u=project(z,p+"ffn_up",11008);
         if(find(hit.begin(),hit.end(),1)!=hit.end()) {
             require(reuse(z,p+"ffn_gate",hit)==g);
@@ -164,6 +171,10 @@ int main(int argc,char** argv) {
         for(int s=0;s<n;s++) for(int j=0;j<11008;j++)
             g[s][j]=g[s][j]/(1+expf(-g[s][j]))*u[s][j];
         add(x,project(g,p+"ffn_down",2048));
+    }
+    if(benchmark) {
+        cout<<"S,"<<argv[2]<<","<<n<<","<<stats.whole<<","<<stats.partial<<","<<stats.matched<<endl;
+        return 0;
     }
     x=norm(x,"output_norm");
     for(int s=0;s<n;s++) {
