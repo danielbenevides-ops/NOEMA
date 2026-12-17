@@ -1,0 +1,5 @@
+Lean (version 4.12.0, aarch64-unknown-linux-gnu, commit dc2533473114, Release)
+'Ascension.Interaction.pair' does not depend on any axioms
+'Ascension.Interaction.parity' does not depend on any axioms
+'Ascension.Interaction.mux' does not depend on any axioms
+'Ascension.Interaction.outsideWindow' does not depend on any axioms

@@ -11,15 +11,18 @@ using State = std::array<float, 96>;
 
 // Separate bias-free ridge readouts for delayed recall. State t already
 // includes input t. The first lag states have no target and are excluded.
-inline std::array<int, 4> correct(const std::vector<State>& train, const std::vector<int>& a,
-                                  const std::vector<State>& test, const std::vector<int>& b) {
+template<class Label>
+inline std::array<int, 4> evaluate(const std::vector<State>& train, const std::vector<int>& a,
+                                  const std::vector<State>& test, const std::vector<int>& b,
+                                  const std::array<int,4>& lags, Label label, int classes=4) {
+    if(classes<2 || classes>4) throw std::invalid_argument("invalid classes");
     constexpr int dim = 96;
-    constexpr int lags[] = {3, 5, 7, 9};
+    if (!std::is_sorted(lags.begin(),lags.end()) || lags[0]<0 || lags[3]>9)
+        throw std::invalid_argument("invalid row offsets");
     auto check = [](const std::vector<State>& x, const std::vector<int>& y) {
         if (x.size() != y.size() || x.size() <= 9)
             throw std::invalid_argument("recall requires aligned sequences longer than lag 9");
-        for (int label : y)
-            if (label < 0 || label >= 4) throw std::invalid_argument("invalid recall label");
+
         for (const auto& row : x)
             for (float v : row)
                 if (!std::isfinite(v)) throw std::invalid_argument("nonfinite recall state");
@@ -27,10 +30,10 @@ inline std::array<int, 4> correct(const std::vector<State>& train, const std::ve
     check(train, a);
     check(test, b);
 
-    // Factor I + X[9:]^T X[9:] = L L^T once, storing L transposed.
+    // Factor I + X[start:]^T X[start:] = L L^T once, storing L transposed.
     double u[dim][dim]{};
     for (int i = 0; i < dim; ++i) u[i][i] = 1;
-    for (std::size_t t = 9; t < train.size(); ++t)
+    for (std::size_t t = lags.back(); t < train.size(); ++t)
         for (int i = 0; i < dim; ++i) {
             const double v = train[t][i];
             for (int j = i; j < dim; ++j) u[i][j] += v * train[t][j];
@@ -44,7 +47,7 @@ inline std::array<int, 4> correct(const std::vector<State>& train, const std::ve
     }
 
     std::array<int, 4> hits{};
-    int start = 9;
+    int start = lags.back();
     for (int task = 3; task >= 0; --task) {
         const int lag = lags[task];
         // For each newly eligible training row, triangularize [U; row]
@@ -68,7 +71,11 @@ inline std::array<int, 4> correct(const std::vector<State>& train, const std::ve
         // Accumulate X^T Y by label, then solve U^T U W = X^T Y.
         double w[dim][4]{};
         for (std::size_t t = lag; t < train.size(); ++t)
-            for (int i = 0; i < dim; ++i) w[i][a[t-lag]] += train[t][i];
+            {
+                int y = label(a,t-lag,task);
+                if (y < 0 || y >= classes) throw std::invalid_argument("invalid target");
+                for (int i = 0; i < dim; ++i) w[i][y] += train[t][i];
+            }
         for (int i = 0; i < dim; ++i) {
             for (double& v : w[i]) v /= u[i][i];
             for (int j = i+1; j < dim; ++j)
@@ -84,10 +91,20 @@ inline std::array<int, 4> correct(const std::vector<State>& train, const std::ve
             double scores[4]{};
             for (int i = 0; i < dim; ++i)
                 for (int k = 0; k < 4; ++k) scores[k] += test[t][i] * w[i][k];
-            const int top = int(std::max_element(scores, scores+4) - scores);
-            hits[task] += top == b[t-lag];
+            const int top = int(std::max_element(scores, scores+classes) - scores);
+            int expected = label(b,t-lag,task);
+            if (expected < 0 || expected >= classes) throw std::invalid_argument("invalid target");
+            hits[task] += top == expected;
         }
     }
     return hits;
+}
+
+inline std::array<int,4> correct(const std::vector<State>& train, const std::vector<int>& a,
+                                 const std::vector<State>& test, const std::vector<int>& b) {
+    for (const auto* seq : {&a,&b})
+        for (int y : *seq) if (y<0 || y>=4) throw std::invalid_argument("invalid recall label");
+    return evaluate(train,a,test,b,{3,5,7,9},
+                    [](const auto& labels, std::size_t t, int){return labels[t];});
 }
 } // namespace recall
