@@ -1,0 +1,5 @@
+'Guard.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.stable' depends on axioms: [propext, Quot.sound]
+'Guard.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.total' depends on axioms: [propext, Classical.choice, Quot.sound]
