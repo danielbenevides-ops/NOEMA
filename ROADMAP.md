@@ -35,3 +35,6 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 
 - [x] Compare [validation gain per evaluation](metacognition/CYCLE11.md) against disagreement selection.
 - [ ] Check validation headroom with richer state features before fitting.
+
+- [x] Test [population telemetry and state refinement](metacognition/CYCLE12.md).
+- [ ] Collect baseline errors separately from representative evaluation trials.

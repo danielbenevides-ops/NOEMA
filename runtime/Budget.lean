@@ -79,3 +79,10 @@ theorem validationCeiling (keep reset : Nat) (chosen : Bool) :
   cases chosen <;> simp <;> omega
 #print axioms validationCeiling
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem splitCeiling (a b c d : Nat) :
+    max (a+c) (b+d) ≤ max a b + max c d := by
+  omega
+#print axioms splitCeiling
+end Noema.Runtime

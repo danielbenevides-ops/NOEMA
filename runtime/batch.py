@@ -80,7 +80,14 @@ TRANSFER = {
 }
 
 
-def build_pool(directory, target="poly"):
+PERCEPTION = {
+    "minus": ("x*y-2*x", "x*(y-2)"),
+    "bitadd": ("(x^y)+y", "y+(y^x)"),
+    "curve": ("x*x-y", "x*x+256-y"),
+}
+
+
+def build_pool(directory, target="poly", *, telemetry=False):
     raw = (ROOT / "genesis/genesis.cpp").read_bytes()
     if hashlib.sha256(raw).hexdigest() != DIGEST:
         raise ValueError("review changed Genesis source before instrumentation")
@@ -88,8 +95,11 @@ def build_pool(directory, target="poly"):
     prefix, body = source.split("int main(){for(int seed=1;seed<=5;seed++){")
     init, mutations = body.split("for(int gen=0;gen<2000&&p[0].score<512;gen++){")
     program = prefix + START + init + LOOP + mutations.split("}int correct=0;")[0] + END
-    objective, check = {**TARGETS, **HELD_OUT, **NOVEL, **STRESS, **TRANSFER}[target]
+    objective, check = {**TARGETS, **HELD_OUT, **NOVEL, **STRESS, **TRANSFER, **PERCEPTION}[target]
     program = program.replace("x*y+x+y", objective)
+    if telemetry:
+        extra = (ROOT / "runtime/metrics.inc").read_text()
+        program = program.replace("cout << endl;", extra + "cout << endl;")
     oracle = (ROOT / "runtime/oracle.cpp").read_text().replace("(x+1)*(y+1)-1", check)
     paths = []
     for name, code in (("search", program), ("verify", oracle)):
