@@ -1,5 +1,71 @@
 # Research status — 2026-12-17
 
+## Cycle 6 · 17 December 2026 · Register width and transfer
+
+**Keep the 32-bit evaluator.** On the shared Oracle ARM64 VM, the
+32-bit version finished first in all ten paired passes. Byte registers
+took 6.9% longer by ratio of medians. Equivalent low bytes do not imply
+less execution time.
+
+| Register type | Median ms | Worst ms | Verdict mismatches |
+|---|---:|---:|---:|
+| uint32_t | 355.629 | 355.960 | 0 |
+| uint8_t | 380.188 | 388.441 | 0 |
+
+[Program.lean](status/cycle6/Program.lean) passed Lean 4.12 on ARM64.
+For any finite list of decoded instructions and initial 32-bit state,
+projecting every register after execution equals projecting before
+execution and running at eight bits. The step proof splits on the
+destination register and uses the cycle 5 operator lemma. Induction
+covers arbitrary lengths, including empty programs and aliased registers.
+A negative control replacing copy by addition on one side left the
+false goal low(a) + low(b) = low(b) unsolved. The proof depends on
+propext, Classical.choice, Lean.ofReduceBool and Quot.sound.
+Byte decoding, C++ implementation, compiler and task oracles remain
+outside the theorem.
+
+[Benchmark](status/cycle6/compare.cpp) and [raw results](status/cycle6/oracle.txt).
+Use the cycle 5 input preparation and identical rows SHA-256. Each pass
+evaluates 478 task/genome pairs on all 65,536 inputs. Seeds 70–79 shuffle
+the same rows for both widths. Width order alternates. Columns after
+the hash are bits, seed, three exact counts, mismatches and elapsed ns.
+Timers exclude preprocessing and compilation. The check compares final
+pass/fail labels with the archive. No search or deployment change.
+
+From the status checkout, with ROWS pointing to the prepared file, GCC
+15.2 and Lean 4.12 on PATH, run in a private temporary directory.
+
+```sh
+set -eu
+root=$PWD/docs/status
+d=$(mktemp -d)
+cp "$root/cycle5/Projection.lean" "$root/cycle6/Program.lean" "$d/"
+cd "$d"
+export LEAN_PATH="$d"
+lean -o Projection.olean Projection.lean
+lean Program.lean
+g++ -std=c++17 -O3 "$root/cycle6/compare.cpp" -o compare
+./compare < "$ROWS"
+```
+
+### Cross-front archive checks
+
+- [Runtime #10](https://github.com/danielbenevides-ops/NOEMA/blob/398bbc45cf910aeee4cb28aec9a166edd6ecfc90/metacognition/tails.csv):
+  matching by seed and cap, partial-batch planning and stale8 agreed on
+  **all 96 binary outcomes** (7, 14 and 19 successes in 32 attempts each
+  at caps 2,576, 3,712 and 10,880). Only the polynomial target was tested
+  here. No new frozen-policy transfer result across unseen tasks.
+- [Reproduction #12](https://github.com/danielbenevides-ops/NOEMA/tree/a067d717e7f4b27cd0ea20a5423fcda64ae383e8/reproduce):
+  after stripping elapsed seconds, all 28 pinned ARM and x86 raw seed
+  reports matched.
+- [Ascension #13](https://github.com/danielbenevides-ops/NOEMA/blob/81c55bb3e519a0a7df4cc9545e5f1cba1ddd189d/ascension/arm.csv):
+  all 21 rows reported 90,048 equal values. Median dense, split and
+  sparse kernel times were 3.274, 1.272 and 1.321 ms respectively on
+  one controller. No model-wide inference claim.
+
+Next compare both register widths on new program distributions before
+generalizing the timing result. All observations refer to branch snapshots.
+
 ## Cycle 5 · 17 December 2026 · Independent ARM64 verification
 
 **All 864 held-out verdicts matched.** The portable C++ interpreter
