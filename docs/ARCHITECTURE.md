@@ -1,0 +1,4 @@
+# Architecture
+NOEMA source (.noe) -> typed cognitive IR -> certified rewrites -> native backend -> bounded runtime. Current subset sense/derive only. Future infer/verify/learn/evolve are design proposals.
+Genesis evolves bounded programs from random genomes. Ascension adapts pretrained networks. Shared evolution engine proposes, filters, evaluates, selects and archives candidates. Trusted verifier and evaluator remain immutable to candidates. Separate semantic equivalence from quality improvement. Metacognition allocates compute based on measured uncertainty and benefit. Octahedral topology K2,2,2 has six vertices and twelve edges; hypothesis only.
+No automatic modification of production services. No claim of AGI.
