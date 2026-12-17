@@ -60,7 +60,7 @@ From the repository root stage only source in a fresh temporary directory.
 
 ```sh
 d=$(mktemp -d)
-cp ascension/{layers.cpp,blocks.hpp,layers.py,qwen_input.py,qwen_states.py,Reuse.lean} "$d/"
+cp ascension/{layers.cpp,blocks.hpp,adaptive.hpp,layers.py,qwen_input.py,qwen_states.py,Reuse.lean} "$d/"
 cd "$d"
 D=/opt/noema/infer/lib/ollama
 g++ -O3 -std=c++17 layers.cpp -L"$D" -Wl,-rpath-link,"$D" \

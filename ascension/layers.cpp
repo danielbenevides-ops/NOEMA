@@ -123,9 +123,11 @@ Batch reuse(const Batch& z,string name,const vector<int>& hit) {
 }
 
 #include "blocks.hpp"
+#include "adaptive.hpp"
 
 int main(int argc,char** argv) {
-    bool benchmark=argc==4 && string(argv[3])=="blocks";
+    bool adaptiveMode=argc==4 && string(argv[3])=="adaptive";
+    bool benchmark=adaptiveMode || (argc==4 && string(argv[3])=="blocks");
     require(argc==3 || benchmark);
     blocks::Stats stats;
     model.open(argv[1],ios::binary);
@@ -140,8 +142,10 @@ int main(int argc,char** argv) {
     Batch x(n,V(2048)),ref=x;
     auto emb=tensors.at("token_embd.weight");
     require(emb.type==14 && emb.width==2048);
+    vector<int> ids;
     for(auto& v:x) {
         int id; require(bool(cin>>id) && id>=0 && id<emb.rows);
+        ids.push_back(id);
         alignas(16) unsigned char data[1680];
         load(emb.offset+1680LL*id,data,sizeof data);
         dequantize_row_q6_K(data,v.data(),2048);
@@ -161,7 +165,10 @@ int main(int argc,char** argv) {
         auto hit=repeats(z);
         if(benchmark) {
             stats.observe(z);
-            if(l==4 || l==24) blocks::bench(argv[2],l,p,z);
+            if(l==4 || l==24) {
+                if(adaptiveMode) adaptive::bench(argv[2],l,p,z,ids);
+                else blocks::bench(argv[2],l,p,z);
+            }
         } else cout<<lo<<":"<<hits<<":"<<count_if(hit.begin(),hit.end(),[](int a){return a;})<<";";
         auto g=project(z,p+"ffn_gate",11008),u=project(z,p+"ffn_up",11008);
         if(find(hit.begin(),hit.end(),1)!=hit.end()) {
@@ -172,6 +179,7 @@ int main(int argc,char** argv) {
             g[s][j]=g[s][j]/(1+expf(-g[s][j]))*u[s][j];
         add(x,project(g,p+"ffn_down",2048));
     }
+    if(adaptiveMode) return 0;
     if(benchmark) {
         cout<<"S,"<<argv[2]<<","<<n<<","<<stats.whole<<","<<stats.partial<<","<<stats.matched<<endl;
         return 0;

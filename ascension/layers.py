@@ -18,11 +18,15 @@ def probe():
             lines.append(f'{name} {kind} {base+offset} {dims[0]} {dims[1] if len(dims)>1 else 1}')
     prefix = str(len(lines))+'\n'+'\n'.join(lines)+'\n'
     cases = [('repeat', ' echo'*6), ('code', 'def add(a,b):'), ('pt', 'A memória é importante.')]
-    benchmark = sys.argv[1:] == ['--blocks']
+    if sys.argv[1:] not in ([], ['--blocks'], ['--adaptive']):
+        raise ValueError('unknown replay option')
+    benchmark = sys.argv[1:] != []
     if benchmark:
         cases = [('echo', ' echo'*16), ('python', 'def square(x): return x * x + 1'),
                  ('portuguese', 'O modelo aprende com exemplos diferentes.'),
                  ('numbers', '1, 2, 3, 5, 8'), ('pattern', ' foo bar'*7)]
+    if sys.argv[1:] == ['--adaptive']:
+        cases.extend([('mixed', ' go'*5 + ' stop'*5), ('newcode', 'for i in range(8): print(i*i)')])
     for name, prompt in cases:
         ids = request('/tokenize', {'content':prompt, 'add_special':False})['tokens']
         ref = request('/embedding', {'content':prompt})[0]['embedding']
@@ -30,7 +34,7 @@ def probe():
             raise ValueError('unaligned runtime output')
         data = prefix + str(len(ids))+' '+' '.join(map(str, ids))+'\n'
         data += ' '.join(str(x) for v in ref for x in v)
-        subprocess.run(['./layers', str(path), name] + (['blocks'] if benchmark else []), input=data, text=True, check=True,
+        subprocess.run(['./layers', str(path), name] + ([sys.argv[1][2:]] if benchmark else []), input=data, text=True, check=True,
                        env={'LD_LIBRARY_PATH':str(LIB), 'PATH':os.defpath})
 
 
