@@ -1,0 +1,18 @@
+x86_64
+Python 3.12.16
+g++ (Debian 14.2.0-19) 14.2.0
+probe matched cases.json
+test_bounds (test_preview.PreviewTests.test_bounds) ... ok
+test_decisions (test_preview.PreviewTests.test_decisions) ... ok
+test_original_native_rank (test_preview.PreviewTests.test_original_native_rank) ... ok
+test_reject (test_preview.PreviewTests.test_reject) ... ok
+test_all_reachable_counter_transitions (test_window.WindowTests.test_all_reachable_counter_transitions) ... ok
+test_equal_counts_need_different_oldest_bits (test_window.WindowTests.test_equal_counts_need_different_oldest_bits) ... ok
+test_interleaved_histories_against_calibration (test_window.WindowTests.test_interleaved_histories_against_calibration) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.336s
+
+OK
+{'pairs': 1258884, 'ties': 3830, 'split': 88, 'changed': 15, 'first': ((6, 8, 1), (10, 18, 0), 0.5499999999999999, 0.55)}
+graphs 10000 checked_reads 100000 seed 21002

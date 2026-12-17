@@ -1,0 +1,9 @@
+sense wins = 0
+sense n = 0
+sense incoming = 0
+sense full = 0
+sense oldest = 0
+derive next_wins = wins + incoming - full * oldest
+derive next_n = n + 1 - full
+derive numerator = next_wins + 1
+derive denominator = next_n + 2
