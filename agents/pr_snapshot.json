@@ -1,0 +1,37 @@
+[
+  {
+    "number": 13,
+    "title": "Ascension: test differential projection, spectral radius and bounded topology evolution",
+    "state": "open",
+    "updated_at": "2026-12-17T18:23:56Z",
+    "url": "https://github.com/danielbenevides-ops/NOEMA/pull/13"
+  },
+  {
+    "number": 12,
+    "title": "Reproduce Genesis historical counts across two optimized GCC builds",
+    "state": "open",
+    "updated_at": "2026-12-17T18:24:46Z",
+    "url": "https://github.com/danielbenevides-ops/NOEMA/pull/12"
+  },
+  {
+    "number": 11,
+    "title": "Consolidate NOEMA status and independently replay Genesis, runtime and Ascension",
+    "state": "open",
+    "updated_at": "2026-12-17T18:23:29Z",
+    "url": "https://github.com/danielbenevides-ops/NOEMA/pull/11"
+  },
+  {
+    "number": 10,
+    "title": "Front 5 — Persistent Genesis batches, adaptive restarts and verified throughput",
+    "state": "open",
+    "updated_at": "2026-12-17T18:25:02Z",
+    "url": "https://github.com/danielbenevides-ops/NOEMA/pull/10"
+  },
+  {
+    "number": 9,
+    "title": "Agents v0.1: experiment ledger and handoff protocol",
+    "state": "open",
+    "updated_at": "2026-12-17T18:23:58Z",
+    "url": "https://github.com/danielbenevides-ops/NOEMA/pull/9"
+  }
+]
