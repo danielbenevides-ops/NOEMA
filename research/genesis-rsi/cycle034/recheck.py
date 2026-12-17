@@ -41,8 +41,20 @@ src = src.replace(before, "int target(unsigned x,unsigned y) {")
 subprocess.run(["g++", "-O3", "-std=c++17", str(out/"trial.cpp"), "-o", str(out/"trial")], check=True)
 policy = json.loads(Path("cycle033/policy.json").read_text())
 assert policy == freeze()
-with (out/"fresh.jsonl").open("x") as f:
+path = out/"fresh.jsonl"
+done = {}
+if path.exists():
+    for line in path.read_text().splitlines():
+        r = json.loads(line)
+        key = str(r["task"])
+        assert key not in done and policy[key] == r["chosen"]
+        for side in ("baseline", "selected"):
+            assert [x["seed"] for x in r[side]] == list(range(37001, 37129))
+        done[key] = r
+with path.open("a") as f:
     for task, op in policy.items():
+        if task in done:
+            continue
         def evaluate(code):
             return run(task, code, range(37001, 37129), "cycle034/trial")
         record = dict(task=int(task), chosen=op, baseline=evaluate(""), selected=evaluate(op))
