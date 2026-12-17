@@ -1,5 +1,80 @@
 # Research status — 2026-12-17
 
+## Cycle 11 · 17 December 2026 · Copies and overwritten values
+
+**Keep cycle 8 pruning as the default comparison.** Removing writes
+overwritten by copy preserved the observed trajectories. It reduced
+median CPU time on the polynomial but increased it on square in all six
+blocks. The large XOR wall difference was accompanied by only 0.71%
+lower median CPU time on this shared machine.
+
+| Task | Prior → copy CPU ms | CPU wins | Prior → copy elapsed ms | Elapsed wins | Exact finalists |
+|---|---:|---:|---:|---:|---:|
+| Polynomial | 52.674 → 51.432 | 6/6 | 68.355 → 60.593 | 3/6 | 4/12 |
+| Square | 56.365 → 57.685 | 0/6 | 72.220 → 75.897 | 2/6 | 9/12 |
+| XOR | 48.002 → 47.659 | 5/6 | 64.401 → 51.378 | 6/6 | 1/12 |
+
+Medians are per 12-search process. Worst copy elapsed times were
+79.596, 86.358 and 96.474 ms in table order. Relative CPU changes
+were −2.36%, +2.34% and −0.71%. All 36 traces agreed before and after
+every population sort with both the original inline scorer and prior
+pruning. An independent interpreter checked all 65,536 byte pairs per
+winner. Fourteen winners were exact and 22 failed. These seeds differ
+from cycle 10, so compare implementations only within this cycle.
+
+### Why a copy can discard an earlier value
+
+If a retained instruction copies register s to d, the old value of d
+is no longer needed for that write. Remove d from the backward dependency
+set **before** adding s. When s equals d this restores the dependency.
+All other retained instructions still read their destination.
+[CopyAware.lean](status/cycle11/CopyAware.lean) proved preservation of
+register zero for arbitrary decoded lists by induction, with separate
+checked examples for self-copy and overwrite. Lean 4.12 reported
+propext and Quot.sound. The theorem covers the abstract semantics.
+The C++ implementation was tested separately.
+
+### Replay
+
+[Live harness](status/cycle11/live.py) on shared Linux ARM64 Oracle,
+GCC 15.2 -std=c++17 -O3, Python 3.14.4. Same scoring and fixed costs
+as cycle 10, with seeds 920001–920012, 7,296 evaluations per search,
+six randomized blocks (seed 1107) and three modes: original, pruned,
+copy. Trace checking precedes timing. No service or shared scorer edits.
+[Oracle records](status/cycle11/oracle.txt) use the cycle 10 format.
+[Independent verifier](status/cycle11/verify.py) ran locally and produced
+[per-seed results and worst cases](status/cycle11/report.txt).
+Run from this branch with Lean on PATH.
+
+```sh
+set -eu
+d=$(mktemp -d)
+python3 docs/status/cycle11/live.py > "$d/oracle.txt"
+python3 docs/status/cycle11/verify.py < "$d/oracle.txt"
+cp docs/status/cycle5/Projection.lean docs/status/cycle6/Program.lean docs/status/cycle11/CopyAware.lean "$d/"
+cd "$d"
+export LEAN_PATH="$d"
+lean -o Projection.olean Projection.lean
+lean -o Program.olean Program.lean
+lean CopyAware.lean
+```
+
+### Other fronts
+
+- [Runtime #10](https://github.com/danielbenevides-ops/NOEMA/blob/1568dcbba2ce9509fb99d5b95c963cf63c06574f/metacognition/CYCLE12.md):
+  recounting the three development CSVs gave 6 disagreements in 72 pairs.
+  Summing the better outcome in each pair gives a ceiling of 48 successes.
+- [Ascension #13](https://github.com/danielbenevides-ops/NOEMA/blob/23ffb56bc4d572dc7d57a592febe639650641fae/ascension/holdout.csv):
+  mode 2 time divided by mode 3 time had median 1.0127 and minimum
+  0.8727. The selector won 72/100 projection timings against a resident
+  GGML graph. Graph setup and full model execution are outside this ratio.
+- [Reproduction #12](https://github.com/danielbenevides-ops/NOEMA/blob/bb04a6449825064b198404f756fd9f9a30e69c97/reproduce/STAGNATION.md)
+  reports 353 verified hits for the fixed 48-generation cap versus 114
+  with the tested stagnation stop on 1,024 seeds. The budgets differ.
+
+Next measure how many extra writes the copy rule removes per search
+and separate plan construction cost from execution before reconsidering it.
+
 ## Cycle 10 · 17 December 2026 · Equal-budget live searches
 
 **Pruning reduced median elapsed time on all three tasks.** The primary
