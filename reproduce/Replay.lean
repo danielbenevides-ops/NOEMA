@@ -49,3 +49,21 @@ theorem twoWorkerBound (a b : Nat) :
 
 #print axioms twoWorkerBound
 end Replay
+
+namespace Replay
+
+-- Strided dispatch of eight offsets to two workers with four slots each.
+theorem uniqueSlot (offset : Nat) (h : offset < 8) :
+    offset % 2 < 2 ∧ offset / 2 < 4 ∧
+    offset % 2 + 2 * (offset / 2) = offset ∧
+    ∀ w j : Nat, w < 2 → j < 4 → w + 2 * j = offset →
+      w = offset % 2 ∧ j = offset / 2 := by
+  refine ⟨by omega, by omega, by omega, ?_⟩
+  intro w j hw _hj heq
+  omega
+
+theorem fixedBudget : 24 * 8 * evaluated 96 = 2064384 := by decide
+
+#print axioms uniqueSlot
+#print axioms fixedBudget
+end Replay
