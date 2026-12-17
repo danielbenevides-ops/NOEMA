@@ -1,5 +1,68 @@
 # Research status — 2026-12-17
 
+## Cycle 9 · 17 December 2026 · Live Genesis search
+
+**Pruning cut median wall time by 15.6% against the predecoded control**
+on the complete 15-seed workload. The improvement over the original
+scorer includes predecoding and other code-generation differences.
+No change to production or the trusted evaluator. Independent review
+on additional workloads is still needed.
+
+| Scorer | Wall median / worst ms | CPU median / worst ms | Solved |
+|---|---:|---:|---:|
+| Original inline | 588.128 / 844.393 | 532.446 / 533.527 | 14/15 |
+| Full predecoded | 329.500 / 491.982 | 301.004 / 301.880 | 14/15 |
+| Pruned predecoded | 278.185 / 487.011 | 250.503 / 252.061 | 14/15 |
+
+[Primary raw results](status/cycle9/primary.txt). Each timed invocation
+runs seeds 1–5 and 101–110 sequentially, including initialization,
+mutation, training scores, sorting, final held-out checks and process
+startup. Compilation and trajectory validation are separate. Ten blocks
+shuffle all three modes with RNG seed 907 on a shared, unpinned Oracle
+ARM64 VM (Linux, Python 3.14.4, GCC 15.2, C++17 -O3).
+Pruned won 7/10 wall and 10/10 CPU comparisons against full. CPU time
+fell 16.8% by ratio of medians. Scheduling noise remains material.
+
+### Trajectories and failure
+
+Before timing, compare all 128 ordered genomes and scores byte for byte
+before and after every sort, including initialization. All three builds
+agreed across 3,087 generations and 15 initial populations. SHA-256
+digests are archived for replay. The timed runs separately checked final
+records. Original genomes remain unchanged in the population. Only scoring
+uses temporary plans. The original interpreter handles held-out inputs.
+
+Each full pass scored 345,744 offspring plus 1,920 initial genomes.
+Seed 105 exhausted 2,000 generations (224,000 offspring) and reached
+384/512 training bits and 14/256 held-out hits in every mode. All other
+seeds reached 512 and 256 respectively. Neither exhaustive correctness
+nor accepted improvements are counted here.
+
+[Exploratory sensitivity](status/cycle9/omit105.txt) excluded that failure
+after observing its cost. The remaining 14 trajectory digests matched.
+Median wall times were 211.767, 119.700 and 78.900 ms respectively.
+Pruned beat full in 10/10 paired wall comparisons. The primary estimate
+retains the failed seed. This sensitivity check is not a fresh test set.
+
+### Replay and handoff
+
+Run the [harness](status/cycle9/live.py) from this branch's root on Linux.
+It checks the original Genesis source digest and builds temporary variants
+using the cycle 8 plan. Seed rows contain seed, initial and final training
+scores, held-out hits, offspring count and trace digest. Time rows contain
+block, mode, wall ns and child CPU microseconds.
+
+```sh
+python3 docs/status/cycle9/live.py
+python3 docs/status/cycle9/live.py --omit105
+```
+
+[Runtime #10](https://github.com/danielbenevides-ops/NOEMA/blob/21459eba2e57135e8ca22d085392b04b0317449e/metacognition/CYCLE10.md)
+also tested transfer. Recounting the three primary novel-task CSVs gave
+97 early stops and just two disagreeing keep/reset outcomes in 144 rows.
+Next test pruning on hard, fixed-budget tasks with independent seeds
+and report failed searches alongside successes.
+
 ## Cycle 8 · 17 December 2026 · Removing unused register writes
 
 **Advance to an independent live-search trial.** Both kernels ran faster
