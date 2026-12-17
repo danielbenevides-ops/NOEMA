@@ -11,3 +11,6 @@ VM ARM64 4 OCPU, ~23 GiB RAM. Experimental files under /tmp/noema-meta-f36ii62k,
 - Octahedral connectivity, real hidden-state temporal sparsity, adaptive metacognition, cumulative transfer and full model acceleration remain unproven.
 ## Next steps
 Reproduce raw results, archive source, add independent baselines and CI. Never treat the above as system-wide gains.
+
+## NOE feasibility #21
+[Migration study and reproducible pilots](../research/noe/README.md). Defer a complete rewrite. The current graph language handles counter arithmetic and ranking margins. An isolated checked-i64 extension matched a rational oracle on 10,003 three-way decisions. A two-way audit found 15 winner changes vs floating-point ordering across 1,258,884 input pairs. State, self-hosting, performance, version 0.36 provenance and end-to-end equivalence remain open. No runtime replacement.
