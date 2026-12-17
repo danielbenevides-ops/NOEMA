@@ -32,18 +32,30 @@ def reservoir(seed):
     embed = rng.normal(size=(256, 128)).astype('f')
     recurrent = (rng.normal(size=(128, 128)) * .04).astype('f')
 
-    def encode(path):
-        tokens = np.frombuffer(Path(path).read_bytes(), dtype=np.uint8)
-        h = np.zeros(128, 'f')
+    return fit_sequence(embed, recurrent, *[
+        np.frombuffer(Path(path).read_bytes(), dtype=np.uint8)
+        for path in ("README.md", "ROADMAP.md")
+    ])
+
+
+def fit_sequence(embed, recurrent, train, held, offset=1):
+    """Fit ridge on a separate sequence. Offset is target index minus state index."""
+    width = len(recurrent)
+    classes = np.eye(len(embed))
+
+    def encode(tokens):
+        start = max(0, -offset)
+        stop = len(tokens) - max(0, offset)
+        h = np.zeros(width, 'f')
         states = []
-        for token in tokens[:-1]:
+        for token in tokens[:stop]:
             h = np.tanh(embed[token] + recurrent @ h)
             states.append(h)
-        return np.array(states), tokens[1:]
+        return np.array(states[start:]), tokens[start+offset:stop+offset]
 
-    x, y = encode("README.md")
-    readout = np.linalg.solve(x.T @ x + np.eye(128), x.T @ np.eye(256)[y])
-    held, labels = encode("ROADMAP.md")
+    x, y = encode(train)
+    readout = np.linalg.solve(x.T @ x + np.eye(width), x.T @ classes[y])
+    held, labels = encode(held)
     return readout.T.astype('f'), held, labels
 
 
