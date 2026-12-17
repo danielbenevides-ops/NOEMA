@@ -41,3 +41,6 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 
 - [x] Test [online generation of correctable failures](metacognition/CYCLE13.md).
 - [ ] Vary intervention timing on development seeds with a separate test panel.
+
+- [x] Test [early stopping decisions](metacognition/CYCLE14.md) at generations 2, 4 and 8.
+- [ ] Evaluate specialist selection from early search features on new objectives.

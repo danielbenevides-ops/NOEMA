@@ -93,3 +93,10 @@ theorem avoidableFailure (chosen other : Nat) (a : chosen ≤ 1) (b : other ≤ 
   omega
 #print axioms avoidableFailure
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem earlyRestartFits (generation : Nat) (h : generation ≤ 8) :
+    128 + 112 * generation + 128 + 8 * 112 ≤ 3712 := by
+  omega
+#print axioms earlyRestartFits
+end Noema.Runtime

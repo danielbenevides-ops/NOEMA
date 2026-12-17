@@ -44,3 +44,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Cycle 12](../metacognition/CYCLE12.md) ARM64: five population signals tied base at 31/72 on new functions. Hindsight maximum 35. Development had zero headroom even by trajectory.
 
 [Cycle 13](../metacognition/CYCLE13.md) Oracle ARM64: adaptive acquisition found one correctable error vs two cyclic. All policies tied fixed at 47/72 for the learned comparison. Keep fixed.
+
+[Cycle 14](../metacognition/CYCLE14.md) ARM64: pooled timing matched stale8 at 29/72. XOR specialist 31, fixed generation 2 scored 32. Retain controls.
