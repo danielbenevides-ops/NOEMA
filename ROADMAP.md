@@ -10,6 +10,7 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 ## Front 5 · reproducible baseline ([#5](https://github.com/danielbenevides-ops/NOEMA/issues/5))
 
 - [x] Archive a [paired synthetic scheduling experiment](metacognition/README.md) with a fixed budget and deterministic replay.
-- [ ] Test unknown switch times and unequal costs on fresh seeds with a cost-matched control.
-- [ ] Add CI replay and an isolated worker with independently enforced CPU, memory and time limits before running candidate code.
+- [x] Test unknown switch times and unequal costs on fresh seeds with a cost-matched control.
+- [x] Run [live Genesis scheduling and exhaustive offline audit](metacognition/CYCLE2.md) with a restricted Linux x86-64 worker.
+- [ ] Add CI replay and validate portable worker isolation with whole-trial timeouts.
 - [ ] Validate against real task traces and report independently accepted improvements per resource unit before considering integration.

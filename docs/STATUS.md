@@ -14,3 +14,6 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 
 ## Front 5 · synthetic scheduling, 2026-12-17
 [Experiment and raw data](../metacognition/README.md) on Linux x86_64, separate from the VM above. Across 64 held-out seeds, UCB1 beat the calibrated fixed arm after a midpoint reversal (355.77 vs 255.94 mean hits per 512 decisions), lost under stable rates (364.59 vs 409.91) and showed little difference under equal rates (255.56 vs 255.30). Five local tests passed including byte-for-byte replay. No real candidate, speedup or general metacognition claim. Worker isolation and CI remain open.
+
+## Front 5 · live Genesis and variable costs, 2026-12-17
+[Cycle 2](../metacognition/CYCLE2.md) rejected the 64-action window as a default. Under random synthetic reversals it averaged 99.45 hits vs 110.89 for cumulative cost-aware UCB. With live Genesis, cumulative UCB solved 45/64 groups, window 44, single search 42. All 91 distinct held-out winners across policies passed all 65,536 byte pairs. Single search had lower median elapsed time than UCB. No established speedup or promotion. Linux x86-64 worker restrictions tested locally, CI and portable isolation still open.
