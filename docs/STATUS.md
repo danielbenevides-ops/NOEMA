@@ -20,3 +20,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Radius and topology search](../ascension/SPECTRAL.md) · On synthetic lag-7 recall, local evolution beat fixed octahedral wiring on average at both tested search radii. Both paired intervals against random search include zero. No deployment or transfer claim.
 
 [Joint evolution and transfer](../ascension/TRANSFER.md) · Selection on lag 7 improved long recall but reduced average transfer to 73.12% vs 76.32% fixed. Keep joint search experimental.
+
+[Dual reservoirs](../ascension/MULTISCALE.md) · Guarded local selection exceeded the short-task limit on 4/12 new seeds. No promotion. Lean guard draft pending compilation.
