@@ -31,3 +31,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Packed block experiment](../ascension/BLOCKS.md) · Partial caching increased median paired time by 20.2% on no-hit prompts. Only a repeated token produced hits. Keep full GGML projections. Lean verified fixed-order substitution.
 
 [Adaptive prefill](../ascension/ADAPTIVE.md) · Row-first projections won 67/70 paired trials against per-token GGML. Guarded reuse added no consistent advantage outside one repetitive case. Native batched comparison remains open.
+
+[Native batch comparison](../ascension/NATIVE.md) · On held-out prefixes the selector won 72/100 vs single-thread GGML but median paired ratio was only 1.0127. Two-token median favored GGML. Keep experimental.
