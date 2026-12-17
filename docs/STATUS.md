@@ -25,3 +25,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 
 ## Ascension · Cycle 6
 [Module search](../ascension/MODULES.md) did not beat random transfer. [ARM dispatch](../ascension/DISPATCH.md) matched the specialized 48+48 kernel after calibration. [Qwen probe](../ascension/QWEN.md) measured 115 final-state transitions, none sparse enough for the exact incremental policy. Intermediate FFN and logits validation remain open.
+
+[Intermediate Qwen replay](../ascension/LAYERS.md) · 36 reconstructed blocks, 14 packed repeats in 504 layer transitions, all in a repetitive control. Final relative L2 error reached 4.75% vs the server. Two abstract cache lemmas compiled. No deployment.

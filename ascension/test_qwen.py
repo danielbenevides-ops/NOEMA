@@ -28,3 +28,21 @@ class StateTests(unittest.TestCase):
         final = [t[0] for name,r in data.items() if not name.endswith('_input')
                  for t in r['transitions']]
         self.assertEqual((len(final), final.count(2048), min(final)), (115,113,1949))
+
+
+class ReplayTests(unittest.TestCase):
+    def test_layer_archive(self):
+        lines = Path(__file__).with_name('layers.jsonl').read_text().splitlines()
+        rows = [json.loads(line) for line in lines]
+        self.assertEqual([r["tokens"] for r in rows], [6, 5, 6])
+        for row in rows:
+            self.assertEqual(len(row['layers']), 36)
+            self.assertEqual(len(row['reference']), row['tokens'])
+            for minimum, sparse, equal in row['layers']:
+                self.assertTrue(128 < minimum <= 2048)
+                self.assertEqual(sparse, 0)
+                self.assertTrue(0 <= equal < row['tokens'])
+            self.assertEqual(sum(l[2] for l in row['layers']),
+                             14 if row['prompt'] == 'repeat' else 0)
+            for cosine, error in row['reference']:
+                self.assertTrue(.999 < cosine <= 1 and 0 < error < .05)

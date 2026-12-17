@@ -4,7 +4,7 @@ import math
 import struct
 
 # Offsets are relative to the aligned data section, specific to the pinned GGUF.
-def make_reader(path, lib):
+def metadata(path):
     with path.open('rb') as f:
         if f.read(4) != b'GGUF':
             raise ValueError('expected GGUF')
@@ -35,6 +35,12 @@ def make_reader(path, lib):
             tensors[name] = dims, scalar('I'), scalar('Q')
         alignment = meta.get('general.alignment', 32)
         base = (f.tell()+alignment-1)//alignment*alignment
+        return version, meta, tensors, base
+
+
+def make_reader(path, lib):
+    version, meta, tensors, base = metadata(path)
+    with path.open('rb') as f:
         dims, kind, off = tensors['token_embd.weight']
         shape, norm_kind, norm_off = tensors['blk.0.attn_norm.weight']
         if (version, dims, kind, shape, norm_kind) != (3, [2048,151936], 14, [2048], 0):

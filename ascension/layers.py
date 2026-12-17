@@ -1,0 +1,31 @@
+"""Run a bounded reference forward pass, retaining only statistics."""
+import os
+import subprocess
+
+from qwen_input import metadata
+from qwen_states import ROOT, DIGEST, LIB, request, main
+
+
+def probe():
+    path = ROOT/'blobs'/DIGEST.replace(':', '-')
+    version, meta, tensors, base = metadata(path)
+    if version != 3 or meta['qwen2.block_count'] != 36 or meta['qwen2.rope.freq_base'] != 1e6:
+        raise ValueError('unexpected Qwen configuration')
+    lines = []
+    for name, (dims, kind, offset) in tensors.items():
+        if name.startswith(('blk.', 'token_embd.', 'output_norm.')):
+            lines.append(f'{name} {kind} {base+offset} {dims[0]} {dims[1] if len(dims)>1 else 1}')
+    prefix = str(len(lines))+'\n'+'\n'.join(lines)+'\n'
+    for name, prompt in [('repeat', ' echo'*6), ('code', 'def add(a,b):'), ('pt', 'A memória é importante.')]:
+        ids = request('/tokenize', {'content':prompt, 'add_special':False})['tokens']
+        ref = request('/embedding', {'content':prompt})[0]['embedding']
+        if not 2 <= len(ids) <= 16 or len(ids) != len(ref) or any(len(v)!=2048 for v in ref):
+            raise ValueError('unaligned runtime output')
+        data = prefix + str(len(ids))+' '+' '.join(map(str, ids))+'\n'
+        data += ' '.join(str(x) for v in ref for x in v)
+        subprocess.run(['./layers', str(path), name], input=data, text=True, check=True,
+                       env={'LD_LIBRARY_PATH':str(LIB), 'PATH':os.defpath})
+
+
+if __name__ == '__main__':
+    main(probe)

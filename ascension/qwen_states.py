@@ -48,7 +48,7 @@ def measure(name, vectors):
     return dict(prompt=name, tokens=len(vectors), transitions=rows)
 
 
-def main():
+def main(probe=None):
     manifest = json.loads((ROOT/'manifests/registry.ollama.ai/library/qwen2.5-coder/3b').read_text())
     if manifest['layers'][0]['digest'] != DIGEST:
         raise ValueError('different model')
@@ -70,6 +70,8 @@ def main():
                     time.sleep(.2)
             else:
                 raise TimeoutError('model load')
+            if probe is not None:
+                return probe()
             for name, prompt in PROMPTS.items():
                 vectors = request('/embedding', {'content': prompt})[0]['embedding']
                 print(json.dumps(measure(name, vectors)), flush=True)
