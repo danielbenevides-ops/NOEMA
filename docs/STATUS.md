@@ -1,5 +1,80 @@
 # Research status — 2026-12-17
 
+## Cycle 8 · 17 December 2026 · Removing unused register writes
+
+**Advance to an independent live-search trial.** Both kernels ran faster
+after pruning in 12/12 paired passes each on the shared Oracle ARM64 VM.
+The production evaluator remains unchanged. These timings cover archived
+finalists, not mutation, selection or end-to-end evolutionary throughput.
+
+| Workload | Full median / worst ms | Pruned median / worst ms | Median time saved |
+|---|---:|---:|---:|
+| All byte pairs | 356.177 / 359.128 | 267.660 / 269.630 | 24.9% |
+| 64 examples, repeated batches | 102.873 / 103.151 | 78.395 / 80.051 | 23.8% |
+
+Time saved is 1 − median(pruned) / median(full). CPU medians were
+356.057 vs 267.321 ms and 102.859 vs 78.403 ms. Across 478 target/genome
+pairs, 1,473 of 3,824 instructions remained. One program retained all
+eight and 23 retained none. This distribution may differ in live search.
+
+### Proof and controls
+
+[Dead.lean](status/cycle8/Dead.lean) compiled on Lean 4.12. Start with
+register zero as the only observable output. Scan backward. Discard
+writes to unneeded registers. For retained instructions add the source
+and conservatively keep the destination even for copy. The induction
+invariant requires the two states to agree on registers needed by the
+suffix. A skipped write cannot disturb that agreement. A retained write
+reads equal operands. Thus pruneCorrect preserves the full output word
+for any list and register width. Axioms: propext and Quot.sound.
+Other registers, side effects and the C++ translation are outside the
+theorem. Keep original genomes for mutation and apply pruning only to
+temporary evaluation plans.
+
+The C++ differential check compared all 32 output bits on 31,326,208
+inputs with zero mismatches. Eliminating source propagation in a separate
+negative build triggered exit 5 as expected: copying y to r2 and adding
+r2 to x must yield 5 for x=2 and y=3. Dropping that copy gives 2.
+
+### Reproduction
+
+Use the cycle 5 rows with the same SHA-256, absolute path in ROWS,
+Oracle Linux aarch64, g++ 15.2, single process, no CPU pinning.
+[Exhaustive source](status/cycle8/audit.cpp) and [raw timings](status/cycle8/audit.txt)
+use seeds 92–103. [Score source](status/cycle8/score.cpp) and
+[raw timings](status/cycle8/score.txt) use 104–115, generating 64 pairs
+in [0,15]² with replacement per seed and scoring matching target bits.
+Each timed scoring pass repeats the shuffled 478 cases 256 times,
+including plan construction each time. Repetition adds no new examples.
+The 478 individual scores agreed per seed. Both controls predecode once
+per evaluation. Mode order alternates. After the input hash and histogram,
+columns give mode, seed, three exact counts (score sums for short runs),
+mismatch count for exhaustive only, elapsed ns and CPU microseconds.
+
+```sh
+set -eu
+src=$PWD/docs/status
+d=$(mktemp -d)
+cp "$src/cycle5/Projection.lean" "$src/cycle6/Program.lean" "$src/cycle8/Dead.lean" "$d/"
+cd "$d"
+export LEAN_PATH="$d"
+lean -o Projection.olean Projection.lean
+lean -o Program.olean Program.lean
+lean Dead.lean
+for mode in audit score; do
+  g++ -std=c++17 -O3 "$src/cycle8/$mode.cpp" -o "$mode"
+  "./$mode" < "$ROWS"
+done
+sed 's/live |= 1u<<src;//' "$src/cycle8/audit.cpp" > bad.cpp
+g++ -std=c++17 -O3 bad.cpp -o bad
+rc=0
+./bad < "$ROWS" || rc=$?
+test "$rc" = 5
+```
+
+Next compare fixed-seed live searches with identical mutation streams
+and verify selection traces before proposing integration.
+
 ## Cycle 7 · 17 December 2026 · Decoding and transfer
 
 **Keep predecoding experimental.** On Oracle ARM64 the CPU median fell
