@@ -100,3 +100,22 @@ theorem patienceBoundary (p last current : Nat) (hp : 0 < p) :
 
 #print axioms patienceBoundary
 end Replay
+
+namespace Replay
+
+def patience9 (gain gap diversity : Nat) : Nat :=
+  8 + (if gain ≥ 8 then 8 else 0) + (if gap ≤ 96 then 8 else 0) +
+  (if diversity ≥ 8 then 4 else 0)
+
+theorem hybridLimits (gain gap diversity : Nat) :
+    8 ≤ patience9 gain gap diversity ∧ patience9 gain gap diversity ≤ 28 := by
+  unfold patience9
+  split <;> split <;> split <;> omega
+
+theorem hybridDeadline (gain gap diversity step last : Nat)
+    (h : step - last ≥ 28) : step - last ≥ patience9 gain gap diversity :=
+  Nat.le_trans (hybridLimits gain gap diversity).2 h
+
+#print axioms hybridLimits
+#print axioms hybridDeadline
+end Replay
