@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.o
+*.olean
+*.gguf
+.env
+.env.*
+language/demo.noe
+language/native.noe
+language/native.cir.json
+language/native.cpp
+language/native
+ascension/tensors.json
