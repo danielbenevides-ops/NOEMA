@@ -11,3 +11,6 @@ VM ARM64 4 OCPU, ~23 GiB RAM. Experimental files under /tmp/noema-meta-f36ii62k,
 - Octahedral connectivity, real hidden-state temporal sparsity, adaptive metacognition, cumulative transfer and full model acceleration remain unproven.
 ## Next steps
 Reproduce raw results, archive source, add independent baselines and CI. Never treat the above as system-wide gains.
+
+## Ascension · Issue #4
+[Temporal projection experiment](../ascension/EXPERIMENT-4.md) · All 128 reservoir coordinates changed on every held-out transition. Dense BLAS won there. Synthetic sparse gains did not consistently beat the incremental control. Float32 cancellation counterexample recorded. Qwen traces, model quality and topology tests remain open.
