@@ -1,0 +1,15 @@
+sense wins_a = 0
+sense n_a = 0
+sense flag_a = 0
+sense wins_b = 0
+sense n_b = 0
+sense flag_b = 0
+derive den_a = n_a + 2
+derive den_b = n_b + 2
+derive num_a = 20 * (wins_a + 1)
+derive num_b = 20 * (wins_b + 1)
+derive gate_a = num_a - 13 * den_a
+derive gate_b = num_b - 13 * den_b
+derive adjusted_a = num_a - 3 * flag_a * den_a
+derive adjusted_b = num_b - 3 * flag_b * den_b
+derive margin = adjusted_a * den_b - adjusted_b * den_a
