@@ -1,0 +1,7 @@
+500 scale_v4_256 {'accuracy': 0.808682, 'ns': 54.9773, 'bytes': 483.608, 'ns_range': [54.6333, 100.884]} budget_ok True
+650 scale_v4_256 {'accuracy': 0.808682, 'ns': 54.9773, 'bytes': 483.608, 'ns_range': [54.6333, 100.884]} budget_ok True
+700 adaptive_v8 {'accuracy': 0.808682, 'ns': 15.5713, 'bytes': 652.0, 'ns_range': [15.5279, 30.6492]} budget_ok True
+800 adaptive_v8b {'accuracy': 0.808682, 'ns': 14.5815, 'bytes': 780.0, 'ns_range': [14.538, 29.6305]} budget_ok True
+900 adaptive_v8b {'accuracy': 0.808682, 'ns': 14.5815, 'bytes': 780.0, 'ns_range': [14.538, 29.6305]} budget_ok True
+1100 adaptive_v8b {'accuracy': 0.808682, 'ns': 14.5815, 'bytes': 780.0, 'ns_range': [14.538, 29.6305]} budget_ok True
+{"fair_dense_256": {"accuracy": 0.808682, "ns": 24.8221, "bytes": 1032, "ns_range": [14.8241, 29.894]}, "scale_v4_256": {"accuracy": 0.808682, "ns": 54.9773, "bytes": 483.608, "ns_range": [54.6333, 100.884]}, "adaptive_v6": {"accuracy": 0.808682, "ns": 17.1057, "bytes": 816.029, "ns_range": [17.0609, 32.3877]}, "adaptive_v8": {"accuracy": 0.808682, "ns": 15.5713, "bytes": 652.0, "ns_range": [15.5279, 30.6492]}, "adaptive_v8b": {"accuracy": 0.808682, "ns": 14.5815, "bytes": 780.0, "ns_range": [14.538, 29.6305]}}

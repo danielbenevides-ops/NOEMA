@@ -1,0 +1,9 @@
+{"shift": 0, "mode": 0, "precision": 0.0, "recall": 0.0, "tokens": 512000, "concept_recovery": 0.0, "training_symbols": 512000}
+{"shift": 0, "mode": 1, "precision": 0.9996631664701804, "recall": 0.99700390625, "tokens": 256681, "concept_recovery": 0.9975, "training_symbols": 512000}
+{"shift": 0, "mode": 2, "precision": 0.9999022960429897, "recall": 0.9994140625, "tokens": 256125, "concept_recovery": 0.9995, "training_symbols": 512000}
+{"shift": 0.1, "mode": 0, "precision": 0.0, "recall": 0.0, "tokens": 537445, "concept_recovery": 0.0, "training_symbols": 512000}
+{"shift": 0.1, "mode": 1, "precision": 0.9967686468659791, "recall": 0.9940859375, "tokens": 282134, "concept_recovery": 0.9975, "training_symbols": 512000}
+{"shift": 0.1, "mode": 2, "precision": 0.9970259264180587, "recall": 0.99655078125, "tokens": 281567, "concept_recovery": 0.9995, "training_symbols": 512000}
+{"shift": 0.3, "mode": 0, "precision": 0.0, "recall": 0.0, "tokens": 588701, "concept_recovery": 0.0, "training_symbols": 512000}
+{"shift": 0.3, "mode": 1, "precision": 0.9909024688263676, "recall": 0.98836328125, "tokens": 333357, "concept_recovery": 0.9975, "training_symbols": 512000}
+{"shift": 0.3, "mode": 2, "precision": 0.9912190203756243, "recall": 0.99080859375, "tokens": 332807, "concept_recovery": 0.9995, "training_symbols": 512000}

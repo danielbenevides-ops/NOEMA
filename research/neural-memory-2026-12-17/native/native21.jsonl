@@ -1,0 +1,8 @@
+{"noise": 0, "mode": 0, "accuracy": 0.0413, "grammar": 1.0}
+{"noise": 0, "mode": 1, "accuracy": 0.98325, "grammar": 1.0}
+{"noise": 0.1, "mode": 0, "accuracy": 0.0413, "grammar": 1.0}
+{"noise": 0.1, "mode": 1, "accuracy": 0.98225, "grammar": 1.0}
+{"noise": 0.25, "mode": 0, "accuracy": 0.0413, "grammar": 1.0}
+{"noise": 0.25, "mode": 1, "accuracy": 0.97275, "grammar": 1.0}
+{"noise": 0.4, "mode": 0, "accuracy": 0.0413, "grammar": 1.0}
+{"noise": 0.4, "mode": 1, "accuracy": 0.9284, "grammar": 1.0}

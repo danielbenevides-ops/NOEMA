@@ -1,0 +1,6 @@
+{"noise": 0, "transfer": false, "accuracy": [0.730125, 0.825625, 0.922875, 0.978125], "ops": 4096.0, "library_recovery": 0.998}
+{"noise": 0, "transfer": true, "accuracy": [0.8235, 0.9155, 0.976625, 0.995125], "ops": 144.0, "library_recovery": 0.998}
+{"noise": 0.1, "transfer": false, "accuracy": [0.686, 0.75525, 0.83875, 0.925875], "ops": 4096.0, "library_recovery": 0.992}
+{"noise": 0.1, "transfer": true, "accuracy": [0.77425, 0.85, 0.929625, 0.976375], "ops": 144.0, "library_recovery": 0.992}
+{"noise": 0.25, "transfer": false, "accuracy": [0.613375, 0.648375, 0.7135, 0.790125], "ops": 4096.0, "library_recovery": 0.589}
+{"noise": 0.25, "transfer": true, "accuracy": [0.696125, 0.73425, 0.797375, 0.857875], "ops": 144.0, "library_recovery": 0.589}

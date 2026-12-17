@@ -1,0 +1,9 @@
+{"noise": 0, "active": 0, "accuracy": [0.51609, 0.86029, 1.0, 1.0, 1.0], "coverage": 0.6956944444444444, "selective_error": 0.0, "counted_ops": 1123200}
+{"noise": 0, "active": 1, "accuracy": [0.5075, 0.90589, 1.0, 1.0, 1.0], "coverage": 0.7156944444444444, "selective_error": 0.0, "counted_ops": 2966400}
+{"noise": 0, "active": 2, "accuracy": [0.5101, 0.90339, 1.0, 1.0, 1.0], "coverage": 0.7000694444444444, "selective_error": 0.0, "counted_ops": 1493120}
+{"noise": 0.1, "active": 0, "accuracy": [0.51055, 0.64698, 0.8874, 0.99542, 0.99826], "coverage": 0.5479861111111111, "selective_error": 0.0, "counted_ops": 1123200}
+{"noise": 0.1, "active": 1, "accuracy": [0.50703, 0.66779, 0.88424, 0.99516, 1.0], "coverage": 0.5779166666666666, "selective_error": 0.0006064497716894977, "counted_ops": 2966400}
+{"noise": 0.1, "active": 2, "accuracy": [0.50651, 0.66982, 0.88497, 0.99448, 1.0], "coverage": 0.5593055555555555, "selective_error": 0.0005723087906630246, "counted_ops": 1680000}
+{"noise": 0.25, "active": 0, "accuracy": [0.50594, 0.54255, 0.60771, 0.7637, 0.88695], "coverage": 0.18833333333333332, "selective_error": 0.02556922935103245, "counted_ops": 1123200}
+{"noise": 0.25, "active": 1, "accuracy": [0.50276, 0.55448, 0.61599, 0.7981, 0.90656], "coverage": 0.21458333333333332, "selective_error": 0.031641889158576054, "counted_ops": 2966400}
+{"noise": 0.25, "active": 2, "accuracy": [0.50128, 0.54911, 0.61125, 0.78794, 0.8963], "coverage": 0.18625, "selective_error": 0.030329511558538403, "counted_ops": 1872000}

@@ -1,0 +1,12 @@
+{"noise": 0, "mode": 0, "success": 1.0, "first_correct": 6.277777777777778, "ops": 5888.0, "choices": [720, 0, 0]}
+{"noise": 0, "mode": 1, "success": 1.0, "first_correct": 5.780555555555556, "ops": 9984.0, "choices": [0, 720, 0]}
+{"noise": 0, "mode": 2, "success": 1.0, "first_correct": 5.780555555555556, "ops": 6635.733333333334, "choices": [0, 0, 720]}
+{"noise": 0, "mode": 3, "success": 1.0, "first_correct": 6.2347222222222225, "ops": 5963.288888888889, "choices": [648, 0, 72]}
+{"noise": 0.1, "mode": 0, "success": 1.0, "first_correct": 9.608333333333333, "ops": 5888.0, "choices": [720, 0, 0]}
+{"noise": 0.1, "mode": 1, "success": 1.0, "first_correct": 8.777777777777779, "ops": 9984.0, "choices": [0, 720, 0]}
+{"noise": 0.1, "mode": 2, "success": 1.0, "first_correct": 8.841666666666667, "ops": 6950.222222222223, "choices": [0, 0, 720]}
+{"noise": 0.1, "mode": 3, "success": 1.0, "first_correct": 9.365277777777777, "ops": 6254.311111111111, "choices": [474, 0, 246]}
+{"noise": 0.25, "mode": 0, "success": 0.9305555555555556, "first_correct": 23.1125, "ops": 5888.0, "choices": [720, 0, 0]}
+{"noise": 0.25, "mode": 1, "success": 0.9277777777777778, "first_correct": 21.509722222222223, "ops": 9984.0, "choices": [0, 720, 0]}
+{"noise": 0.25, "mode": 2, "success": 0.9347222222222222, "first_correct": 21.520833333333332, "ops": 7276.444444444444, "choices": [0, 0, 720]}
+{"noise": 0.25, "mode": 3, "success": 0.9333333333333333, "first_correct": 22.272222222222222, "ops": 7332.533333333334, "choices": [324, 180, 216]}

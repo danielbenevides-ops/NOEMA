@@ -1,0 +1,6 @@
+{"noise": 0, "active": false, "accuracy": [0.5307, 0.7085, 0.9773, 1.0, 1.0], "coverage": 0.84375, "selective_error": 0.007352430555555556}
+{"noise": 0, "active": true, "accuracy": [0.5283, 0.7392, 1.0, 1.0, 1.0], "coverage": 0.84375, "selective_error": 0.0031589988425925926}
+{"noise": 0.1, "active": false, "accuracy": [0.5253, 0.6427, 0.8216, 0.9604, 0.9972], "coverage": 0.82203125, "selective_error": 0.04200796545333587}
+{"noise": 0.1, "active": true, "accuracy": [0.5248, 0.6834, 0.8533, 0.9877, 1.0], "coverage": 0.81796875, "selective_error": 0.02424337392550143}
+{"noise": 0.25, "active": false, "accuracy": [0.5153, 0.5537, 0.6346, 0.7362, 0.8934], "coverage": 0.77265625, "selective_error": 0.22536574191102124}
+{"noise": 0.25, "active": true, "accuracy": [0.5147, 0.5789, 0.6354, 0.7492, 0.9179], "coverage": 0.76875, "selective_error": 0.19322440294715448}

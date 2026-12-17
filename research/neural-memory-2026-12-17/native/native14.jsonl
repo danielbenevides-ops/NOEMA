@@ -1,0 +1,12 @@
+{"noise": 0, "mode": "fixed", "accuracy": 1.0, "mean_examples": 15.193, "coverage": 1.0, "accepted_error": 0.0}
+{"noise": 0, "mode": "learned", "accuracy": 1.0, "mean_examples": 12.057, "coverage": 1.0, "accepted_error": 0.0}
+{"noise": 0, "mode": "full", "accuracy": 1.0, "mean_examples": 32.0, "coverage": 0.0, "accepted_error": 0.0}
+{"noise": 0.1, "mode": "fixed", "accuracy": 0.985, "mean_examples": 20.692, "coverage": 0.952, "accepted_error": 0.007352941176470588}
+{"noise": 0.1, "mode": "learned", "accuracy": 0.971, "mean_examples": 19.873, "coverage": 0.907, "accepted_error": 0.023153252480705624}
+{"noise": 0.1, "mode": "full", "accuracy": 0.989, "mean_examples": 32.0, "coverage": 0.0, "accepted_error": 0.0}
+{"noise": 0.25, "mode": "fixed", "accuracy": 0.602, "mean_examples": 28.804, "coverage": 0.424, "accepted_error": 0.19339622641509435}
+{"noise": 0.25, "mode": "learned", "accuracy": 0.595, "mean_examples": 29.127, "coverage": 0.282, "accepted_error": 0.2198581560283688}
+{"noise": 0.25, "mode": "full", "accuracy": 0.611, "mean_examples": 32.0, "coverage": 0.0, "accepted_error": 0.0}
+{"noise": 0.35, "mode": "fixed", "accuracy": 0.208, "mean_examples": 30.152, "coverage": 0.24, "accepted_error": 0.7083333333333334}
+{"noise": 0.35, "mode": "learned", "accuracy": 0.204, "mean_examples": 30.482, "coverage": 0.125, "accepted_error": 0.672}
+{"noise": 0.35, "mode": "full", "accuracy": 0.213, "mean_examples": 32.0, "coverage": 0.0, "accepted_error": 0.0}
