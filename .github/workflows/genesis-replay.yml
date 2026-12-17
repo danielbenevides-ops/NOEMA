@@ -1,0 +1,63 @@
+name: Genesis architecture replay
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/genesis-replay.yml
+      - reproduce/*.py
+      - genesis/genesis.cpp
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Check hosted runner without checkout or external actions
+        run: uname -m && g++ --version && python3 --version
+  replay:
+    needs: preflight
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source and replay
+        run: |
+          echo "575bc1d53e1d54c4d9f024e65185cfdacd0ba27bd0c135606934f55455277a50  genesis/genesis.cpp" | sha256sum -c -
+          case "${{ matrix.os }}" in
+            ubuntu-24.04-arm) test "$(uname -m)" = aarch64 ;;
+            ubuntu-24.04) test "$(uname -m)" = x86_64 ;;
+          esac
+          uname -m
+          lscpu | grep -E 'Architecture|Model name|Vendor ID'
+          python3 -m unittest reproduce.test_genesis
+          python3 reproduce/genesis.py | tee replay.jsonl
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: genesis-${{ matrix.os }}
+          path: replay.jsonl
+  compare:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: genesis-*
+          path: results
+      - name: Compare per-seed results
+        shell: bash
+        run: |
+          python3 -m reproduce.compare results/genesis-ubuntu-24.04/replay.jsonl results/genesis-ubuntu-24.04-arm/replay.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
