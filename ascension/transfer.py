@@ -15,22 +15,22 @@ TASKS = ("3", "5", "7", "9", "xor")
 MODES = ("fixed", "radius", "wiring", "random", "joint")
 
 
-def choose(mode, score, rng):
-    best = START
+def choose(mode, score, rng, start=START, radii=RADII, budget=BUDGET):
+    best = start
     seen = {best: score(best)}
     log = []
-    for _ in range({"fixed": 0, "radius": 3}.get(mode, BUDGET)):
+    for _ in range({"fixed": 0, "radius": 3}.get(mode, budget)):
         if mode in ("joint", "wiring"):
             for code, rho in sorted(seen, key=seen.get, reverse=True):
                 moves = [(c, rho) for c in neighbors(code) if (c, rho) not in seen]
-                scales = [(code, r) for r in RADII if (code, r) not in seen]
+                scales = [(code, r) for r in radii if (code, r) not in seen]
                 if mode == "joint" and scales and (not moves or rng.random() < .5):
                     moves = scales
                 if moves:
                     break
         else:
             codes = SPACE if mode == "random" else (OCTA,)
-            moves = [(c, r) for c in codes for r in RADII if (c, r) not in seen]
+            moves = [(c, r) for c in codes for r in radii if (c, r) not in seen]
         proposal = moves[rng.integers(len(moves))]
         seen[proposal] = score(proposal)
         if seen[proposal] > seen[best]:
@@ -39,17 +39,21 @@ def choose(mode, score, rng):
     return dict(best=best, valid=seen[best], log=log)
 
 
-def evaluator(seed):
+def recurrent(raw, genome):
+    code, rho = genome
+    return rescale(normalize_rows(raw, mask(code)), rho)[0]
+
+
+def evaluator(seed, builder=recurrent, length=2048):
     raw, _ = initialization(seed)
     emb, seq, binary = map(np.random.default_rng, np.random.SeedSequence(seed).spawn(5)[2:])
     table = emb.normal(size=(4, WIDTH)).astype('f')
-    symbols = seq.integers(4, size=(2, 2048))
-    bits = binary.integers(2, size=(2, 2048))
+    symbols = seq.integers(4, size=(2, length))
+    bits = binary.integers(2, size=(2, length))
 
     @lru_cache(None)
     def evaluate(genome, task="7"):
-        code, rho = genome
-        w, _ = rescale(normalize_rows(raw, mask(code)), rho)
+        w = builder(raw, genome)
         xor = task == "xor"
         data = bits if xor else symbols
         readout, states, labels = fit_sequence(table[:2] if xor else table, w,
