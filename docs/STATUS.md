@@ -38,3 +38,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Cycle 9](../metacognition/CYCLE9.md) ARM64: 20 vs 12 informative pairs, 97/144 vs 95 for first-24, tied fixed. Live replay matched.
 
 [Cycle 10](../metacognition/CYCLE10.md) ARM64: equal acquisition caps. Novel tasks saturated. Stress transfer averaged 20.344/144 with Thompson vs 21 fixed. Retain fixed control.
+
+[Cycle 11](../metacognition/CYCLE11.md) Oracle ARM64 validation gain averaged 92.344/144 vs fixed 93. No validation headroom at current state resolution.

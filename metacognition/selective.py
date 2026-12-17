@@ -27,10 +27,12 @@ def branch(w, v, seed, depth, reset):
     return (seen[depth-1] if len(seen) >= depth else "none", row[5], row[4])
 
 
-def collect(task, stream):
+def collect(task, stream, start=None):
     out = csv.writer(stream, lineterminator="\n")
     out.writerow("seed depth state keep reset kc rc".split())
     base, count = (300000, 36) if task in TARGETS else (600000 if task in STRESS else 500000 if task in NOVEL else 400000, 24)
+    if start is not None:
+        base = start
     with tempfile.TemporaryDirectory() as d:
         paths = build_pool(d, task)
         for i in range(count):

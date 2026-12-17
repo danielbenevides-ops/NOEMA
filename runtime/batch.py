@@ -73,6 +73,13 @@ STRESS = {
 }
 
 
+TRANSFER = {
+    "sumprod": ("x*(x+y)", "x*x+x*y"),
+    "xorprod": ("x*(x^y)", "(y^x)*x"),
+    "double": ("x*y+2*x", "x*(y+2)"),
+}
+
+
 def build_pool(directory, target="poly"):
     raw = (ROOT / "genesis/genesis.cpp").read_bytes()
     if hashlib.sha256(raw).hexdigest() != DIGEST:
@@ -81,7 +88,7 @@ def build_pool(directory, target="poly"):
     prefix, body = source.split("int main(){for(int seed=1;seed<=5;seed++){")
     init, mutations = body.split("for(int gen=0;gen<2000&&p[0].score<512;gen++){")
     program = prefix + START + init + LOOP + mutations.split("}int correct=0;")[0] + END
-    objective, check = {**TARGETS, **HELD_OUT, **NOVEL, **STRESS}[target]
+    objective, check = {**TARGETS, **HELD_OUT, **NOVEL, **STRESS, **TRANSFER}[target]
     program = program.replace("x*y+x+y", objective)
     oracle = (ROOT / "runtime/oracle.cpp").read_text().replace("(x+1)*(y+1)-1", check)
     paths = []

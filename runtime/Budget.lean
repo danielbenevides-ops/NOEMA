@@ -63,3 +63,19 @@ theorem pairReservation (spent limit keep reset : Nat)
   omega
 #print axioms pairReservation
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem validationDelta (old next keep reset : Int) :
+    (keep + next * (reset - keep)) - (keep + old * (reset - keep)) =
+    (next - old) * (reset - keep) := by
+  rw [Int.sub_mul]
+  omega
+#print axioms validationDelta
+end Noema.Runtime
+
+namespace Noema.Runtime
+theorem validationCeiling (keep reset : Nat) (chosen : Bool) :
+    (if chosen then reset else keep) ≤ max keep reset := by
+  cases chosen <;> simp <;> omega
+#print axioms validationCeiling
+end Noema.Runtime

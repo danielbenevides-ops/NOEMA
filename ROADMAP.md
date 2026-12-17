@@ -32,3 +32,6 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 
 - [x] Test [online source selection at equal caps](metacognition/CYCLE10.md).
 - [ ] Compare validation gain per evaluation against disagreement-based selection.
+
+- [x] Compare [validation gain per evaluation](metacognition/CYCLE11.md) against disagreement selection.
+- [ ] Check validation headroom with richer state features before fitting.
