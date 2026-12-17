@@ -1,0 +1,730 @@
+{
+  "cpu": 0,
+  "arch": "x86_64",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "rows": [
+    {
+      "task": 0,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.221311231,
+        "base": 2.117759347
+      },
+      "sha256": "33baa169a41a155d3f62a07f0313cf8a0c966ad4a855b48d125b994c70442a1d",
+      "solved": 31
+    },
+    {
+      "task": 1,
+      "rep": 0,
+      "seconds": {
+        "base": 0.795749249,
+        "lut": 0.078454142
+      },
+      "sha256": "1ac7644a34b45e240855f1ff5792c5ac2d6533f04c1f5a74ab869a4324fb9fb6",
+      "solved": 32
+    },
+    {
+      "task": 2,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.119413909,
+        "base": 1.196162386
+      },
+      "sha256": "b195502410630def0cb76f277c06479e704849f8fe948b703e64c746820f6bd9",
+      "solved": 32
+    },
+    {
+      "task": 3,
+      "rep": 0,
+      "seconds": {
+        "base": 0.956082901,
+        "lut": 0.08797725
+      },
+      "sha256": "1a150c2c087fe10e325d837092dd149d36e9c9cc6d32515e351da65db9b0061a",
+      "solved": 32
+    },
+    {
+      "task": 4,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.096596028,
+        "base": 1.051587536
+      },
+      "sha256": "592dbad13a544b0fe3f0af1717e640e96ab105b934f6a5060dec94e5d70e50a1",
+      "solved": 32
+    },
+    {
+      "task": 5,
+      "rep": 0,
+      "seconds": {
+        "base": 0.974602389,
+        "lut": 0.096803243
+      },
+      "sha256": "6eb3770eb5439b89c2a40e58f8b8462ad7408c7582d29bdcb275e4f944b62482",
+      "solved": 32
+    },
+    {
+      "task": 6,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.175726395,
+        "base": 1.767290097
+      },
+      "sha256": "880b71fda545359093428a710ff314f80622edce9bbd8ff3ef302070f30f5648",
+      "solved": 32
+    },
+    {
+      "task": 7,
+      "rep": 0,
+      "seconds": {
+        "base": 0.847627936,
+        "lut": 0.088204888
+      },
+      "sha256": "f87a55827e98ef1d7885587611b7389848d3e0435a545c7a4cc2cc3136d9782b",
+      "solved": 32
+    },
+    {
+      "task": 8,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.109811514,
+        "base": 1.505207909
+      },
+      "sha256": "4e8fcd6ce3864074720786e9ee749e3ed3114d93f6bcc8d1bb7ee0ceb43ebe15",
+      "solved": 32
+    },
+    {
+      "task": 9,
+      "rep": 0,
+      "seconds": {
+        "base": 1.082230543,
+        "lut": 0.078530601
+      },
+      "sha256": "fab5cb1ac58d32d0d90cbb7ecd281a2bc915f369cbe1ff11ec89d24541b78c0e",
+      "solved": 32
+    },
+    {
+      "task": 10,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.098772329,
+        "base": 1.386362057
+      },
+      "sha256": "90b4bbebe4b6105041c7e86249c1724e9571796f5d5dd9e778f4d85816123de1",
+      "solved": 32
+    },
+    {
+      "task": 11,
+      "rep": 0,
+      "seconds": {
+        "base": 1.190562584,
+        "lut": 0.087436694
+      },
+      "sha256": "bbec5894c9ab8a7d40c38519f9ea768efadca1b1b2e6cb0b33e35d4b44545fb7",
+      "solved": 32
+    },
+    {
+      "task": 12,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.186803333,
+        "base": 3.127828207
+      },
+      "sha256": "a93de6cb2c8ee0eff023e753a6c6246b464c22f2417397a1d33ca5ce24f8211f",
+      "solved": 32
+    },
+    {
+      "task": 13,
+      "rep": 0,
+      "seconds": {
+        "base": 7.857641586,
+        "lut": 0.48539316
+      },
+      "sha256": "99a88837b8a138e9ac0e5958632528477dc749cf9d21345325eda381308bd9e3",
+      "solved": 29
+    },
+    {
+      "task": 0,
+      "rep": 1,
+      "seconds": {
+        "base": 2.242086013,
+        "lut": 0.229907989
+      },
+      "sha256": "33baa169a41a155d3f62a07f0313cf8a0c966ad4a855b48d125b994c70442a1d",
+      "solved": 31
+    },
+    {
+      "task": 1,
+      "rep": 1,
+      "seconds": {
+        "lut": 0.073915901,
+        "base": 0.800055913
+      },
+      "sha256": "1ac7644a34b45e240855f1ff5792c5ac2d6533f04c1f5a74ab869a4324fb9fb6",
+      "solved": 32
+    },
+    {
+      "task": 2,
+      "rep": 1,
+      "seconds": {
+        "base": 1.207687325,
+        "lut": 0.123547631
+      },
+      "sha256": "b195502410630def0cb76f277c06479e704849f8fe948b703e64c746820f6bd9",
+      "solved": 32
+    },
+    {
+      "task": 3,
+      "rep": 1,
+      "seconds": {
+        "lut": 0.091152998,
+        "base": 0.979205978
+      },
+      "sha256": "1a150c2c087fe10e325d837092dd149d36e9c9cc6d32515e351da65db9b0061a",
+      "solved": 32
+    },
+    {
+      "task": 4,
+      "rep": 1,
+      "seconds": {
+        "base": 1.132881676,
+        "lut": 0.09647841
+      },
+      "sha256": "592dbad13a544b0fe3f0af1717e640e96ab105b934f6a5060dec94e5d70e50a1",
+      "solved": 32
+    },
+    {
+      "task": 5,
+      "rep": 1,
+      "seconds": {
+        "lut": 0.095849027,
+        "base": 0.990665142
+      },
+      "sha256": "6eb3770eb5439b89c2a40e58f8b8462ad7408c7582d29bdcb275e4f944b62482",
+      "solved": 32
+    },
+    {
+      "task": 6,
+      "rep": 1,
+      "seconds": {
+        "base": 1.795223393,
+        "lut": 0.1705072
+      },
+      "sha256": "880b71fda545359093428a710ff314f80622edce9bbd8ff3ef302070f30f5648",
+      "solved": 32
+    },
+    {
+      "task": 7,
+      "rep": 1,
+      "seconds": {
+        "lut": 0.087910159,
+        "base": 0.852264946
+      },
+      "sha256": "f87a55827e98ef1d7885587611b7389848d3e0435a545c7a4cc2cc3136d9782b",
+      "solved": 32
+    },
+    {
+      "task": 8,
+      "rep": 1,
+      "seconds": {
+        "base": 1.515797471,
+        "lut": 0.102612355
+      },
+      "sha256": "4e8fcd6ce3864074720786e9ee749e3ed3114d93f6bcc8d1bb7ee0ceb43ebe15",
+      "solved": 32
+    },
+    {
+      "task": 9,
+      "rep": 1,
+      "seconds": {
+        "lut": 0.079238472,
+        "base": 1.061084341
+      },
+      "sha256": "fab5cb1ac58d32d0d90cbb7ecd281a2bc915f369cbe1ff11ec89d24541b78c0e",
+      "solved": 32
+    },
+    {
+      "task": 10,
+      "rep": 1,
+      "seconds": {
+        "base": 1.399174262,
+        "lut": 0.111720353
+      },
+      "sha256": "90b4bbebe4b6105041c7e86249c1724e9571796f5d5dd9e778f4d85816123de1",
+      "solved": 32
+    },
+    {
+      "task": 11,
+      "rep": 1,
+      "seconds": {
+        "lut": 0.085483219,
+        "base": 1.214220996
+      },
+      "sha256": "bbec5894c9ab8a7d40c38519f9ea768efadca1b1b2e6cb0b33e35d4b44545fb7",
+      "solved": 32
+    },
+    {
+      "task": 12,
+      "rep": 1,
+      "seconds": {
+        "base": 3.191078754,
+        "lut": 0.184558814
+      },
+      "sha256": "a93de6cb2c8ee0eff023e753a6c6246b464c22f2417397a1d33ca5ce24f8211f",
+      "solved": 32
+    },
+    {
+      "task": 13,
+      "rep": 1,
+      "seconds": {
+        "lut": 0.533836825,
+        "base": 7.627081974
+      },
+      "sha256": "99a88837b8a138e9ac0e5958632528477dc749cf9d21345325eda381308bd9e3",
+      "solved": 29
+    },
+    {
+      "task": 0,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.224764713,
+        "base": 2.176797858
+      },
+      "sha256": "33baa169a41a155d3f62a07f0313cf8a0c966ad4a855b48d125b994c70442a1d",
+      "solved": 31
+    },
+    {
+      "task": 1,
+      "rep": 2,
+      "seconds": {
+        "base": 0.847497738,
+        "lut": 0.085925645
+      },
+      "sha256": "1ac7644a34b45e240855f1ff5792c5ac2d6533f04c1f5a74ab869a4324fb9fb6",
+      "solved": 32
+    },
+    {
+      "task": 2,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.125468625,
+        "base": 1.197588328
+      },
+      "sha256": "b195502410630def0cb76f277c06479e704849f8fe948b703e64c746820f6bd9",
+      "solved": 32
+    },
+    {
+      "task": 3,
+      "rep": 2,
+      "seconds": {
+        "base": 0.949426065,
+        "lut": 0.086389856
+      },
+      "sha256": "1a150c2c087fe10e325d837092dd149d36e9c9cc6d32515e351da65db9b0061a",
+      "solved": 32
+    },
+    {
+      "task": 4,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.096321855,
+        "base": 1.035977857
+      },
+      "sha256": "592dbad13a544b0fe3f0af1717e640e96ab105b934f6a5060dec94e5d70e50a1",
+      "solved": 32
+    },
+    {
+      "task": 5,
+      "rep": 2,
+      "seconds": {
+        "base": 1.057886657,
+        "lut": 0.096416448
+      },
+      "sha256": "6eb3770eb5439b89c2a40e58f8b8462ad7408c7582d29bdcb275e4f944b62482",
+      "solved": 32
+    },
+    {
+      "task": 6,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.168679041,
+        "base": 1.873054373
+      },
+      "sha256": "880b71fda545359093428a710ff314f80622edce9bbd8ff3ef302070f30f5648",
+      "solved": 32
+    },
+    {
+      "task": 7,
+      "rep": 2,
+      "seconds": {
+        "base": 0.854841703,
+        "lut": 0.098897766
+      },
+      "sha256": "f87a55827e98ef1d7885587611b7389848d3e0435a545c7a4cc2cc3136d9782b",
+      "solved": 32
+    },
+    {
+      "task": 8,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.102091043,
+        "base": 1.590957669
+      },
+      "sha256": "4e8fcd6ce3864074720786e9ee749e3ed3114d93f6bcc8d1bb7ee0ceb43ebe15",
+      "solved": 32
+    },
+    {
+      "task": 9,
+      "rep": 2,
+      "seconds": {
+        "base": 1.089826797,
+        "lut": 0.08201692
+      },
+      "sha256": "fab5cb1ac58d32d0d90cbb7ecd281a2bc915f369cbe1ff11ec89d24541b78c0e",
+      "solved": 32
+    },
+    {
+      "task": 10,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.105445215,
+        "base": 1.404518066
+      },
+      "sha256": "90b4bbebe4b6105041c7e86249c1724e9571796f5d5dd9e778f4d85816123de1",
+      "solved": 32
+    },
+    {
+      "task": 11,
+      "rep": 2,
+      "seconds": {
+        "base": 1.220681279,
+        "lut": 0.086337435
+      },
+      "sha256": "bbec5894c9ab8a7d40c38519f9ea768efadca1b1b2e6cb0b33e35d4b44545fb7",
+      "solved": 32
+    },
+    {
+      "task": 12,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.183223173,
+        "base": 3.138252145
+      },
+      "sha256": "a93de6cb2c8ee0eff023e753a6c6246b464c22f2417397a1d33ca5ce24f8211f",
+      "solved": 32
+    },
+    {
+      "task": 13,
+      "rep": 2,
+      "seconds": {
+        "base": 7.749286007,
+        "lut": 0.467699617
+      },
+      "sha256": "99a88837b8a138e9ac0e5958632528477dc749cf9d21345325eda381308bd9e3",
+      "solved": 29
+    },
+    {
+      "task": 0,
+      "rep": 3,
+      "seconds": {
+        "base": 2.152881893,
+        "lut": 0.220436536
+      },
+      "sha256": "33baa169a41a155d3f62a07f0313cf8a0c966ad4a855b48d125b994c70442a1d",
+      "solved": 31
+    },
+    {
+      "task": 1,
+      "rep": 3,
+      "seconds": {
+        "lut": 0.072911646,
+        "base": 0.760516505
+      },
+      "sha256": "1ac7644a34b45e240855f1ff5792c5ac2d6533f04c1f5a74ab869a4324fb9fb6",
+      "solved": 32
+    },
+    {
+      "task": 2,
+      "rep": 3,
+      "seconds": {
+        "base": 1.205016853,
+        "lut": 0.134097187
+      },
+      "sha256": "b195502410630def0cb76f277c06479e704849f8fe948b703e64c746820f6bd9",
+      "solved": 32
+    },
+    {
+      "task": 3,
+      "rep": 3,
+      "seconds": {
+        "lut": 0.085666761,
+        "base": 0.946973961
+      },
+      "sha256": "1a150c2c087fe10e325d837092dd149d36e9c9cc6d32515e351da65db9b0061a",
+      "solved": 32
+    },
+    {
+      "task": 4,
+      "rep": 3,
+      "seconds": {
+        "base": 1.072165539,
+        "lut": 0.108260192
+      },
+      "sha256": "592dbad13a544b0fe3f0af1717e640e96ab105b934f6a5060dec94e5d70e50a1",
+      "solved": 32
+    },
+    {
+      "task": 5,
+      "rep": 3,
+      "seconds": {
+        "lut": 0.104316788,
+        "base": 1.010450707
+      },
+      "sha256": "6eb3770eb5439b89c2a40e58f8b8462ad7408c7582d29bdcb275e4f944b62482",
+      "solved": 32
+    },
+    {
+      "task": 6,
+      "rep": 3,
+      "seconds": {
+        "base": 1.818333097,
+        "lut": 0.172502514
+      },
+      "sha256": "880b71fda545359093428a710ff314f80622edce9bbd8ff3ef302070f30f5648",
+      "solved": 32
+    },
+    {
+      "task": 7,
+      "rep": 3,
+      "seconds": {
+        "lut": 0.089252544,
+        "base": 0.884341182
+      },
+      "sha256": "f87a55827e98ef1d7885587611b7389848d3e0435a545c7a4cc2cc3136d9782b",
+      "solved": 32
+    },
+    {
+      "task": 8,
+      "rep": 3,
+      "seconds": {
+        "base": 1.544662086,
+        "lut": 0.10562487
+      },
+      "sha256": "4e8fcd6ce3864074720786e9ee749e3ed3114d93f6bcc8d1bb7ee0ceb43ebe15",
+      "solved": 32
+    },
+    {
+      "task": 9,
+      "rep": 3,
+      "seconds": {
+        "lut": 0.084504821,
+        "base": 1.109581563
+      },
+      "sha256": "fab5cb1ac58d32d0d90cbb7ecd281a2bc915f369cbe1ff11ec89d24541b78c0e",
+      "solved": 32
+    },
+    {
+      "task": 10,
+      "rep": 3,
+      "seconds": {
+        "base": 1.407399229,
+        "lut": 0.101369431
+      },
+      "sha256": "90b4bbebe4b6105041c7e86249c1724e9571796f5d5dd9e778f4d85816123de1",
+      "solved": 32
+    },
+    {
+      "task": 11,
+      "rep": 3,
+      "seconds": {
+        "lut": 0.086461365,
+        "base": 1.197102559
+      },
+      "sha256": "bbec5894c9ab8a7d40c38519f9ea768efadca1b1b2e6cb0b33e35d4b44545fb7",
+      "solved": 32
+    },
+    {
+      "task": 12,
+      "rep": 3,
+      "seconds": {
+        "base": 3.123347775,
+        "lut": 0.181383087
+      },
+      "sha256": "a93de6cb2c8ee0eff023e753a6c6246b464c22f2417397a1d33ca5ce24f8211f",
+      "solved": 32
+    },
+    {
+      "task": 13,
+      "rep": 3,
+      "seconds": {
+        "lut": 0.5104795,
+        "base": 7.953900555
+      },
+      "sha256": "99a88837b8a138e9ac0e5958632528477dc749cf9d21345325eda381308bd9e3",
+      "solved": 29
+    },
+    {
+      "task": 0,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.223394101,
+        "base": 2.144908475
+      },
+      "sha256": "33baa169a41a155d3f62a07f0313cf8a0c966ad4a855b48d125b994c70442a1d",
+      "solved": 31
+    },
+    {
+      "task": 1,
+      "rep": 4,
+      "seconds": {
+        "base": 0.784381056,
+        "lut": 0.073622229
+      },
+      "sha256": "1ac7644a34b45e240855f1ff5792c5ac2d6533f04c1f5a74ab869a4324fb9fb6",
+      "solved": 32
+    },
+    {
+      "task": 2,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.123128916,
+        "base": 1.236661819
+      },
+      "sha256": "b195502410630def0cb76f277c06479e704849f8fe948b703e64c746820f6bd9",
+      "solved": 32
+    },
+    {
+      "task": 3,
+      "rep": 4,
+      "seconds": {
+        "base": 0.965595945,
+        "lut": 0.089259718
+      },
+      "sha256": "1a150c2c087fe10e325d837092dd149d36e9c9cc6d32515e351da65db9b0061a",
+      "solved": 32
+    },
+    {
+      "task": 4,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.107199475,
+        "base": 1.067156048
+      },
+      "sha256": "592dbad13a544b0fe3f0af1717e640e96ab105b934f6a5060dec94e5d70e50a1",
+      "solved": 32
+    },
+    {
+      "task": 5,
+      "rep": 4,
+      "seconds": {
+        "base": 1.040161304,
+        "lut": 0.095552717
+      },
+      "sha256": "6eb3770eb5439b89c2a40e58f8b8462ad7408c7582d29bdcb275e4f944b62482",
+      "solved": 32
+    },
+    {
+      "task": 6,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.174581592,
+        "base": 1.77495109
+      },
+      "sha256": "880b71fda545359093428a710ff314f80622edce9bbd8ff3ef302070f30f5648",
+      "solved": 32
+    },
+    {
+      "task": 7,
+      "rep": 4,
+      "seconds": {
+        "base": 0.860508446,
+        "lut": 0.09081258
+      },
+      "sha256": "f87a55827e98ef1d7885587611b7389848d3e0435a545c7a4cc2cc3136d9782b",
+      "solved": 32
+    },
+    {
+      "task": 8,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.102249627,
+        "base": 1.539494853
+      },
+      "sha256": "4e8fcd6ce3864074720786e9ee749e3ed3114d93f6bcc8d1bb7ee0ceb43ebe15",
+      "solved": 32
+    },
+    {
+      "task": 9,
+      "rep": 4,
+      "seconds": {
+        "base": 1.135894996,
+        "lut": 0.086695972
+      },
+      "sha256": "fab5cb1ac58d32d0d90cbb7ecd281a2bc915f369cbe1ff11ec89d24541b78c0e",
+      "solved": 32
+    },
+    {
+      "task": 10,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.103768279,
+        "base": 1.427156814
+      },
+      "sha256": "90b4bbebe4b6105041c7e86249c1724e9571796f5d5dd9e778f4d85816123de1",
+      "solved": 32
+    },
+    {
+      "task": 11,
+      "rep": 4,
+      "seconds": {
+        "base": 1.195313715,
+        "lut": 0.087019643
+      },
+      "sha256": "bbec5894c9ab8a7d40c38519f9ea768efadca1b1b2e6cb0b33e35d4b44545fb7",
+      "solved": 32
+    },
+    {
+      "task": 12,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.178757374,
+        "base": 3.083850182
+      },
+      "sha256": "a93de6cb2c8ee0eff023e753a6c6246b464c22f2417397a1d33ca5ce24f8211f",
+      "solved": 32
+    },
+    {
+      "task": 13,
+      "rep": 4,
+      "seconds": {
+        "base": 8.0410614,
+        "lut": 0.479493088
+      },
+      "sha256": "99a88837b8a138e9ac0e5958632528477dc749cf9d21345325eda381308bd9e3",
+      "solved": 29
+    }
+  ],
+  "totals": [
+    {
+      "base": 25.856694727,
+      "lut": 2.011234717
+    },
+    {
+      "base": 26.008508184,
+      "lut": 2.066719353
+    },
+    {
+      "base": 26.186592542,
+      "lut": 2.009677352
+    },
+    {
+      "base": 26.186673503999998,
+      "lut": 2.057267242
+    },
+    {
+      "base": 26.297096143,
+      "lut": 2.015535311
+    }
+  ],
+  "median_ratio": 12.85612987308035
+}

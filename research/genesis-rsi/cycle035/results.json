@@ -1,0 +1,180 @@
+{
+  "cpu": 0,
+  "arch": "x86_64",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "rows": [
+    {
+      "task": 5,
+      "rep": 0,
+      "seconds": {
+        "base": 0.630015504,
+        "lut": 0.061312205
+      },
+      "sha256": "a3ed7b9090acedc9e17f637c62793d4dcd742d14d3a7f3adcbb1eebc68f8b30f",
+      "solved": 16
+    },
+    {
+      "task": 6,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.086092888,
+        "base": 0.784518074
+      },
+      "sha256": "d794202b313dd8f53998c9bcf7cd74fa271bf9fa9fc63cd4cd7324c84e018a91",
+      "solved": 16
+    },
+    {
+      "task": 10,
+      "rep": 0,
+      "seconds": {
+        "lut": 0.067868818,
+        "base": 0.70338413
+      },
+      "sha256": "1617368b6be832183fb327bc6751e605b5f273f7c4cda2498563e53c345517af",
+      "solved": 16
+    },
+    {
+      "task": 5,
+      "rep": 1,
+      "seconds": {
+        "lut": 0.056352271,
+        "base": 0.588381895
+      },
+      "sha256": "a3ed7b9090acedc9e17f637c62793d4dcd742d14d3a7f3adcbb1eebc68f8b30f",
+      "solved": 16
+    },
+    {
+      "task": 6,
+      "rep": 1,
+      "seconds": {
+        "base": 0.759784594,
+        "lut": 0.084260321
+      },
+      "sha256": "d794202b313dd8f53998c9bcf7cd74fa271bf9fa9fc63cd4cd7324c84e018a91",
+      "solved": 16
+    },
+    {
+      "task": 10,
+      "rep": 1,
+      "seconds": {
+        "base": 0.717412692,
+        "lut": 0.071159771
+      },
+      "sha256": "1617368b6be832183fb327bc6751e605b5f273f7c4cda2498563e53c345517af",
+      "solved": 16
+    },
+    {
+      "task": 5,
+      "rep": 2,
+      "seconds": {
+        "base": 0.586428384,
+        "lut": 0.056472338
+      },
+      "sha256": "a3ed7b9090acedc9e17f637c62793d4dcd742d14d3a7f3adcbb1eebc68f8b30f",
+      "solved": 16
+    },
+    {
+      "task": 6,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.083055143,
+        "base": 0.775316471
+      },
+      "sha256": "d794202b313dd8f53998c9bcf7cd74fa271bf9fa9fc63cd4cd7324c84e018a91",
+      "solved": 16
+    },
+    {
+      "task": 10,
+      "rep": 2,
+      "seconds": {
+        "lut": 0.068349934,
+        "base": 0.727689974
+      },
+      "sha256": "1617368b6be832183fb327bc6751e605b5f273f7c4cda2498563e53c345517af",
+      "solved": 16
+    },
+    {
+      "task": 5,
+      "rep": 3,
+      "seconds": {
+        "lut": 0.056092994,
+        "base": 0.605978038
+      },
+      "sha256": "a3ed7b9090acedc9e17f637c62793d4dcd742d14d3a7f3adcbb1eebc68f8b30f",
+      "solved": 16
+    },
+    {
+      "task": 6,
+      "rep": 3,
+      "seconds": {
+        "base": 0.76917135,
+        "lut": 0.084320781
+      },
+      "sha256": "d794202b313dd8f53998c9bcf7cd74fa271bf9fa9fc63cd4cd7324c84e018a91",
+      "solved": 16
+    },
+    {
+      "task": 10,
+      "rep": 3,
+      "seconds": {
+        "base": 0.731705799,
+        "lut": 0.066113065
+      },
+      "sha256": "1617368b6be832183fb327bc6751e605b5f273f7c4cda2498563e53c345517af",
+      "solved": 16
+    },
+    {
+      "task": 5,
+      "rep": 4,
+      "seconds": {
+        "base": 0.710099623,
+        "lut": 0.061445023
+      },
+      "sha256": "a3ed7b9090acedc9e17f637c62793d4dcd742d14d3a7f3adcbb1eebc68f8b30f",
+      "solved": 16
+    },
+    {
+      "task": 6,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.094459542,
+        "base": 0.822455069
+      },
+      "sha256": "d794202b313dd8f53998c9bcf7cd74fa271bf9fa9fc63cd4cd7324c84e018a91",
+      "solved": 16
+    },
+    {
+      "task": 10,
+      "rep": 4,
+      "seconds": {
+        "lut": 0.068946108,
+        "base": 0.731817977
+      },
+      "sha256": "1617368b6be832183fb327bc6751e605b5f273f7c4cda2498563e53c345517af",
+      "solved": 16
+    }
+  ],
+  "totals": [
+    {
+      "base": 2.117917708,
+      "lut": 0.215273911
+    },
+    {
+      "base": 2.065579181,
+      "lut": 0.211772363
+    },
+    {
+      "base": 2.089434829,
+      "lut": 0.207877415
+    },
+    {
+      "base": 2.106855187,
+      "lut": 0.20652684
+    },
+    {
+      "base": 2.264372669,
+      "lut": 0.224850673
+    }
+  ],
+  "median_ratio": 10.051283488396274
+}
