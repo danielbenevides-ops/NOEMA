@@ -34,3 +34,5 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 [Cycle 7](../metacognition/CYCLE7.md) on Oracle ARM64. Guarded transfer 63/144, pooled 64, target trained 65, fixed 63, single 53. No benefit from the uncertainty fallback observed.
 
 [Cycle 8](../metacognition/CYCLE8.md) on ARM64. First-decision error learning tied stale8 at 79/144 on new functions. Reset-first scored 80. No promotion.
+
+[Cycle 9](../metacognition/CYCLE9.md) ARM64: 20 vs 12 informative pairs, 97/144 vs 95 for first-24, tied fixed. Live replay matched.

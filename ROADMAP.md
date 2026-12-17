@@ -26,3 +26,6 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 
 - [x] Test [paired first-decision learning](metacognition/CYCLE8.md) on new functions.
 - [ ] Collect more discordant training pairs and test later interventions separately.
+
+- [x] Evaluate [selective acquisition after batches two and three](metacognition/CYCLE9.md).
+- [ ] Vary pilots under equal total evaluation budgets.

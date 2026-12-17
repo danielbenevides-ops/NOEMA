@@ -47,3 +47,10 @@ theorem regretBalance (both keepOnly resetOnly : Nat) :
   omega
 #print axioms regretBalance
 end Noema.Runtime
+
+namespace Noema.Runtime
+theorem informativePair (a b : Nat) (ha : a ≤ 1) (hb : b ≤ 1) :
+    (a ≠ b ↔ (a : Int) - b = 1 ∨ (b : Int) - a = 1) := by
+  omega
+#print axioms informativePair
+end Noema.Runtime
