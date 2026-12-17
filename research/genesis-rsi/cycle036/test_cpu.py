@@ -10,9 +10,14 @@ library = e.tables(root/"cycle025/archive.txt")
 source = (root/"cycle028/trial.cpp").read_text().split("int main(")[0]
 source = source.replace("int target(int x,int y)", "int target(unsigned x,unsigned y)")
 source += """
+#include <barrier>
+std::barrier sync_block(256);
+#define __syncthreads() sync_block.arrive_and_wait()
+#define __shared__ static
+#define __device__
 #define __global__
 struct Dim {int x;};
-Dim blockIdx{0}, blockDim{256}, threadIdx{0};
+Dim blockIdx{0}, blockDim{256}; thread_local Dim threadIdx{0};
 """ + e.KERNEL + """
 int main(){
     ifstream f("cycle025/archive.txt");
@@ -33,6 +38,26 @@ int main(){
         for (int i:keys)
             if (table[j][i]!=eval(archive[j],i>>8,i&255,arity[j])) return 1;
     library=1;
+    unsigned char dna[3*24]={}, goal[256]={};
+    unsigned short losses[3]={}, inputs[256]={};
+    // op 3 copies register 0 onto itself, yielding the high input byte.
+    for (int j=0;j<72;j+=3) dna[j]=3;
+    for (int b=0;b<3;b++) {
+        blockIdx.x=b;
+        int expected=0;
+        for(int t=0;t<256;t++){
+            inputs[t]=(b==0 ? 65535 : b==1 ? 0 : t*256);
+            goal[t]=b==1 ? 255 : b==2 ? 120 : 0;
+            expected+=abs((inputs[t]>>8)-int(goal[t]));
+        }
+        vector<thread> lanes;
+        for(int t=0;t<256;t++) lanes.emplace_back([&,t]{
+            threadIdx.x=t;
+            score256(dna,table[0],inputs,goal,losses);
+        });
+        for(auto& lane:lanes) lane.join();
+        if(losses[b]!=expected) return 3;
+    }
     G g;
     while(cin.read((char*)g.a.data(),24)){
         for(int i:keys){
@@ -45,7 +70,7 @@ int main(){
 """
 with tempfile.TemporaryDirectory() as d:
     exe = Path(d)/"test"
-    subprocess.run(["g++","-O3","-std=c++17","-x","c++","-","-o",exe],
+    subprocess.run(["g++","-O3","-std=c++20","-pthread","-x","c++","-","-o",exe],
                    input=source.encode(), check=True)
     genomes = np.random.default_rng(36).integers(256,size=(32,24),dtype=np.uint8)
     raw = subprocess.check_output([exe],cwd=root,input=library.tobytes()+genomes.tobytes())
@@ -57,25 +82,51 @@ r = e.evolve(40001,0,cpu,library,lambda:False,32,3)
 assert r == e.evolve(40001,0,cpu,library,lambda:False,32,3)
 print("PASS 14 targets, 12 tables, 32 genomes x 65536 pairs, partition, stop, repeat")
 
-# Test local dispatch without importing the SDK or touching a cloud resource.
-import ast
+def prepare(keys, goal):
+    def score(pop):
+        sizes.append(len(pop))
+        return np.abs(cpu(pop,keys).astype(np.int16)-goal).sum(axis=1).astype(np.uint16)
+    return score
+
+
+for task in range(14):
+    sizes = []
+    args = 40001+task, task, cpu, library, lambda:False, 32, 5
+    original = e.evolve(*args)
+    assert original == e.evolve(*args, prepare=prepare)
+    assert sizes == [32]+[28]*(original["generations"]-1)
+print("PASS fused reduction, both signs, max loss, elite reuse and 14 trajectories")
+
+import launch
+import sys
 from unittest.mock import Mock
-import time
-import uuid
-node = next(n for n in ast.parse((root/"cycle036/night.py").read_text()).body
-            if isinstance(n, ast.FunctionDef) and n.name=="main")
-node.decorator_list = []
-context = dict(worker=Mock(), uuid=uuid, time=time, print=Mock())
-exec(compile(ast.Module(body=[node],type_ignores=[]),"night.py","exec"),context)
-for args in [(), (60,False), (481,True), (0,True)]:
+
+launch.main([])
+for args in [[], ["--minutes","481"], ["--workers","4"], ["--budget-cents","1"]]:
     try:
-        context["main"](*args)
+        launch.main(["--confirm-paid", *args])
     except ValueError:
         continue
     raise AssertionError("unsafe launch")
-dispatch = context["worker"].spawn
-dispatch.assert_not_called()
-context["main"](10,True)
-calls = [c.args for c in dispatch.call_args_list]
+assert "night" not in sys.modules
+assert launch.estimate_cents(480,3)==1451
+worker = Mock()
+worker.spawn.return_value.get.return_value = {"completed":1}
+launch.dispatch(worker, 1, 3)
+calls = [c.args for c in worker.spawn.call_args_list]
 assert [a[0] for a in calls]==[0,1,2] and len({a[1:] for a in calls})==1
-print("PASS mocked launch, 3 shards, shared deadline, explicit opt-in")
+for failure in ("spawn","stalled","get"):
+    worker = Mock()
+    first, second = Mock(), Mock()
+    first.get.return_value = {"completed":140, "stalled":failure=="stalled"}
+    second.get.return_value = {"completed":1}
+    if failure=="get":
+        second.get.side_effect = RuntimeError("simulated failure")
+    worker.spawn.side_effect = [first, RuntimeError("spawn") if failure=="spawn" else second]
+    try:
+        launch.dispatch(worker, 1, 2)
+    except RuntimeError:
+        first.cancel.assert_called_once_with(terminate_containers=True)
+    else:
+        raise AssertionError("failed to stop group")
+print("PASS offline controls, common deadline, cancellation on failure or stagnation")

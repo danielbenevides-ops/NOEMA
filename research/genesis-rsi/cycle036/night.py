@@ -15,7 +15,7 @@ volume = modal.Volume.from_name("noema-genesis-036", create_if_missing=True)
 
 
 @app.function(image=image, gpu="T4", max_containers=3, min_containers=0,
-              scaledown_window=5, cpu=1, memory=2048, retries=0, timeout=28800,
+              scaledown_window=5, cpu=1, memory=2048, retries=0, startup_timeout=180, timeout=28800,
               block_network=True, volumes={"/results": volume})
 def worker(shard: int, run_id: str, deadline: float):
     import sys
@@ -30,7 +30,7 @@ def worker(shard: int, run_id: str, deadline: float):
     if stop():
         return {"shard": shard, "expired": True}
     lib = engine.tables(Path("/root/archive.txt"))
-    evaluate = engine.gpu_evaluator(lib)
+    evaluate, prepare = engine.gpu_evaluator(lib)
     # Exercise non-aligned batches and indexing before starting the search.
     import numpy as np
     probes = np.random.default_rng(36).integers(256, size=(32, 24), dtype=np.uint8)
@@ -38,45 +38,45 @@ def worker(shard: int, run_id: str, deadline: float):
     expected = np.stack([engine.reference(g, keys, lib) for g in probes])
     if not np.array_equal(evaluate(probes, keys), expected):
         raise RuntimeError("CUDA preflight failed")
+    training = keys[:256].copy()
+    goal = engine.targets(12, training).astype(np.int16)
+    cpu_loss = np.abs(expected[:, :256].astype(np.int16)-goal).sum(axis=1)
+    if not np.array_equal(prepare(training, goal)(probes), cpu_loss):
+        raise RuntimeError("CUDA score mismatch")
     device = cp.cuda.runtime.getDeviceProperties(0)["name"].decode()
     path = Path("/results")/run_id/f"shard-{shard}"
     path.mkdir(parents=True, exist_ok=True)
     start = last = time.time()
+    last_success = 0
     index = solved = 0
     pending = []
 
     def checkpoint():
         record = dict(device=device, shard=shard, started=start, saved=time.time(),
-                      deadline=deadline, completed=index, solved=solved, rows=pending)
+                      deadline=deadline, completed=index, solved=solved, rows=pending,
+                      stalled=index-last_success >= 140)
         tmp = path/"next.tmp"
         tmp.write_text(json.dumps(record)+"\n")
         tmp.replace(path/f"{index:09d}.json")
         volume.commit()
         pending.clear()
 
-    while not stop():
+    # Flush and stop rather than burning the entire window without successes.
+    while not stop() and index-last_success < 140:
         task, seed = engine.partition(shard, index)
-        row = engine.evolve(seed, task, evaluate, lib, stop)
+        row = engine.evolve(seed, task, evaluate, lib, stop, prepare=prepare)
         if row is None:
             break
         pending.append(row)
         index += 1
         solved += int(row["solved"])
+        if row["solved"]:
+            last_success = index
         if index == 1 or time.time()-last >= 120 or len(pending) >= 512:
             checkpoint()
             last = time.time()
     if pending:
         checkpoint()
-    return dict(run_id=run_id, shard=shard, completed=index, solved=solved)
+    return dict(run_id=run_id, shard=shard, completed=index, solved=solved, stalled=index-last_success >= 140)
 
 
-@app.local_entrypoint()
-def main(minutes: int = 0, confirm_paid: bool = False):
-    if not confirm_paid or not 1 <= minutes <= 480:
-        raise ValueError("Explicit paid confirmation and 1..480 minutes required")
-    run_id = uuid.uuid4().hex
-    deadline = time.time()+minutes*60
-    print("Run", run_id, "deadline UTC epoch", deadline, flush=True)
-    calls = [worker.spawn(i, run_id, deadline) for i in range(3)]
-    for call in calls:
-        print(call.get(), flush=True)

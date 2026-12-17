@@ -2,14 +2,9 @@
 import numpy as np
 
 KERNEL = r"""
-extern "C" __global__ void evaluate(const unsigned char* dna, const unsigned char* table,
-                                   const unsigned short* inputs, unsigned char* out,
-                                   int width, int size) {
-    int i = blockDim.x * blockIdx.x + threadIdx.x;
-    if (i >= size) return;
-    unsigned k = inputs[i % width];
+__device__ inline unsigned run_byte(const unsigned char* g, const unsigned char* table,
+                                    unsigned k) {
     unsigned r[8] = {k >> 8, k & 255u, 0, 1, 0, 0, 0, 0};
-    const unsigned char* g = dna + 24*(i/width);
     for (int j=0; j<24; j+=3) {
         unsigned op=g[j]%18, d=g[j+1]%8, a=r[d], b=r[g[j+2]%8];
         switch(op) {
@@ -22,7 +17,30 @@ extern "C" __global__ void evaluate(const unsigned char* dna, const unsigned cha
             default: r[d]=table[((op-6)<<16)|((a&255)<<8)|(b&255)];
         }
     }
-    out[i]=r[0]&255;
+    return r[0]&255;
+}
+
+extern "C" __global__ void evaluate(const unsigned char* dna, const unsigned char* table,
+                                   const unsigned short* inputs, unsigned char* out,
+                                   int width, int size) {
+    int i = blockDim.x * blockIdx.x + threadIdx.x;
+    if (i < size) out[i] = run_byte(dna+24*(i/width),table,inputs[i%width]);
+}
+
+// One block per genome. Exactly 256 training cases, no divergent barriers.
+extern "C" __global__ void score256(const unsigned char* dna, const unsigned char* table,
+                                    const unsigned short* inputs, const unsigned char* goal,
+                                    unsigned short* losses) {
+    __shared__ unsigned part[256];
+    int t = threadIdx.x;
+    int d = int(run_byte(dna+24*blockIdx.x,table,inputs[t])) - int(goal[t]);
+    part[t] = d < 0 ? -d : d;
+    __syncthreads();
+    for (int stride=128; stride; stride>>=1) {
+        if (t < stride) part[t] += part[t+stride];
+        __syncthreads();
+    }
+    if (!t) losses[blockIdx.x] = part[0]; // maximum 65280
 }
 """
 
@@ -73,7 +91,21 @@ def gpu_evaluator(library):
         kernel(((size+255)//256,), (256,), (cp.asarray(pop), table, cp.asarray(keys),
                                            out, np.int32(len(keys)), np.int32(size)))
         return out.get()
-    return evaluate
+    score_kernel = cp.RawKernel(KERNEL, "score256")
+
+    def prepare(keys, goal):
+        if keys.shape != (256,) or goal.shape != (256,):
+            raise ValueError("score256 requires 256 cases")
+        inputs = cp.asarray(keys, dtype=cp.uint16)
+        targets_gpu = cp.asarray(goal, dtype=cp.uint8)
+
+        def score(pop):
+            out = cp.empty(len(pop), cp.uint16)
+            score_kernel((len(pop),), (256,), (cp.asarray(pop), table, inputs, targets_gpu, out))
+            return out.get()
+        return score
+
+    return evaluate, prepare
 
 
 def partition(shard, index):
@@ -82,21 +114,29 @@ def partition(shard, index):
     return index % 14, 40001 + 3*(index//14) + shard
 
 
-def evolve(seed, task, evaluate, library, stop, count=2048, generations=96):
+def evolve(seed, task, evaluate, library, stop, count=2048, generations=96, prepare=None):
     rng = np.random.default_rng(seed)
     keys = rng.integers(0, 65536, 256, dtype=np.uint16)
     goal = targets(task, keys).astype(np.int16)
     pop = rng.integers(0, 256, (count, 24), dtype=np.uint8)
     elite = count//8
+    # The elite is copied in order. Its training set and scores are immutable.
+    score = prepare(keys, goal) if prepare else None
+    loss = np.empty(count, dtype=np.uint16)
     for step in range(generations):
         if stop():
             return None
-        pred = evaluate(pop, keys)
-        loss = np.abs(pred.astype(np.int16)-goal).sum(axis=1)
+        if score is None:
+            pred = evaluate(pop, keys)
+            loss[:] = np.abs(pred.astype(np.int16)-goal).sum(axis=1)
+        else:
+            first = elite if step else 0
+            loss[first:] = score(pop[first:])
         order = np.argsort(loss, kind="stable")
         winner = pop[order[0]]
         if loss[order[0]] == 0 or step+1 == generations:
             break
+        loss[:elite] = loss[order[:elite]]
         parents = pop[order[:elite]]
         children = parents[rng.integers(elite, size=count-elite)]
         children[np.arange(len(children)), rng.integers(24, size=len(children))] = rng.integers(
