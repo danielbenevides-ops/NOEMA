@@ -1,7 +1,7 @@
 name: Genesis architecture replay
 on:
-  push:
-    branches: [agent/reproduce/8]
+  pull_request:
+    types: [synchronize, reopened]
     paths: [.github/workflows/genesis-replay.yml]
 permissions:
   contents: read
@@ -30,3 +30,19 @@ jobs:
         with:
           name: genesis-${{ matrix.os }}
           path: replay.jsonl
+  compare:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: genesis-*
+          path: results
+      - name: Compare per-seed results
+        shell: bash
+        run: |
+          python3 -m reproduce.compare results/genesis-ubuntu-24.04/replay.jsonl results/genesis-ubuntu-24.04-arm/replay.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
