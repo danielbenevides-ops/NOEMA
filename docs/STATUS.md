@@ -1,16 +1,53 @@
 # Research status — 2026-12-17
-VM ARM64 4 OCPU, ~23 GiB RAM. Experimental files under /tmp/noema-meta-f36ii62k, not production. Existing noema-infer and noema-lab services not modified. Qwen2.5-Coder 3B Q4_K_M, 36 layers, 2048 embedding, 11008 FFN, research license (verify before commercial use).
-## Results reported from VM
-- Incremental population recount: ~1006–1035x vs full recount on synthetic sparse updates; not AI speedup.
-- Q4_K decoder: 524288 sampled weights matched official GGML exactly.
-- Gate effective rank estimates layers 0/12/24/35: 783/657/1214/710. Not true rank. Rank-64 approximate factorization retained 15.31% energy; rejected.
-- Native language: sense/derive, dependency graph, C++ generation. 10000 updates, 20000 derived evaluations vs 20M dense; 0.1068 vs 5.962142 ms single synthetic trial. No strong incremental baseline yet. Overflow semantics unresolved.
-- Genesis: 5 seeds, 58912 mutated candidates, 95.15 ms aggregate; 256/256 held-out per seed on (xy+x+y) mod 256. ~37.1M candidates/min extrapolated, not AGI. Genomes not persisted.
-- Micro loop: 20M iterations in 33.07 ms, 36.29B/min extrapolated; compiler may eliminate equivalence check, NOT real evolutionary throughput.
-- Lean: Meta, Persistent, Factor and Genesis proofs passed as reported; Language.lean failed on product type syntax, not certified.
-- Octahedral connectivity, real hidden-state temporal sparsity, adaptive metacognition, cumulative transfer and full model acceleration remain unproven.
-## Next steps
-Reproduce raw results, archive source, add independent baselines and CI. Never treat the above as system-wide gains.
+
+## Project snapshot · 17 December 2026
+
+**Baseline reproduced. Integration pending.** Main remained at
+[65be2e9](https://github.com/danielbenevides-ops/NOEMA/commit/65be2e9a75d094f5808c95c2c6ded15688a7cab2)
+during this review. PRs #9–13 were open. Results below refer to selected
+commits in those branches. [Replay instructions, revisions and raw results](status/cycle2/README.md)
+cover 45 passing local tests across four suites. No integrated release,
+general intelligence, billion-scale evolutionary throughput or 10,000×
+system efficiency has been demonstrated.
+
+| Front | Evidence checked | Next decision |
+| --- | --- | --- |
+| [Language #1](https://github.com/danielbenevides-ops/NOEMA/issues/1) | No new PR found. Historical compiler demo only. | Resolve overflow semantics, compile Language.lean and compare with incremental C++. |
+| [Genesis #2](https://github.com/danielbenevides-ops/NOEMA/issues/2) | [#12](https://github.com/danielbenevides-ops/NOEMA/pull/12) reproduced 58,912 offspring across five seeds in 14 local x86 runs. Separate runtime genomes passed finite checks below. | Compare to random search and test transfer on new tasks. ARM64 timing remains unverified here. |
+| [Evolution and formal #3](https://github.com/danielbenevides-ops/NOEMA/issues/3) | [#11](https://github.com/danielbenevides-ops/NOEMA/pull/11) found identical assembly with the comparison removed. No new certificate verified. | Benchmark mixed valid and invalid rewrites with independent scoring. |
+| [Ascension #4](https://github.com/danielbenevides-ops/NOEMA/pull/13) | All 300 projection timings rerun. All non-time fields matched. Dense won on the reservoir. Topology results matched on 20 seeds. | Keep dense execution. Pin the corpus and measure real Qwen traces and quality. |
+| [Runtime #5](https://github.com/danielbenevides-ops/NOEMA/pull/10) | Reproduced synthetic schedules and 384 live Genesis trials. Linux worker tests passed locally. | Compare with single search under equal elapsed time. Review isolation separately before wider use. |
+| [Coordination #6](https://github.com/danielbenevides-ops/NOEMA/pull/9) | Ledger, review queue, provenance and scheduling tests passed. Hybrid matched exact priority on 1,000 synthetic instances. | Require independent evidence for each scientific claim. |
+
+**Verification gaps.** [Actions run 50123503422](https://github.com/danielbenevides-ops/NOEMA/actions/runs/50123503422)
+failed. The [reproduction team](https://github.com/danielbenevides-ops/NOEMA/issues/8)
+reported no runner assignment or executed steps. The cause is unresolved.
+The [coordination theorem](https://github.com/danielbenevides-ops/NOEMA/blob/02981caafe426bcc40c1cd6bc36c2ffa7d195a79/agents/Agents.lean)
+states that g ≤ o ≤ u and g = u imply g = o. Its hypotheses still need
+to be established for the scheduler. Lean was unavailable for this review.
+
+### What the live runs establish
+
+Six policies used 64 paired seed groups with the same evaluation cap.
+Cumulative UCB solved 45 groups, windowed UCB 44, single search 42,
+uniform 41 and fixed and greedy 34 each. UCB alone solved 14 pairs
+and single search alone solved 11. Single search was faster at the median.
+This does not establish an adaptive advantage.
+
+An [independent byte interpreter](status/cycle2/check_genomes.py) checked
+all 193 distinct finalists. **All 91 distinct genomes with perfect held-out
+scores also passed every one of 65,536 input pairs** for (xy+x+y) mod 256.
+These are solutions to one task. Counts of accepted improvements, reusable
+instructions and transfer remain separate research questions.
+
+### Integration finding
+
+Octahedral recurrence averaged 26.953% next-byte accuracy against 27.700%
+for the cycle control and 27.300% for shuffled wiring. No consistent
+advantage emerged. Changing only ROADMAP.md to the #10 version changed
+the projection test from 937 to 1,527 targets. Preserve both input hashes
+for comparisons. The documentation edits in #10 and #13 also share the
+same end of this file. Keep both front reports when resolving that overlap.
 
 ## Independent status audit · 2026-12-17 · #7
 
@@ -81,3 +118,18 @@ Next, compare a bounded rewrite evaluator against this control using both
 valid and invalid proposals (#3). Record rejected proposals, verified
 equivalences and fitness improvements separately. Track independent
 Genesis reproduction in #8 and random-search comparisons in #2.
+
+## Historical VM record · original reports
+
+VM ARM64 4 OCPU, ~23 GiB RAM. Experimental files under /tmp/noema-meta-f36ii62k, not production. Existing noema-infer and noema-lab services not modified. Qwen2.5-Coder 3B Q4_K_M, 36 layers, 2048 embedding, 11008 FFN, research license (verify before commercial use).
+### Results reported from VM
+- Incremental population recount: ~1006–1035x vs full recount on synthetic sparse updates; not AI speedup.
+- Q4_K decoder: 524288 sampled weights matched official GGML exactly.
+- Gate effective rank estimates layers 0/12/24/35: 783/657/1214/710. Not true rank. Rank-64 approximate factorization retained 15.31% energy; rejected.
+- Native language: sense/derive, dependency graph, C++ generation. 10000 updates, 20000 derived evaluations vs 20M dense; 0.1068 vs 5.962142 ms single synthetic trial. No strong incremental baseline yet. Overflow semantics unresolved.
+- Genesis: 5 seeds, 58912 mutated candidates, 95.15 ms aggregate; 256/256 held-out per seed on (xy+x+y) mod 256. ~37.1M candidates/min extrapolated, not AGI. Genomes not persisted.
+- Micro loop: 20M iterations in 33.07 ms, 36.29B/min extrapolated; compiler may eliminate equivalence check, NOT real evolutionary throughput.
+- Lean: Meta, Persistent, Factor and Genesis proofs passed as reported; Language.lean failed on product type syntax, not certified.
+- Octahedral connectivity, real hidden-state temporal sparsity, adaptive metacognition, cumulative transfer and full model acceleration remain unproven.
+## Next steps
+Reproduce raw results, archive source, add independent baselines and CI. Never treat the above as system-wide gains.
