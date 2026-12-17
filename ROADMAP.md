@@ -12,5 +12,7 @@ Milestones: reproducible baseline -> certified transformations -> cumulative tra
 - [x] Archive a [paired synthetic scheduling experiment](metacognition/README.md) with a fixed budget and deterministic replay.
 - [x] Test unknown switch times and unequal costs on fresh seeds with a cost-matched control.
 - [x] Run [live Genesis scheduling and exhaustive offline audit](metacognition/CYCLE2.md) with a restricted Linux x86-64 worker.
+- [x] Compare [persistent batched search and adaptive restarts](metacognition/CYCLE3.md) on Genesis with exhaustive verification in the timer.
+- [ ] Test the frozen restart rule on different targets and deadline ranges before integration.
 - [ ] Add CI replay and validate portable worker isolation with whole-trial timeouts.
 - [ ] Validate against real task traces and report independently accepted improvements per resource unit before considering integration.

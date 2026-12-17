@@ -17,3 +17,6 @@ Reproduce raw results, archive source, add independent baselines and CI. Never t
 
 ## Front 5 · live Genesis and variable costs, 2026-12-17
 [Cycle 2](../metacognition/CYCLE2.md) rejected the 64-action window as a default. Under random synthetic reversals it averaged 99.45 hits vs 110.89 for cumulative cost-aware UCB. With live Genesis, cumulative UCB solved 45/64 groups, window 44, single search 42. All 91 distinct held-out winners across policies passed all 65,536 byte pairs. Single search had lower median elapsed time than UCB. No established speedup or promotion. Linux x86-64 worker restrictions tested locally, CI and portable isolation still open.
+
+## Front 5 · persistent Genesis batches, 2026-12-17
+[Cycle 3](../metacognition/CYCLE3.md) measured 48.135 verified successes/s for restarting after an unimproved eight-generation batch vs 28.392 for persistent batched single search (1.695×, paired block bootstrap 95% interval 1.189–2.357). The rule lost two of twelve blocks. 96 seed groups repeated three times on one target, 32 ms search cutoff, lifecycle and exhaustive validation included in elapsed time. Python cross-check agreed on all 182 distinct credited genomes. No system-wide claim, no promotion. Next test transfer across targets and deadlines.
