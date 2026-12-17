@@ -26,13 +26,22 @@ def masks(rng):
     }
 
 
-def matrices(seed):
+def initialization(seed):
     weights, wiring = map(np.random.default_rng, np.random.SeedSequence(seed).spawn(2))
     raw = weights.normal(size=(WIDTH, WIDTH))
-    for name, mask in masks(wiring).items():
-        w = raw * mask
-        w *= 0.8 / np.linalg.norm(w, axis=1, keepdims=True)
-        yield name, w.astype('f')
+    return raw, masks(wiring)
+
+
+def normalize_rows(raw, mask):
+    w = raw * mask
+    w *= 0.8 / np.linalg.norm(w, axis=1, keepdims=True)
+    return w.astype('f')
+
+
+def matrices(seed):
+    raw, patterns = initialization(seed)
+    for name, mask in patterns.items():
+        yield name, normalize_rows(raw, mask)
 
 
 def tasks(seed):
