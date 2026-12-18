@@ -11,3 +11,7 @@ VM ARM64 4 OCPU, ~23 GiB RAM. Experimental files under /tmp/noema-meta-f36ii62k,
 - Octahedral connectivity, real hidden-state temporal sparsity, adaptive metacognition, cumulative transfer and full model acceleration remain unproven.
 ## Next steps
 Reproduce raw results, archive source, add independent baselines and CI. Never treat the above as system-wide gains.
+
+## Native 0.43 — team 44 (#23)
+
+[Isolated ARM results](../research/native-043/team44/README.md) and [execution record](../research/native-043/team44/LOG.md). Carrying selector rewards improved over per-cycle reset by 0.81 pp on rotated streams, but failed to beat the compact fixed suffix. No sustained acceleration or deployment. Synthetic fault probes produced 5 false alarms in 36 non-fault blocks. Experimental only.

@@ -1,0 +1,13 @@
+{
+  "processes": 5,
+  "warm_hits": [
+    319,
+    335,
+    323,
+    337
+  ],
+  "reference_by_family": true,
+  "rollback_cycles": 1,
+  "replay_hits": 337,
+  "counters_identical": true
+}

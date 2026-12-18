@@ -1,0 +1,56 @@
+{
+  "events": 20,
+  "restart_verified": true,
+  "summary": [
+    {
+      "accuracy": 0.6307291666666667,
+      "cpu_ms": 2267.961,
+      "cpu_ms_per_item": 1.1812296875,
+      "episodes": 4,
+      "family": "mixed",
+      "hits": 1211,
+      "method": "adaptive",
+      "n": 1920
+    },
+    {
+      "accuracy": 0.6588541666666666,
+      "cpu_ms": 105.401,
+      "cpu_ms_per_item": 0.05489635416666667,
+      "episodes": 4,
+      "family": "mixed",
+      "hits": 1265,
+      "method": "cold",
+      "n": 1920
+    },
+    {
+      "accuracy": 0.546875,
+      "cpu_ms": 681.269,
+      "cpu_ms_per_item": 0.35482760416666664,
+      "episodes": 4,
+      "family": "mixed",
+      "hits": 1050,
+      "method": "online42",
+      "n": 1920
+    },
+    {
+      "accuracy": 0.6666666666666666,
+      "cpu_ms": 1469.95,
+      "cpu_ms_per_item": 0.7655989583333334,
+      "episodes": 4,
+      "family": "mixed",
+      "hits": 1280,
+      "method": "suffix",
+      "n": 1920
+    },
+    {
+      "accuracy": 0.684375,
+      "cpu_ms": 105.792,
+      "cpu_ms_per_item": 0.0551,
+      "episodes": 4,
+      "family": "mixed",
+      "hits": 1314,
+      "method": "warm",
+      "n": 1920
+    }
+  ]
+}
