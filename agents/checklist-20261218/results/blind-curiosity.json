@@ -1,0 +1,41 @@
+{
+  "files": 10,
+  "n": 5120,
+  "labels": 1280,
+  "disagreements": 1648,
+  "p32": 755,
+  "p64": 899,
+  "larger_margin": 845,
+  "stride": {
+    "hits": 908,
+    "pct": 17.7344,
+    "queried_diff": 384
+  },
+  "first_diff": {
+    "hits": 921,
+    "pct": 17.9883,
+    "queried_diff": 1256
+  },
+  "uniform": {
+    "hits": 910.375,
+    "pct": 17.7808,
+    "queried_diff": 410.062
+  },
+  "active": {
+    "hits": 920.875,
+    "pct": 17.9858,
+    "queried_diff": 1231.5
+  },
+  "active_minus_first_diff_pp_by_file": [
+    0,
+    0,
+    0.0244,
+    0,
+    0,
+    0,
+    -0.0488,
+    0,
+    0,
+    0
+  ]
+}

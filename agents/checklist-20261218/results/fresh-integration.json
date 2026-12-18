@@ -1,0 +1,26 @@
+{
+  "files": 10,
+  "n": 2560,
+  "fixed64": 257,
+  "live": {
+    "hits": 254,
+    "brier64": 0.075069,
+    "route32": 1067
+  },
+  "off": {
+    "hits": 254,
+    "brier64": 0.076797,
+    "route32": 1064
+  },
+  "lag16": {
+    "hits": 254,
+    "brier64": 0.076285,
+    "route32": 1115
+  },
+  "lag16_perm_mean": {
+    "hits": 254.375,
+    "brier64": 0.076852,
+    "route32": 1114.667
+  },
+  "worst_live_off_pp": 0
+}

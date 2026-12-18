@@ -1,0 +1,35 @@
+{
+  "files": 10,
+  "n": 5120,
+  "trials": 16,
+  "clean": {
+    "fault_pct": 0,
+    "tpr": null,
+    "fpr": 0,
+    "main": 17.559,
+    "backup": 14.746,
+    "gated": 17.559,
+    "shifted": 17.559,
+    "gain_pp": 0
+  },
+  "stale": {
+    "fault_pct": 37.5,
+    "tpr": 27.23,
+    "fpr": 4.344,
+    "main": 12.242,
+    "backup": 14.746,
+    "gated": 14.623,
+    "shifted": 13.23,
+    "gain_pp": 2.38
+  },
+  "shared": {
+    "fault_pct": 37.5,
+    "tpr": 0,
+    "fpr": 0,
+    "main": 12.242,
+    "backup": 10.36,
+    "gated": 12.242,
+    "shifted": 12.242,
+    "gain_pp": 0
+  }
+}
