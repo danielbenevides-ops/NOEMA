@@ -1,0 +1,98 @@
+{
+  "csv": {
+    "clean": {
+      "tpr": null,
+      "fpr": 0.079,
+      "coverage": 99.921,
+      "reject_fault": null,
+      "main": 47.516,
+      "v1": 47.516,
+      "v2": 47.463,
+      "selective": 47.501
+    },
+    "stale": {
+      "tpr": 10.535,
+      "fpr": 0.028,
+      "coverage": 99.95,
+      "reject_fault": 0.081,
+      "main": 30.485,
+      "v1": 43.355,
+      "v2": 32.125,
+      "selective": 32.141
+    },
+    "shared": {
+      "tpr": 10.535,
+      "fpr": 0.028,
+      "coverage": 95.707,
+      "reject_fault": 10.535,
+      "main": 30.485,
+      "v1": 30.485,
+      "v2": 30.249,
+      "selective": 31.606
+    }
+  },
+  "binary": {
+    "clean": {
+      "tpr": null,
+      "fpr": 0,
+      "coverage": 100,
+      "reject_fault": null,
+      "main": 100,
+      "v1": 100,
+      "v2": 100,
+      "selective": 100
+    },
+    "stale": {
+      "tpr": 0,
+      "fpr": 0,
+      "coverage": 100,
+      "reject_fault": 0,
+      "main": 52,
+      "v1": 95.219,
+      "v2": 52,
+      "selective": 52
+    },
+    "shared": {
+      "tpr": 0,
+      "fpr": 0,
+      "coverage": 100,
+      "reject_fault": 0,
+      "main": 52,
+      "v1": 52,
+      "v2": 52,
+      "selective": 52
+    }
+  },
+  "cycle3": {
+    "clean": {
+      "tpr": null,
+      "fpr": 99,
+      "coverage": 1,
+      "reject_fault": null,
+      "main": 100,
+      "v1": 100,
+      "v2": 1,
+      "selective": 100
+    },
+    "stale": {
+      "tpr": 95.85,
+      "fpr": 94.772,
+      "coverage": 4.711,
+      "reject_fault": 95.85,
+      "main": 52,
+      "v1": 95.219,
+      "v2": 2.719,
+      "selective": 57.711
+    },
+    "shared": {
+      "tpr": 95.85,
+      "fpr": 94.772,
+      "coverage": 4.711,
+      "reject_fault": 95.85,
+      "main": 52,
+      "v1": 52,
+      "v2": 2.719,
+      "selective": 57.711
+    }
+  }
+}

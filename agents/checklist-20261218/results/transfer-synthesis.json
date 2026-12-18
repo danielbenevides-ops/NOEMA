@@ -1,0 +1,35 @@
+{
+  "files": [
+    4,
+    2,
+    5
+  ],
+  "rules": 105,
+  "candidate": [
+    2,
+    1,
+    0.5
+  ],
+  "dev_edge": -3,
+  "accepted": false,
+  "n": 3784,
+  "hits": {
+    "p64": 1798,
+    "larger": 1805,
+    "candidate": 1806,
+    "deployed_sim": 1798
+  },
+  "delta_hits": [
+    0,
+    -7
+  ],
+  "worst_vs_p64": 0,
+  "comparisons": [
+    56861,
+    1598
+  ],
+  "ms": [
+    24.686,
+    15.385
+  ]
+}

@@ -1,0 +1,4 @@
+'Router.min_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Router.monotone' depends on axioms: [propext, Quot.sound]
+'Router.bounded' depends on axioms: [propext, Quot.sound]
+'Router.update' depends on axioms: [propext, Quot.sound]

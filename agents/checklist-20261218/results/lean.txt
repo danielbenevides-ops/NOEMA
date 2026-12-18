@@ -1,0 +1,4 @@
+'NoemaCheck.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoemaCheck.unchanged' depends on axioms: [propext, Quot.sound]
+'NoemaCheck.recover' depends on axioms: [propext, Quot.sound]
+'NoemaCheck.safeDev' depends on axioms: [propext, Classical.choice, Quot.sound]

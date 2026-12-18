@@ -1,0 +1,7 @@
+#include <random>
+#include <iostream>
+#include <algorithm>
+#include <bit>
+using namespace std;
+int main(){for(int noise:{0,5,10,20}){long hit=0,base=0,maskhit=0,n=0;for(int seed=3000;seed<3500;seed++){mt19937 g(seed);int perm[24];for(int j=0;j<24;j++)perm[j]=j;shuffle(perm,perm+24,g);unsigned a[4],b[4];for(auto &x:a)x=g()%4096;for(auto &x:b)x=g()%4096;auto clean=[&](int u,int v){unsigned x=a[u]|(b[v]<<12),y=0;for(int j=0;j<24;j++)if(x>>j&1)y|=1u<<perm[j];return y;};auto obs=[&](int u,int v){unsigned x=clean(u,v);for(int j=0;j<24;j++)if(g()%100<noise)x^=1u<<j;return x;};int diff[24]={};for(int i=0;i<2000;i++){int u=g()%4,v=g()%4,z=g()%4;if(u==v||z==v)continue;unsigned x=obs(u,v)^obs(z,v);for(int j=0;j<24;j++)diff[j]+=x>>j&1;}int ids[24];for(int j=0;j<24;j++)ids[j]=j;sort(ids,ids+24,[&](int x,int y){return diff[x]>diff[y];});unsigned mask=0,truth=0;for(int j=0;j<12;j++){mask|=1u<<ids[j];truth|=1u<<perm[j];}maskhit+=24-popcount(mask^truth);
+for(int i=0;i<100;i++){int u=g()%4,v=(u+1)%4,z=(u+2)%4;unsigned x=0,y=0;int sx[24]={},sy[24]={};for(int k=0;k<9;k++){x=obs(u,v);y=obs(z,u);for(int j=0;j<24;j++){sx[j]+=x>>j&1;sy[j]+=y>>j&1;}}x=y=0;for(int j=0;j<24;j++){if(sx[j]>=5)x|=1u<<j;if(sy[j]>=5)y|=1u<<j;}unsigned target=clean(u,u);hit+=24-popcount(((x&mask)|(y&~mask))^target);base+=24-popcount(obs(u,v)^target);n+=24;}}cout<<noise<<" "<<double(hit)/n<<" "<<double(base)/n<<" "<<double(maskhit)/12000<<endl;}}
