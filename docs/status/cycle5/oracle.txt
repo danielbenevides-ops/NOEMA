@@ -1,0 +1,9 @@
+'Ascension.short1021' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ascension.short1019' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ascension.fallback' depends on axioms: [propext, Quot.sound]
+cd559ef4dc0c9627427498235305b641f5fa31974b426d9342a3b60b5cc0e692  rows
+70 63 67 27 0 382658650
+71 63 67 27 0 381262164
+72 63 67 27 0 381591646
+73 63 67 27 0 381963687
+74 63 67 27 0 383174611

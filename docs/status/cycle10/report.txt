@@ -1,0 +1,63 @@
+poly 910001 2608
+poly 910002 65536
+poly 910003 65536
+poly 910004 65536
+poly 910005 65536
+poly 910006 2336
+poly 910007 256
+poly 910008 2336
+poly 910009 2608
+poly 910010 1280
+poly 910011 256
+poly 910012 65536
+square 910001 1024
+square 910002 65536
+square 910003 65536
+square 910004 5120
+square 910005 65536
+square 910006 65536
+square 910007 65536
+square 910008 5120
+square 910009 65536
+square 910010 65536
+square 910011 5120
+square 910012 65536
+xor 910001 256
+xor 910002 1280
+xor 910003 256
+xor 910004 65536
+xor 910005 256
+xor 910006 256
+xor 910007 256
+xor 910008 256
+xor 910009 2064
+xor 910010 16296
+xor 910011 65536
+xor 910012 65536
+poly train/held/full 5 5 5
+wall original 140.2927 162.348175
+wall full 84.3449 89.84602
+wall pruned 60.3119 81.580429
+saved % 28.49 wins 6
+cpu original 136.0135 136.83
+cpu full 78.9435 79.463
+cpu pruned 54.162 54.362
+saved % 31.39 wins 6
+square train/held/full 8 8 8
+wall original 142.5453 148.916564
+wall full 89.4013 93.965836
+wall pruned 60.9366 68.981581
+saved % 31.84 wins 6
+cpu original 134.017 136.854
+cpu full 78.0965 78.649
+cpu pruned 54.1225 54.79
+saved % 30.7 wins 6
+xor train/held/full 3 3 3
+wall original 149.9009 156.828634
+wall full 88.9035 95.755242
+wall pruned 67.9771 88.161134
+saved % 23.54 wins 5
+cpu original 135.7745 136.762
+cpu full 80.536 80.976
+cpu pruned 62.418 62.642
+saved % 22.5 wins 6

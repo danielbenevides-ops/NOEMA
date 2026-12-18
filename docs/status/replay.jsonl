@@ -1,0 +1,38 @@
+{"cpu": "AMD EPYC 9V74 80-Core Processor", "arch": "x86_64", "python": "3.12.16", "compiler": "g++ (Debian 14.2.0-19) 14.2.0", "flags": "-O3", "order_seed": 7, "blobs": {"genesis": "e40dda64ee0901cb6408614c89032be157c08ae0", "micro": "612ca331c396e4e60dd8334fe45636402ead974f"}}
+{"assembly_sha256": {"micro": "0008d40aac87d689ad7db25ee1466e90057432cfb6c7a7ba51da7350973cac1c", "control": "0008d40aac87d689ad7db25ee1466e90057432cfb6c7a7ba51da7350973cac1c"}, "identical": true}
+{"trial": 1, "name": "control", "raw": "20000000 20000000 7649992882 0.0431736 2.77947e+10"}
+{"trial": 1, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00767283\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0306786\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0159285\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0242658\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0268853"}
+{"trial": 1, "name": "micro", "raw": "20000000 20000000 7649992882 0.0581819 2.0625e+10"}
+{"trial": 2, "name": "control", "raw": "20000000 20000000 7649992882 0.0419498 2.86056e+10"}
+{"trial": 2, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00764196\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0332211\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0169925\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0249174\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.027841"}
+{"trial": 2, "name": "micro", "raw": "20000000 20000000 7649992882 0.0438524 2.73645e+10"}
+{"trial": 3, "name": "micro", "raw": "20000000 20000000 7649992882 0.0440837 2.72209e+10"}
+{"trial": 3, "name": "control", "raw": "20000000 20000000 7649992882 0.045215 2.65399e+10"}
+{"trial": 3, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00720293\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0300792\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0151211\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0249909\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0274759"}
+{"trial": 4, "name": "control", "raw": "20000000 20000000 7649992882 0.049966 2.40163e+10"}
+{"trial": 4, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00735366\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0307039\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0150045\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0237624\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0265018"}
+{"trial": 4, "name": "micro", "raw": "20000000 20000000 7649992882 0.0468099 2.56356e+10"}
+{"trial": 5, "name": "micro", "raw": "20000000 20000000 7649992882 0.0457855 2.62092e+10"}
+{"trial": 5, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00731825\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0305704\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0184756\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.024404\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0269057"}
+{"trial": 5, "name": "control", "raw": "20000000 20000000 7649992882 0.0430137 2.78981e+10"}
+{"trial": 6, "name": "micro", "raw": "20000000 20000000 7649992882 0.0443443 2.7061e+10"}
+{"trial": 6, "name": "control", "raw": "20000000 20000000 7649992882 0.045343 2.6465e+10"}
+{"trial": 6, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00744868\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0308946\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0155181\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.02379\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0271157"}
+{"trial": 7, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00752856\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0311913\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0154721\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0240233\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0280447"}
+{"trial": 7, "name": "control", "raw": "20000000 20000000 7649992882 0.0431759 2.77933e+10"}
+{"trial": 7, "name": "micro", "raw": "20000000 20000000 7649992882 0.0423382 2.83432e+10"}
+{"trial": 8, "name": "micro", "raw": "20000000 20000000 7649992882 0.0451479 2.65793e+10"}
+{"trial": 8, "name": "control", "raw": "20000000 20000000 7649992882 0.0426103 2.81622e+10"}
+{"trial": 8, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00792878\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0314286\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0171031\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0254526\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0273232"}
+{"trial": 9, "name": "control", "raw": "20000000 20000000 7649992882 0.0420222 2.85563e+10"}
+{"trial": 9, "name": "micro", "raw": "20000000 20000000 7649992882 0.0422343 2.84129e+10"}
+{"trial": 9, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00752703\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0326074\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0163935\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0251298\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0274762"}
+{"trial": 10, "name": "micro", "raw": "20000000 20000000 7649992882 0.0434146 2.76404e+10"}
+{"trial": 10, "name": "control", "raw": "20000000 20000000 7649992882 0.0445534 2.6934e+10"}
+{"trial": 10, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00735253\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.031062\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.015671\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0244632\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0316779"}
+{"trial": 11, "name": "micro", "raw": "20000000 20000000 7649992882 0.0505981 2.37163e+10"}
+{"trial": 11, "name": "control", "raw": "20000000 20000000 7649992882 0.0505905 2.37199e+10"}
+{"trial": 11, "name": "genesis", "raw": "1 initial 336 final 512 heldout 256/256 candidates 4144 seconds 0.00765632\n2 initial 330 final 512 heldout 256/256 candidates 17248 seconds 0.0361752\n3 initial 356 final 512 heldout 256/256 candidates 8512 seconds 0.0186072\n4 initial 343 final 512 heldout 256/256 candidates 13664 seconds 0.0286815\n5 initial 330 final 512 heldout 256/256 candidates 15344 seconds 0.0284755"}
+{"name": "genesis", "min_s": 0.10332626, "median_s": 0.10767395, "max_s": 0.11959572, "per_min_at_median": 32827996.000889722}
+{"name": "micro", "min_s": 0.0422343, "median_s": 0.0443443, "max_s": 0.0581819, "per_min_at_median": 27060975142.23925}
+{"name": "control", "min_s": 0.0419498, "median_s": 0.0431759, "max_s": 0.0505905, "per_min_at_median": 27793282826.76215}

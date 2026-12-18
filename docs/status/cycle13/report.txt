@@ -1,0 +1,78 @@
+poly 940001 65536
+poly 940002 256
+poly 940003 65536
+poly 940004 65536
+poly 940005 8748
+poly 940006 256
+poly 940007 1280
+poly 940008 2608
+poly 940009 1280
+poly 940010 2608
+poly 940011 1280
+poly 940012 2608
+square 940001 65536
+square 940002 65536
+square 940003 65536
+square 940004 65536
+square 940005 5120
+square 940006 65536
+square 940007 65536
+square 940008 65536
+square 940009 5120
+square 940010 65536
+square 940011 65536
+square 940012 65536
+xor 940001 2064
+xor 940002 2064
+xor 940003 256
+xor 940004 256
+xor 940005 2064
+xor 940006 65536
+xor 940007 256
+xor 940008 15720
+xor 940009 2064
+xor 940010 15720
+xor 940011 2064
+xor 940012 2064
+poly reuse hits, prior (0 placeholder for reuse) 51177 0
+poly raw hits, prior (0 placeholder for reuse) 118 113
+poly plans hits, prior (0 placeholder for reuse) 69061 67080
+poly train/held/full 3 3 3
+wall original 139.5839 146.828676
+wall reuse 38.5235 46.830217
+wall raw 63.4417 68.303099
+wall plans 30.8879 34.850012
+saved % 19.82 wins 6
+cpu original 135.227 135.304
+cpu reuse 29.741 31.574
+cpu raw 50.1375 50.302
+cpu plans 25.4525 25.822
+saved % 14.42 wins 6
+square reuse hits, prior (0 placeholder for reuse) 43158 0
+square raw hits, prior (0 placeholder for reuse) 103 98
+square plans hits, prior (0 placeholder for reuse) 64187 61297
+square train/held/full 10 10 10
+wall original 144.0513 151.125452
+wall reuse 42.5088 53.097721
+wall raw 66.6805 73.9614
+wall plans 38.3765 47.63778
+saved % 9.72 wins 5
+cpu original 135.595 136.06
+cpu reuse 37.79 38.149
+cpu raw 61.712 62.463
+cpu plans 30.861 30.929
+saved % 18.34 wins 6
+xor reuse hits, prior (0 placeholder for reuse) 48110 0
+xor raw hits, prior (0 placeholder for reuse) 121 116
+xor plans hits, prior (0 placeholder for reuse) 66742 64626
+xor train/held/full 1 1 1
+wall original 139.2308 153.835902
+wall reuse 38.8708 43.790925
+wall raw 64.2244 69.863344
+wall plans 33.4057 44.89001
+saved % 14.06 wins 5
+cpu original 135.474 135.805
+cpu reuse 34.605 34.688
+cpu raw 56.6455 56.867
+cpu plans 28.891 29.414
+saved % 16.51 wins 6

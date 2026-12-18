@@ -1,0 +1,16 @@
+2016 rows 182 distinct exhaustive winners
+single 174 28.392
+ucb 224 36.784
+restart32 214 35.935
+restart8 122 16.641
+cold 165 22.161
+step 157 24.595
+stale8 241 48.135
+stale8 single 1.695 [1.189 2.354] wins 10
+stale8 ucb 1.309 [1.136 1.47 ] wins 11
+stale8 restart32 1.339 [1.1   1.593] wins 9
+ucb single 1.296 [0.972 1.686] wins 9
+1.1 local 60 updates 39.282
+1.1 random 45 updates 38.726
+1.4 local 46 updates 48.711
+1.4 random 37 updates 47.969

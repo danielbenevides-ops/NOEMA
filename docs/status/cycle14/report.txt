@@ -1,0 +1,111 @@
+poly 950001 2608
+poly 950002 2608
+poly 950003 65536
+poly 950004 2608
+poly 950005 1280
+poly 950006 2608
+poly 950007 65536
+poly 950008 65536
+poly 950009 2608
+poly 950010 2608
+poly 950011 65536
+poly 950012 1280
+square 950001 4096
+square 950002 65536
+square 950003 65536
+square 950004 4096
+square 950005 5120
+square 950006 5120
+square 950007 65536
+square 950008 5120
+square 950009 65536
+square 950010 65536
+square 950011 65536
+square 950012 2560
+xor 950001 256
+xor 950002 65536
+xor 950003 256
+xor 950004 256
+xor 950005 256
+xor 950006 65536
+xor 950007 2064
+xor 950008 256
+xor 950009 256
+xor 950010 1632
+xor 950011 15720
+xor 950012 2064
+poly d256 hits, secondary 64306 0
+poly d1024 hits, secondary 67753 0
+poly d4096 hits, secondary 68962 0
+poly fifo hits, secondary 68428 26805
+poly lru hits, secondary 68730 2419
+poly victim hits, secondary 68716 4410
+poly train/held/full 4 4 4
+wall d256 43.8838 61.789115
+wall d1024 38.1467 56.854616
+wall d4096 48.9153 55.38661
+wall fifo 36.9857 55.074809
+wall lru 40.8509 55.501131
+wall victim 44.4975 58.18586
+cpu d256 29.5325 29.708
+cpu d1024 27.4655 28.114
+cpu d4096 26.707 26.886
+cpu fifo 27.19 27.385
+cpu lru 26.6365 26.968
+cpu victim 27.1265 27.322
+square d256 hits, secondary 60585 0
+square d1024 hits, secondary 64304 0
+square d4096 hits, secondary 65542 0
+square fifo hits, secondary 65112 18302
+square lru hits, secondary 65427 2415
+square victim hits, secondary 65338 4753
+square train/held/full 6 6 6
+wall d256 49.6518 60.018507
+wall d1024 41.9065 64.053523
+wall d4096 51.7939 64.773925
+wall fifo 49.8826 62.901358
+wall lru 39.9025 62.290476
+wall victim 43.5096 53.923004
+cpu d256 33.0595 33.647
+cpu d1024 30.6535 31.124
+cpu d4096 30.104 30.517
+cpu fifo 30.1205 30.482
+cpu lru 29.662 29.934
+cpu victim 30.374 30.448
+xor d256 hits, secondary 67260 0
+xor d1024 hits, secondary 70522 0
+xor d4096 hits, secondary 71701 0
+xor fifo hits, secondary 71266 20882
+xor lru hits, secondary 71557 2378
+xor victim hits, secondary 71486 4226
+xor train/held/full 2 2 2
+wall d256 43.2313 48.254823
+wall d1024 41.0433 55.680691
+wall d4096 35.7257 42.12068
+wall fifo 35.3512 54.046605
+wall lru 39.061 54.003445
+wall victim 40.3524 53.138281
+cpu d256 27.743 27.898
+cpu d1024 25.803 26.715
+cpu d4096 24.8395 24.922
+cpu fifo 25.058 25.3
+cpu lru 24.7585 25.168
+cpu victim 25.1285 25.296
+d256 total hits 192151
+wall 134.962 170.062 saved % -7.04 wins 1
+cpu 90.266 91.238 saved % -7.61 wins 0
+d1024 total hits 202579
+wall 126.084 163.376 saved % 0.0 wins 0
+cpu 83.88 85.872 saved % 0.0 wins 0
+d4096 total hits 206205
+wall 136.947 157.369 saved % -8.61 wins 2
+cpu 81.728 81.995 saved % 2.56 wins 6
+fifo total hits 204806
+wall 122.252 169.627 saved % 3.04 wins 3
+cpu 82.229 82.82 saved % 1.97 wins 6
+lru total hits 205714
+wall 126.959 158.411 saved % -0.69 wins 3
+cpu 80.995 82.009 saved % 3.44 wins 6
+victim total hits 205540
+wall 127.408 165.247 saved % -1.05 wins 1
+cpu 82.656 82.995 saved % 1.46 wins 6

@@ -1,0 +1,17 @@
+poly 157 distinct finalists, perfect 63 audit ns [4578063, 3499192, 3649895, 3472253, 3397172]
+3712 [12 14 14] learned vs stale8 wins/losses 0 0
+10880 [28 41 41] learned vs stale8 wins/losses 0 0
+square 151 distinct finalists, perfect 67 audit ns [3582154, 3204617, 3018423, 3290384, 3288782]
+3712 [17 15 15] learned vs stale8 wins/losses 0 0
+10880 [39 36 35] learned vs stale8 wins/losses 0 1
+xor 170 distinct finalists, perfect 27 audit ns [3885973, 3706689, 3719868, 3470940, 3498982]
+3712 [5 8 8] learned vs stale8 wins/losses 0 0
+10880 [12 17 17] learned vs stale8 wins/losses 0 0
+joint minus fixed per task pp [ -3.675  -3.277   3.332   4.625 -10.452]
+[0, 1, 3, 4] -3.195 [-4.556 -1.853]
+[0, 1, 3] -0.776 [-1.714  0.171]
+[3] 4.625 [3.759 5.476]
+joint minus random per task pp [-0.164 -0.619 -0.671  0.356 -3.484]
+[0, 1, 3, 4] -0.978 [-2.847  0.924]
+[0, 1, 3] -0.142 [-1.327  1.105]
+[3] 0.356 [-1.116  1.712]
